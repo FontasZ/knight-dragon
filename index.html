@@ -25,6 +25,11 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-
 .tb.big{width:96px;height:96px;font-size:2.4rem}
 .touch.r{align-items:flex-end}
 @media (pointer:coarse){.touch{display:flex}h1{font-size:1.4rem;margin-bottom:.3rem}.keys{display:none!important}}
+#fs{position:fixed;top:10px;right:10px;z-index:20;width:48px;height:48px;padding:0;font-size:1.5rem;border-radius:10px;background:rgba(40,25,15,.6);color:#ffd27a;border:2px solid #ffd27a88}
+:fullscreen h1,:-webkit-full-screen h1{display:none}
+:fullscreen canvas{max-height:100vh;max-width:100vw}
+:-webkit-full-screen canvas{max-height:100vh;max-width:100vw}
+:fullscreen .wrap{border:none;border-radius:0}
 .hud{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;font-weight:600}
 .bar{width:300px}.bar span{font-family:'Cinzel',serif;font-size:.9rem;text-shadow:0 2px 4px #000}
 .track{height:14px;border-radius:8px;background:#000a;border:1px solid #fff3;overflow:hidden;margin-top:4px}
@@ -74,6 +79,7 @@ button:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 25px #ffb04a8
   <div class="tb" data-k="Space">⤒</div>
   <div class="tb big" data-k="KeyJ">⚔️</div>
 </div>
+<button id="fs" title="Πλήρης οθόνη">⛶</button>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const W=cv.width,H=cv.height,GROUND=470,GRAV=0.7;
@@ -432,7 +438,12 @@ function end(win){
   btn.textContent='Ξανά στη Μάχη';
   setTimeout(()=>ov.classList.remove('hidden'),win?0:600);
 }
-btn.onclick=()=>{reset();ov.classList.add('hidden');running=true;};
+function goFull(){const el=document.documentElement;
+  if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{});}
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}
+document.getElementById('fs').onclick=goFull;
+btn.onclick=()=>{if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&!document.webkitFullscreenElement)goFull();reset();ov.classList.add('hidden');running=true;};
 reset();requestAnimationFrame(loop);
 </script>
 </body>
