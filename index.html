@@ -107,7 +107,7 @@ let knight,dragon,fireballs,meteors,particles,shake,running=false,time=0,last=0,
 
 function reset(){
   knight={x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0};
-  dragon={x:740,y:220,w:170,h:100,hp:600,max:600,state:'hover',t:120,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false};
+  dragon={x:740,y:220,w:170,h:100,hp:420,max:420,state:'hover',t:120,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false};
   fireballs=[];meteors=[];particles=[];shake=0;
 }
 
@@ -122,7 +122,7 @@ function dragonBox(){return{x:dragon.x-dragon.w/2,y:dragon.y-dragon.h/2,w:dragon
 function phase2(){return dragon.hp<dragon.max/2;}
 function hurtKnight(dmg,fromX){
   if(knight.inv>0||knight.roll>0)return;
-  knight.hp=Math.max(0,knight.hp-dmg);knight.inv=60;shake=12;flash=8;
+  knight.hp=Math.max(0,knight.hp-Math.round(dmg*0.6));knight.inv=85;shake=12;flash=8;
   knight.vx=(knight.x>fromX?1:-1)*7;knight.vy=-6;knight.onGround=false;
   burst(knight.x+15,knight.y+28,20,'#ff5a3a',5);
   if(knight.hp<=0)end(false);
@@ -185,7 +185,7 @@ function updateDragon(){
     case 'fireballs':
       hoverTo(d.x,180,.03);
       if(d.t%(p2?22:32)===0){
-        const hx=d.x+d.face*80,hy=d.y-20,a=Math.atan2(k.y+28-hy,k.x+15-hx),s=p2?7:5.5;
+        const hx=d.x+d.face*80,hy=d.y-20,a=Math.atan2(k.y+28-hy,k.x+15-hx),s=p2?5.5:4.5;
         fireballs.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:14});
         if(p2){fireballs.push({x:hx,y:hy,vx:Math.cos(a+.25)*s,vy:Math.sin(a+.25)*s,r:11},{x:hx,y:hy,vx:Math.cos(a-.25)*s,vy:Math.sin(a-.25)*s,r:11});}
         burst(hx,hy,10,'#ffb02a',3,20);
@@ -195,7 +195,7 @@ function updateDragon(){
       hoverTo(W/2,110,.04);
       if(d.t%(p2?12:18)===0&&d.t>30){
         const tx=Math.random()<.4?k.x+15+rand(-40,40):rand(40,W-40);
-        meteors.push({x:tx,y:-30,vy:0,warn:50,r:16});
+        meteors.push({x:tx,y:-30,vy:0,warn:75,r:16});
       }
       if(d.t<=0)setState('hover',60);break;
     case 'swoopPrep':
@@ -219,7 +219,7 @@ function updateDragon(){
           // shockwaves
           fireballs.push({x:d.x-90,y:GROUND-14,vx:-6,vy:0,r:14,wave:true},{x:d.x+90,y:GROUND-14,vx:6,vy:0,r:14,wave:true});
           if(hit(dragonBox(),k))hurtKnight(25,d.x);
-          setState('stunned',p2?110:150);}
+          setState('stunned',p2?160:210);}
       }break;
     case 'stunned':
       if(d.t%60===0&&k.hp>0&&k.hp<100){k.hp=Math.min(100,k.hp+2);
