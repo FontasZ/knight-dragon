@@ -202,8 +202,8 @@ function reset(targetStage=stage){
     blind:0,poison:0,poisonTick:0
   };
   dragon={
-    x:740,y:220,w:170,h:100,hp:isDarius?640:520,max:isDarius?640:520,
-    state:'hover',t:85,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false,
+    x:740,y:220,w:170,h:100,hp:isDarius?640:380,max:isDarius?640:380,
+    state:'hover',t:isDarius?85:105,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false,
     isDarius,sideHit:false,slashTrail:[],enragedShown:false
   };
   fireballs=[];meteors=[];particles=[];arrows=[];minions=[];
@@ -226,7 +226,7 @@ function hurtKnight(dmg,fromX,opts={}){
   if(knight.inv>0||knight.roll>0)return false;
   const amount=Math.round(dmg);
   knight.hp=Math.max(0,knight.hp-amount);
-  knight.inv=opts.inv||(phase2()?65:50);
+  knight.inv=opts.inv||(dragon.isDarius?(phase2()?65:50):(phase2()?95:70));
   shake=Math.max(shake,opts.shake??12);
   flash=opts.flash??8;flashCol=opts.flashCol||'255,0,0';
   knight.vx=(knight.x>fromX?1:-1)*(opts.kbX??7);
@@ -302,12 +302,12 @@ function updateKnight(){
 function updateMinions(){
   const d=dragon,k=knight;
   if(!d.dead&&d.hp<d.max*0.2){
-    if(!d.lowHealed){d.lowHealed=true;d.lowMsg=150;k.hp=Math.min(100,k.hp+15);
+    if(!d.lowHealed){d.lowHealed=true;d.lowMsg=150;k.hp=Math.min(100,k.hp+(d.isDarius?15:25));
       for(let i=0;i<30;i++)particles.push({x:k.x+15+rand(-20,20),y:k.y+rand(0,56),vx:rand(-.5,.5),vy:rand(-3,-1),life:60,max:60,col:'#5aff9a',size:rand(2,4)});}
     d.spawnT=(d.spawnT||50)-1;
-    if(d.spawnT<=0&&minions.length<3){d.spawnT=165;
+    if(d.spawnT<=0&&minions.length<3){d.spawnT=d.isDarius?165:220;
       const sx=Math.max(40,Math.min(W-80,d.x));
-      minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:d.isDarius?26:22,face:-1,bite:0,hurt:0,step:0,purple:d.isDarius});
+      minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:d.isDarius?26:12,face:-1,bite:0,hurt:0,step:0,purple:d.isDarius});
       burst(sx+18,GROUND-10,25,d.isDarius?'#c084fc':'#a08a70',4,30);}
   }
   if(d.lowMsg>0)d.lowMsg--;
@@ -315,8 +315,8 @@ function updateMinions(){
   minions=minions.filter(m=>{
     if(d.dead||m.hp<=0){burst(m.x+18,m.y+13,20,m.purple?'#c084fc':'#ff7a3a',4,35);return false;}
     m.face=k.x+15<m.x+18?-1:1;m.hurt--;m.bite--;
-    if(Math.abs(k.x+15-(m.x+18))>20){m.x+=m.face*(m.purple?2.3:2.1);m.step+=.3;}
-    if(hit(m,kb)&&m.bite<=0){m.bite=45;hurtKnight(m.purple?12:10,m.x+18);}
+    if(Math.abs(k.x+15-(m.x+18))>20){m.x+=m.face*(m.purple?2.3:1.6);m.step+=.3;}
+    if(hit(m,kb)&&m.bite<=0){m.bite=m.purple?45:55;hurtKnight(m.purple?12:6,m.x+18);}
     return true;
   });
 }
@@ -347,10 +347,10 @@ function nextAttack(){
   const p2=phase2();
   if(!dragon.isDarius){
     const r=Math.random();
-    if(r<.35)setState('fireballs',p2?150:130);
-    else if(r<.6)setState('rain',p2?200:170);
-    else if(r<.85)setState('swoopPrep',44);
-    else setState('stomp',56);
+    if(r<.32)setState('fireballs',p2?140:120);
+    else if(r<.55)setState('rain',p2?175:150);
+    else if(r<.78)setState('swoopPrep',56);
+    else setState('stomp',66);
     return;
   }
   stompCounter++;
@@ -398,33 +398,33 @@ function updateDragon(){
       if(d.t<=0)nextAttack();break;
     case 'fireballs':
       hoverTo(d.x,180,.03);
-      if(d.t%(p2?20:28)===0){
-        const hx=d.x+d.face*80,hy=d.y-20,a=Math.atan2(k.y+28-hy,k.x+15-hx),s=p2?6.0:5.0;
-        fireballs.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:14,dmg:12});
-        if(p2){fireballs.push({x:hx,y:hy,vx:Math.cos(a+.25)*s,vy:Math.sin(a+.25)*s,r:11,dmg:10},{x:hx,y:hy,vx:Math.cos(a-.25)*s,vy:Math.sin(a-.25)*s,r:11,dmg:10});}
+      if(d.t%(p2?26:36)===0){
+        const hx=d.x+d.face*80,hy=d.y-20,a=Math.atan2(k.y+28-hy,k.x+15-hx),s=p2?4.8:4.0;
+        fireballs.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:14,dmg:8});
+        if(p2){fireballs.push({x:hx,y:hy,vx:Math.cos(a+.25)*s,vy:Math.sin(a+.25)*s,r:11,dmg:7},{x:hx,y:hy,vx:Math.cos(a-.25)*s,vy:Math.sin(a-.25)*s,r:11,dmg:7});}
         burst(hx,hy,10,'#ffb02a',3,20);
       }
-      if(d.t<=0)setState('hover',p2?36:48);break;
+      if(d.t<=0)setState('hover',p2?55:68);break;
     case 'rain':
       hoverTo(W/2,110,.04);
-      if(d.t%(p2?11:16)===0&&d.t>25){
-        const tx=Math.random()<.45?k.x+15+rand(-40,40):rand(40,W-40);
-        meteors.push({x:tx,y:-30,vy:0,warn:62,r:16});
+      if(d.t%(p2?16:22)===0&&d.t>30){
+        const tx=Math.random()<.35?k.x+15+rand(-45,45):rand(40,W-40);
+        meteors.push({x:tx,y:-30,vy:0,warn:78,r:15});
       }
-      if(d.t<=0)setState('hover',p2?36:48);break;
+      if(d.t<=0)setState('hover',p2?55:68);break;
     case 'swoopPrep':
       d.y+=(140-d.y)*.08;d.x+=d.face*-1.5;
       if(d.t%6===0)burst(d.x+d.face*80,d.y-20,4,'#ff3b2a',2,20);
-      if(d.t<=0){setState('swoop',999);d.vx=d.face*(p2?14.5:11.5);d.dir=d.face;}
+      if(d.t<=0){setState('swoop',999);d.vx=d.face*(p2?12:9.5);d.dir=d.face;}
       break;
     case 'swoop':
       d.x+=d.vx;d.face=d.dir;
       d.y+=((GROUND-70)-d.y)*.12;
-      if(hit(dragonBox(),k))hurtKnight(p2?22:18,d.x);
-      if(d.x<-120||d.x>W+120){d.x=d.x<0?-100:W+100;setState('return',60);}
+      if(hit(dragonBox(),k))hurtKnight(p2?14:11,d.x);
+      if(d.x<-120||d.x>W+120){d.x=d.x<0?-100:W+100;setState('return',70);}
       break;
     case 'return':
-      hoverTo(d.x<0?180:780,200,.06);if(d.t<=0)setState(Math.random()<.55?'hover':'stomp',36);break;
+      hoverTo(d.x<0?180:780,200,.06);if(d.t<=0)setState(Math.random()<.35?'hover':'stomp',46);break;
 
     case 'blindCast':
       hoverTo(k.x<W/2?680:280,175,.05);
@@ -513,7 +513,7 @@ function updateDragon(){
     case 'stomp':
       if(d.t>20){hoverTo(k.x+15,90,.08);}
       else{
-        d.vy=(d.vy||0)+1.45;d.y+=d.vy;
+        d.vy=(d.vy||0)+(d.isDarius?1.45:1.2);d.y+=d.vy;
         if(d.y+d.h/2>=GROUND){
           d.y=GROUND-d.h/2;d.vy=0;shake=d.isDarius?15:18;
           burst(d.x,GROUND,40,d.isDarius?'#c084fc':'#a08a70',6,40,4);
@@ -526,16 +526,16 @@ function updateDragon(){
             if(hit(stompBox,k))hurtKnight(22,d.x,{particleCol:'#e879f9',flashCol:'168,85,247',kbX:7,kbY:-6,shake:12});
             setState('stunned',p2?105:130);
           }else{
-            fireballs.push({x:d.x-90,y:GROUND-14,vx:-6.2,vy:0,r:14,wave:true,dmg:14},{x:d.x+90,y:GROUND-14,vx:6.2,vy:0,r:14,wave:true,dmg:14});
-            if(hit(dragonBox(),k))hurtKnight(22,d.x);
-            setState('stunned',p2?115:140);
+            fireballs.push({x:d.x-90,y:GROUND-14,vx:-5.2,vy:0,r:14,wave:true,dmg:9},{x:d.x+90,y:GROUND-14,vx:5.2,vy:0,r:14,wave:true,dmg:9});
+            if(hit(dragonBox(),k))hurtKnight(14,d.x);
+            setState('stunned',p2?150:185);
           }
         }
       }break;
 
     case 'stunned':
       if(d.t%10===0)particles.push({x:d.x+d.face*85+rand(-10,10),y:d.y-60,vx:0,vy:-.6,life:40,max:40,col:d.isDarius?'#f0abfc':'#ffe066',size:4,star:true});
-      if(d.t<=0){setState('hover',p2?40:55);d.vy=0;}break;
+      if(d.t<=0){setState('hover',d.isDarius?(p2?40:55):(p2?55:70));d.vy=0;}break;
   }
   d.x=Math.max(-150,Math.min(W+150,d.x));
 }
@@ -583,9 +583,9 @@ function updateProjectiles(){
 
   meteors=meteors.filter(m=>{
     if(m.warn>0){m.warn--;return true;}
-    m.vy+=.65;m.y+=m.vy;
+    m.vy+=.52;m.y+=m.vy;
     particles.push({x:m.x,y:m.y,vx:rand(-.5,.5),vy:-1,life:18,max:18,col:'#ff5a1a',size:7});
-    if(hit({x:m.x-m.r,y:m.y-m.r,w:m.r*2,h:m.r*2},kb))hurtKnight(15,m.x);
+    if(hit({x:m.x-m.r,y:m.y-m.r,w:m.r*2,h:m.r*2},kb))hurtKnight(10,m.x);
     if(m.y>=GROUND-6){burst(m.x,GROUND,18,'#ffae3a',4,30);shake=Math.max(shake,4);return false;}
     return true;
   });
@@ -1016,7 +1016,7 @@ function render(){
     ctx.fillStyle=dragon.isDarius?'#d8b4fe':'#ff7a3a';
     ctx.fillText(dragon.isDarius?'Ο Δάριος καλεί τα μωβ δρακάκια του!':'Ο δράκος καλεί τα δρακάκια του!',W/2,172);
     ctx.font="700 20px Georgia,serif";ctx.fillStyle='#5aff9a';
-    ctx.fillText('💚 +15 ζωή!',W/2,204);
+    ctx.fillText(dragon.isDarius?'💚 +15 ζωή!':'💚 +25 ζωή!',W/2,204);
   }
   bowBtn.style.visibility=running&&!paused&&phase2()&&!dragon.dead?'visible':'hidden';
   kFill.style.width=knight.hp+'%';
