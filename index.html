@@ -125,7 +125,7 @@ function dragonBox(){return{x:dragon.x-dragon.w/2,y:dragon.y-dragon.h/2,w:dragon
 function phase2(){return dragon.hp<dragon.max/2;}
 function hurtKnight(dmg,fromX){
   if(knight.inv>0||knight.roll>0)return;
-  knight.hp=Math.max(0,knight.hp-Math.round(dmg*0.6));knight.inv=85;shake=12;flash=8;
+  knight.hp=Math.max(0,knight.hp-Math.round(dmg*0.6));knight.inv=phase2()?150:85;shake=12;flash=8;
   knight.vx=(knight.x>fromX?1:-1)*7;knight.vy=-6;knight.onGround=false;
   burst(knight.x+15,knight.y+28,20,'#ff5a3a',5);
   if(knight.hp<=0)end(false);
