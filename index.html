@@ -105,13 +105,13 @@ document.querySelectorAll('.tb').forEach(b=>{
 });
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
-let knight,dragon,fireballs,meteors,particles,arrows=[],shake,running=false,time=0,last=0,flash=0;
+let knight,dragon,fireballs,meteors,particles,arrows=[],minions=[],shake,running=false,time=0,last=0,flash=0;
 const bowBtn=document.getElementById('bowBtn');
 
 function reset(){
   knight={x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0,bowCd:0,bowAnim:0};
   dragon={x:740,y:220,w:170,h:100,hp:420,max:420,state:'hover',t:120,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false};
-  fireballs=[];meteors=[];particles=[];arrows=[];shake=0;
+  fireballs=[];meteors=[];particles=[];arrows=[];minions=[];shake=0;
 }
 
 // ---------- helpers ----------
@@ -143,7 +143,7 @@ function updateKnight(){
     k.vx+= (mv*spd-k.vx)*0.35;
     if(mv&&k.atk<=0)k.face=mv;
     if(down('KeyW','ArrowUp','Space')&&k.onGround){k.vy=-14;k.onGround=false;burst(k.x+15,GROUND,8,'#a08a70',2,20);}
-    if(down('KeyJ','KeyZ')&&k.atkCd<=0){k.atk=16;k.atkCd=26;k.hitDone=false;}
+    if(down('KeyJ','KeyZ')&&k.atkCd<=0){k.atk=16;k.atkCd=26;k.hitDone=false;k.swing=(k.swing||0)+1;}
     if(down('KeyK','KeyX')&&k.rollCd<=0&&k.onGround){k.roll=20;k.rollCd=50;k.atk=0;}
     if(phase2()&&!dragon.dead&&down('KeyL','KeyC')&&k.bowCd<=0&&k.atk<=0){
       k.bowCd=28;k.bowAnim=12;
@@ -170,6 +170,53 @@ function updateKnight(){
       if(dragon.hp<=0)killDragon();
     }
   }
+  // sword vs dragonlings
+  if(k.atk>4&&k.atk<13){
+    const sw={x:k.face>0?k.x+k.w:k.x-55,y:k.y-10,w:55,h:70};
+    minions.forEach(m=>{if(m.lastSwing!==k.swing&&hit(sw,m)){m.lastSwing=k.swing;m.hp-=14;m.hurt=8;m.x+=k.face*20;burst(m.x+18,m.y+12,10,'#ffd27a',4,25);}});
+  }
+}
+
+function updateMinions(){
+  const d=dragon,k=knight;
+  if(!d.dead&&d.hp<d.max*0.2){
+    if(!d.lowHealed){d.lowHealed=true;d.lowMsg=150;k.hp=Math.min(100,k.hp+30);
+      for(let i=0;i<40;i++)particles.push({x:k.x+15+rand(-20,20),y:k.y+rand(0,56),vx:rand(-.5,.5),vy:rand(-3,-1),life:60,max:60,col:'#5aff9a',size:rand(2,4)});}
+    d.spawnT=(d.spawnT||60)-1;
+    if(d.spawnT<=0&&minions.length<3){d.spawnT=200;
+      const sx=Math.max(40,Math.min(W-80,d.x));
+      minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:14,face:-1,bite:0,hurt:0,step:0});
+      burst(sx+18,GROUND-10,25,'#a08a70',4,30);}
+  }
+  if(d.lowMsg>0)d.lowMsg--;
+  const kb={x:k.x+4,y:k.y+4,w:k.w-8,h:k.h-8};
+  minions=minions.filter(m=>{
+    if(d.dead||m.hp<=0){burst(m.x+18,m.y+13,20,'#ff7a3a',4,35);return false;}
+    m.face=k.x+15<m.x+18?-1:1;m.hurt--;m.bite--;
+    if(Math.abs(k.x+15-(m.x+18))>20){m.x+=m.face*1.7;m.step+=.3;}
+    if(hit(m,kb)&&m.bite<=0){m.bite=50;hurtKnight(8,m.x+18);}
+    return true;
+  });
+}
+
+function drawMinions(){
+  minions.forEach(m=>{
+    ctx.save();ctx.translate(m.x+18,m.y+26);ctx.scale(m.face,1);
+    const c=m.hurt>0?'#fff':'#9a2a2a';
+    ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(0,0,18,4,0,0,7);ctx.fill();
+    const st=Math.sin(m.step)*3;
+    ctx.fillStyle=c;ctx.fillRect(-10+st,-8,5,8);ctx.fillRect(5-st,-8,5,8);
+    ctx.strokeStyle=c;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-12,-12);ctx.quadraticCurveTo(-24,-10,-26,-20);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,-14,14,9,0,0,7);ctx.fill();
+    ctx.fillStyle='#e8b060';ctx.beginPath();ctx.ellipse(2,-10,9,4,0,0,Math.PI);ctx.fill();
+    ctx.fillStyle=c;const open=m.bite>35?6:0;
+    ctx.beginPath();ctx.ellipse(14,-22,9,6,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(18,-22);ctx.lineTo(26,-20+open);ctx.lineTo(16,-17);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(20,-20);ctx.lineTo(22,-16);ctx.lineTo(24,-20);ctx.fill();
+    ctx.fillStyle='#ffdd33';ctx.beginPath();ctx.arc(15,-24,2,0,7);ctx.fill();
+    ctx.fillStyle='#e8c060';ctx.beginPath();ctx.moveTo(8,-27);ctx.lineTo(6,-34);ctx.lineTo(12,-28);ctx.fill();
+    ctx.restore();
+  });
 }
 
 function setState(s,t){dragon.state=s;dragon.t=t;dragon.shots=0;}
@@ -259,6 +306,8 @@ function updateProjectiles(){
   particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.star?0:.08;return --p.life>0;});
   arrows=arrows.filter(a=>{
     a.x+=a.vx;a.y+=a.vy;a.vy+=.08;
+    const mh=minions.find(m=>hit({x:a.x-4,y:a.y-4,w:8,h:8},m));
+    if(mh){mh.hp-=8;mh.hurt=8;burst(a.x,a.y,8,'#ffd27a',3,20);return false;}
     if(!dragon.dead&&hit({x:a.x-4,y:a.y-4,w:8,h:8},dragonBox())){
       const dmg=dragon.state==='stunned'?14:8;
       dragon.hp=Math.max(0,dragon.hp-dmg);dragon.hurt=8;
@@ -446,11 +495,12 @@ function drawParticles(){
 function render(){
   ctx.save();
   if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.88;if(shake<.5)shake=0;}
-  drawCastle();drawDragon();drawKnight();drawProjectiles();drawParticles();
+  drawCastle();drawDragon();drawMinions();drawKnight();drawProjectiles();drawParticles();
   ctx.restore();
   if(flash>0){ctx.fillStyle=`rgba(255,0,0,${flash/30})`;ctx.fillRect(0,0,W,H);flash--;}
   if(running&&dragon.state==='stunned'&&!dragon.dead){ctx.font="700 22px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ffe066';ctx.fillText('ΕΠΙΘΕΣΗ ΤΩΡΑ! ×2',W/2,80);}
   if(running&&phase2()&&dragon.hp>dragon.max/2-30&&!dragon.dead){ctx.font="900 34px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ff4a2a';ctx.fillText('Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!',W/2,140);ctx.font="700 22px Cinzel";ctx.fillStyle='#ffd27a';ctx.fillText('🏹 Πήρες τόξο! (L / C ή κουμπί 🏹)',W/2,175);}
+  if(running&&dragon.lowMsg>0){ctx.font="900 28px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ff7a3a';ctx.fillText('Ο δράκος καλεί τα δρακάκια του!',W/2,140);ctx.font="700 20px Cinzel";ctx.fillStyle='#5aff9a';ctx.fillText('💚 +30 ζωή!',W/2,172);}
   bowBtn.style.visibility=running&&phase2()&&!dragon.dead?'visible':'hidden';
   kFill.style.width=knight.hp+'%';dFill.style.width=(dragon.hp/dragon.max*100)+'%';
 }
@@ -458,7 +508,7 @@ function render(){
 function loop(ts){
   if(!last)last=ts;let dt=ts-last;
   // fixed 60fps step
-  while(dt>=16.6){if(running){time++;updateKnight();updateDragon();updateProjectiles();}else time++;dt-=16.6;last+=16.6;}
+  while(dt>=16.6){if(running){time++;updateKnight();updateDragon();updateMinions();updateProjectiles();}else time++;dt-=16.6;last+=16.6;}
   render();requestAnimationFrame(loop);
 }
 
