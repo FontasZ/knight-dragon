@@ -4,7 +4,7 @@
   "description": "Πολέμησε τον παντοδύναμο δράκο μέσα στο κάστρο!",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#0a0606",
   "theme_color": "#3b1a12",
