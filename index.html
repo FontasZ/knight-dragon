@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3b1a12">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ο Ιππότης και ο Δράκος</title>
 <meta name="description" content="Παιχνίδι δράσης: ένας ιππότης πολεμά τον παντοδύναμο δράκο μέσα στο κάστρο.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
@@ -445,6 +449,7 @@ function goFull(){const el=document.documentElement;
 document.getElementById('fs').onclick=goFull;
 btn.onclick=()=>{if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&!document.webkitFullscreenElement)goFull();reset();ov.classList.add('hidden');running=true;};
 reset();requestAnimationFrame(loop);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
