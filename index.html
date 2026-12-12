@@ -69,6 +69,7 @@ button:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 25px #ffb04a8
       <span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></span><span>Άλμα</span>
       <span><kbd>J</kbd> / <kbd>Z</kbd></span><span>Επίθεση με σπαθί</span>
       <span><kbd>K</kbd> / <kbd>X</kbd></span><span>Κυλίσου (άτρωτος για λίγο)</span>
+      <span><kbd>L</kbd> / <kbd>C</kbd></span><span>🏹 Τόξο (όταν ο δράκος εξαγριωθεί)</span>
     </div>
     <p style="font-size:.9rem;opacity:.7">Όταν ο δράκος προσγειωθεί και είναι ζαλισμένος, δέχεται διπλή ζημιά!</p>
     <button id="btn">Στη Μάχη!</button>
@@ -80,6 +81,7 @@ button:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 25px #ffb04a8
 </div>
 <div class="touch r">
   <div class="tb" data-k="KeyK">🌀</div>
+  <div class="tb" data-k="KeyL" id="bowBtn" style="visibility:hidden">🏹</div>
   <div class="tb" data-k="Space">⤒</div>
   <div class="tb big" data-k="KeyJ">⚔️</div>
 </div>
@@ -103,12 +105,13 @@ document.querySelectorAll('.tb').forEach(b=>{
 });
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 
-let knight,dragon,fireballs,meteors,particles,shake,running=false,time=0,last=0,flash=0;
+let knight,dragon,fireballs,meteors,particles,arrows=[],shake,running=false,time=0,last=0,flash=0;
+const bowBtn=document.getElementById('bowBtn');
 
 function reset(){
-  knight={x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0};
+  knight={x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0,bowCd:0,bowAnim:0};
   dragon={x:740,y:220,w:170,h:100,hp:420,max:420,state:'hover',t:120,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false};
-  fireballs=[];meteors=[];particles=[];shake=0;
+  fireballs=[];meteors=[];particles=[];arrows=[];shake=0;
 }
 
 // ---------- helpers ----------
@@ -142,12 +145,18 @@ function updateKnight(){
     if(down('KeyW','ArrowUp','Space')&&k.onGround){k.vy=-14;k.onGround=false;burst(k.x+15,GROUND,8,'#a08a70',2,20);}
     if(down('KeyJ','KeyZ')&&k.atkCd<=0){k.atk=16;k.atkCd=26;k.hitDone=false;}
     if(down('KeyK','KeyX')&&k.rollCd<=0&&k.onGround){k.roll=20;k.rollCd=50;k.atk=0;}
+    if(phase2()&&!dragon.dead&&down('KeyL','KeyC')&&k.bowCd<=0&&k.atk<=0){
+      k.bowCd=28;k.bowAnim=12;
+      const sx=k.x+15,sy=k.y+20,a=Math.atan2(dragon.y-sy,dragon.x-sx);
+      k.face=dragon.x>sx?1:-1;
+      arrows.push({x:sx,y:sy,vx:Math.cos(a)*13,vy:Math.sin(a)*13});
+    }
   }
   k.vy+=GRAV;k.x+=k.vx;k.y+=k.vy;
   if(k.y+k.h>=GROUND){k.y=GROUND-k.h;k.vy=0;k.onGround=true;}
   k.x=Math.max(20,Math.min(W-50,k.x));
   if(Math.abs(k.vx)>.5&&k.onGround)k.walk+=.25;
-  k.atk--;k.atkCd--;k.inv--;k.rollCd--;
+  k.atk--;k.atkCd--;k.inv--;k.rollCd--;k.bowCd--;k.bowAnim--;
 
   // sword hit
   if(k.atk>4&&k.atk<13&&!k.hitDone&&!dragon.dead){
@@ -248,6 +257,16 @@ function updateProjectiles(){
     return true;
   });
   particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.star?0:.08;return --p.life>0;});
+  arrows=arrows.filter(a=>{
+    a.x+=a.vx;a.y+=a.vy;a.vy+=.08;
+    if(!dragon.dead&&hit({x:a.x-4,y:a.y-4,w:8,h:8},dragonBox())){
+      const dmg=dragon.state==='stunned'?14:8;
+      dragon.hp=Math.max(0,dragon.hp-dmg);dragon.hurt=8;
+      burst(a.x,a.y,10,'#ffd27a',4,25);
+      if(dragon.hp<=0)killDragon();
+      return false;}
+    return a.x>-20&&a.x<W+20&&a.y>-20&&a.y<GROUND;
+  });
 }
 
 function killDragon(){
@@ -328,6 +347,10 @@ function drawKnight(){
   ctx.fillStyle='#2a4a9a';ctx.beginPath();ctx.moveTo(-16,-40);ctx.lineTo(-4,-40);ctx.lineTo(-4,-26);ctx.lineTo(-10,-20);ctx.lineTo(-16,-26);ctx.fill();
   ctx.fillStyle='#d9a441';ctx.fillRect(-11,-37,2,12);ctx.fillRect(-14,-33,8,2);
   // sword arm
+  if(k.bowAnim>0){
+    ctx.strokeStyle='#8a5a2a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(14,-36,14,-1.3,1.3);ctx.stroke();
+    ctx.strokeStyle='#eee';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(14+14*Math.cos(-1.3),-36+14*Math.sin(-1.3));ctx.lineTo(8+k.bowAnim*.3,-36);ctx.lineTo(14+14*Math.cos(1.3),-36+14*Math.sin(1.3));ctx.stroke();
+    ctx.restore();return;}
   let ang=-0.6;
   if(k.atk>0){const p=1-k.atk/16;ang=-2.2+p*3.2;}
   ctx.save();ctx.translate(6,-38);ctx.rotate(ang);
@@ -401,6 +424,10 @@ function drawDragon(){
 }
 
 function drawProjectiles(){
+  arrows.forEach(a=>{ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(a.vy,a.vx));
+    ctx.strokeStyle='#c8a070';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(6,0);ctx.stroke();
+    ctx.fillStyle='#ddd';ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(4,-3);ctx.lineTo(4,3);ctx.fill();
+    ctx.fillStyle='#d33';ctx.fillRect(-18,-3,5,2);ctx.fillRect(-18,1,5,2);ctx.restore();});
   meteors.forEach(m=>{
     if(m.warn>0){const a=.3+.4*Math.sin(m.warn*.5);ctx.fillStyle=`rgba(255,60,30,${a})`;ctx.beginPath();ctx.ellipse(m.x,GROUND+2,24,6,0,0,7);ctx.fill();return;}
     ctx.shadowColor='#ff6a00';ctx.shadowBlur=20;ctx.fillStyle='#ffb04a';ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.fill();ctx.shadowBlur=0;
@@ -423,7 +450,8 @@ function render(){
   ctx.restore();
   if(flash>0){ctx.fillStyle=`rgba(255,0,0,${flash/30})`;ctx.fillRect(0,0,W,H);flash--;}
   if(running&&dragon.state==='stunned'&&!dragon.dead){ctx.font="700 22px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ffe066';ctx.fillText('ΕΠΙΘΕΣΗ ΤΩΡΑ! ×2',W/2,80);}
-  if(running&&phase2()&&dragon.hp>dragon.max/2-30&&!dragon.dead){ctx.font="900 34px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ff4a2a';ctx.fillText('Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!',W/2,140);}
+  if(running&&phase2()&&dragon.hp>dragon.max/2-30&&!dragon.dead){ctx.font="900 34px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ff4a2a';ctx.fillText('Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!',W/2,140);ctx.font="700 22px Cinzel";ctx.fillStyle='#ffd27a';ctx.fillText('🏹 Πήρες τόξο! (L / C ή κουμπί 🏹)',W/2,175);}
+  bowBtn.style.visibility=running&&phase2()&&!dragon.dead?'visible':'hidden';
   kFill.style.width=knight.hp+'%';dFill.style.width=(dragon.hp/dragon.max*100)+'%';
 }
 
