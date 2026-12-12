@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ο Ιππότης και ο Δράκος</title>
+<meta name="description" content="Παιχνίδι δράσης: ένας ιππότης πολεμά τον παντοδύναμο δράκο μέσα στο κάστρο.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 0%,#3b1a12,#0a0606 70%);font-family:'Outfit',sans-serif;color:#f3e6d0}
+h1{font-family:'Cinzel',serif;font-size:2.2rem;letter-spacing:2px;margin-bottom:.6rem;
+  background:linear-gradient(180deg,#ffd27a,#c9781c);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px #ff8a2a44}
+.wrap{position:relative;border:3px solid #6b4a2a;border-radius:12px;box-shadow:0 0 60px #ff6a1a33,inset 0 0 20px #000;overflow:hidden}
+canvas{display:block;max-width:96vw;max-height:calc(100vh - 70px);width:auto;height:auto}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;overflow:hidden}
+.touch{display:none;position:fixed;bottom:18px;z-index:10;gap:14px}
+.touch.l{left:18px}.touch.r{right:18px}
+.tb{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;
+  background:rgba(40,25,15,.55);border:2px solid #ffd27a88;color:#ffd27a;backdrop-filter:blur(4px);box-shadow:0 0 15px #0008}
+.tb.on{background:rgba(255,190,90,.55);transform:scale(.92)}
+.tb.big{width:96px;height:96px;font-size:2.4rem}
+.touch.r{align-items:flex-end}
+@media (pointer:coarse){.touch{display:flex}h1{font-size:1.4rem;margin-bottom:.3rem}.keys{display:none!important}}
+.hud{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;font-weight:600}
+.bar{width:300px}.bar span{font-family:'Cinzel',serif;font-size:.9rem;text-shadow:0 2px 4px #000}
+.track{height:14px;border-radius:8px;background:#000a;border:1px solid #fff3;overflow:hidden;margin-top:4px}
+.fill{height:100%;transition:width .2s}
+#kFill{background:linear-gradient(90deg,#3ad18a,#a5f06b)}
+#dFill{background:linear-gradient(90deg,#ff3b2a,#ffb02a)}
+.right{text-align:right}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  background:rgba(10,5,3,.78);backdrop-filter:blur(4px);text-align:center;padding:2rem;transition:opacity .4s}
+.overlay.hidden{opacity:0;pointer-events:none}
+.overlay h2{font-family:'Cinzel',serif;font-size:2.4rem;color:#ffd27a}
+.overlay p{max-width:520px;line-height:1.6;opacity:.9}
+.keys{display:grid;grid-template-columns:auto auto;gap:.3rem 1rem;text-align:left;font-size:.95rem}
+kbd{background:#2a1a10;border:1px solid #8a6a40;border-radius:5px;padding:1px 7px;font-family:inherit}
+button{font-family:'Cinzel',serif;font-weight:700;font-size:1.1rem;padding:.8rem 2.2rem;border-radius:8px;cursor:pointer;
+  color:#2a1405;background:linear-gradient(180deg,#ffd27a,#d18a2a);border:2px solid #fff3;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 25px #ffb04a88}
+</style>
+</head>
+<body>
+<h1>⚔️ Ο Ιππότης και ο Δράκος 🐉</h1>
+<div class="wrap">
+  <canvas id="c" width="960" height="540"></canvas>
+  <div class="hud">
+    <div class="bar"><span>🛡️ Ιππότης</span><div class="track"><div class="fill" id="kFill" style="width:100%"></div></div></div>
+    <div class="bar right"><span>Ignaroth ο Παντοδύναμος 🐉</span><div class="track"><div class="fill" id="dFill" style="width:100%"></div></div></div>
+  </div>
+  <div class="overlay" id="ov">
+    <h2 id="ovTitle">Το Κάστρο σε Κίνδυνο</h2>
+    <p id="ovText">Ο παντοδύναμος δράκος Ignaroth εισέβαλε στη μεγάλη αίθουσα του κάστρου. Μόνο εσύ, γενναίε ιππότη, μπορείς να τον σταματήσεις!</p>
+    <div class="keys" id="ovKeys">
+      <span><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd></span><span>Κίνηση</span>
+      <span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></span><span>Άλμα</span>
+      <span><kbd>J</kbd> / <kbd>Z</kbd></span><span>Επίθεση με σπαθί</span>
+      <span><kbd>K</kbd> / <kbd>X</kbd></span><span>Κυλίσου (άτρωτος για λίγο)</span>
+    </div>
+    <p style="font-size:.9rem;opacity:.7">Όταν ο δράκος προσγειωθεί και είναι ζαλισμένος, δέχεται διπλή ζημιά!</p>
+    <button id="btn">Στη Μάχη!</button>
+  </div>
+</div>
+<div class="touch l">
+  <div class="tb" data-k="ArrowLeft">◀</div>
+  <div class="tb" data-k="ArrowRight">▶</div>
+</div>
+<div class="touch r">
+  <div class="tb" data-k="KeyK">🌀</div>
+  <div class="tb" data-k="Space">⤒</div>
+  <div class="tb big" data-k="KeyJ">⚔️</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,GROUND=470,GRAV=0.7;
+const ov=document.getElementById('ov'),btn=document.getElementById('btn');
+const kFill=document.getElementById('kFill'),dFill=document.getElementById('dFill');
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.code]=false);
+const down=(...c)=>c.some(k=>keys[k]);
+document.querySelectorAll('.tb').forEach(b=>{
+  const k=b.dataset.k;
+  const on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on');};
+  const off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on');};
+  b.addEventListener('touchstart',on,{passive:false});
+  b.addEventListener('touchend',off,{passive:false});
+  b.addEventListener('touchcancel',off,{passive:false});
+});
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+
+let knight,dragon,fireballs,meteors,particles,shake,running=false,time=0,last=0,flash=0;
+
+function reset(){
+  knight={x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0};
+  dragon={x:740,y:220,w:170,h:100,hp:600,max:600,state:'hover',t:120,face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false};
+  fireballs=[];meteors=[];particles=[];shake=0;
+}
+
+// ---------- helpers ----------
+const rand=(a,b)=>a+Math.random()*(b-a);
+const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function burst(x,y,n,col,spd=4,life=40,size=3){
+  for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(.5,spd);
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life,max:life,col,size:rand(size*.5,size*1.5)});}
+}
+function dragonBox(){return{x:dragon.x-dragon.w/2,y:dragon.y-dragon.h/2,w:dragon.w,h:dragon.h};}
+function phase2(){return dragon.hp<dragon.max/2;}
+function hurtKnight(dmg,fromX){
+  if(knight.inv>0||knight.roll>0)return;
+  knight.hp=Math.max(0,knight.hp-dmg);knight.inv=60;shake=12;flash=8;
+  knight.vx=(knight.x>fromX?1:-1)*7;knight.vy=-6;knight.onGround=false;
+  burst(knight.x+15,knight.y+28,20,'#ff5a3a',5);
+  if(knight.hp<=0)end(false);
+}
+
+// ---------- update ----------
+function updateKnight(){
+  const k=knight;
+  if(k.roll>0){k.roll--;k.vx=k.face*9;}
+  else{
+    let mv=0;
+    if(down('KeyA','ArrowLeft'))mv-=1;
+    if(down('KeyD','ArrowRight'))mv+=1;
+    const spd=k.atk>0?2:5;
+    k.vx+= (mv*spd-k.vx)*0.35;
+    if(mv&&k.atk<=0)k.face=mv;
+    if(down('KeyW','ArrowUp','Space')&&k.onGround){k.vy=-14;k.onGround=false;burst(k.x+15,GROUND,8,'#a08a70',2,20);}
+    if(down('KeyJ','KeyZ')&&k.atkCd<=0){k.atk=16;k.atkCd=26;k.hitDone=false;}
+    if(down('KeyK','KeyX')&&k.rollCd<=0&&k.onGround){k.roll=20;k.rollCd=50;k.atk=0;}
+  }
+  k.vy+=GRAV;k.x+=k.vx;k.y+=k.vy;
+  if(k.y+k.h>=GROUND){k.y=GROUND-k.h;k.vy=0;k.onGround=true;}
+  k.x=Math.max(20,Math.min(W-50,k.x));
+  if(Math.abs(k.vx)>.5&&k.onGround)k.walk+=.25;
+  k.atk--;k.atkCd--;k.inv--;k.rollCd--;
+
+  // sword hit
+  if(k.atk>4&&k.atk<13&&!k.hitDone&&!dragon.dead){
+    const sw={x:k.face>0?k.x+k.w:k.x-55,y:k.y-10,w:55,h:50};
+    if(hit(sw,dragonBox())){
+      k.hitDone=true;
+      const dmg=dragon.state==='stunned'?28:14;
+      dragon.hp=Math.max(0,dragon.hp-dmg);dragon.hurt=10;shake=Math.max(shake,5);
+      burst(sw.x+(k.face>0?50:5),sw.y+25,16,'#ffd27a',5,30);
+      burst(sw.x+(k.face>0?50:5),sw.y+25,8,'#7a1010',3,40,4);
+      if(dragon.hp<=0)killDragon();
+    }
+  }
+}
+
+function setState(s,t){dragon.state=s;dragon.t=t;dragon.shots=0;}
+function nextAttack(){
+  const p2=phase2(),r=Math.random();
+  if(r<.35)setState('fireballs',p2?150:130);
+  else if(r<.6)setState('rain',p2?200:170);
+  else if(r<.85){setState('swoopPrep',50);}
+  else setState('stomp',60);
+}
+
+function updateDragon(){
+  const d=dragon,k=knight,p2=phase2();
+  d.flap+=d.state==='stunned'?0.05:(p2?0.28:0.2);d.hurt--;d.t--;
+  if(d.dead){d.vy+=.3;d.y=Math.min(GROUND-40,d.y+d.vy);d.flap=0;if(Math.random()<.4)burst(d.x+rand(-60,60),d.y+rand(-30,30),2,'#ff8a2a',2,40);return;}
+  if(d.state!=='swoop')d.face=k.x+15<d.x?-1:1;
+  const hoverTo=(tx,ty,e=.04)=>{d.x+=(tx-d.x)*e;d.y+=(ty-d.y)*e+Math.sin(time*.05)*.6;};
+  switch(d.state){
+    case 'hover':
+      hoverTo(k.x<W/2?720:240,200);
+      if(d.t<=0)nextAttack();break;
+    case 'fireballs':
+      hoverTo(d.x,180,.03);
+      if(d.t%(p2?22:32)===0){
+        const hx=d.x+d.face*80,hy=d.y-20,a=Math.atan2(k.y+28-hy,k.x+15-hx),s=p2?7:5.5;
+        fireballs.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:14});
+        if(p2){fireballs.push({x:hx,y:hy,vx:Math.cos(a+.25)*s,vy:Math.sin(a+.25)*s,r:11},{x:hx,y:hy,vx:Math.cos(a-.25)*s,vy:Math.sin(a-.25)*s,r:11});}
+        burst(hx,hy,10,'#ffb02a',3,20);
+      }
+      if(d.t<=0)setState('hover',60);break;
+    case 'rain':
+      hoverTo(W/2,110,.04);
+      if(d.t%(p2?12:18)===0&&d.t>30){
+        const tx=Math.random()<.4?k.x+15+rand(-40,40):rand(40,W-40);
+        meteors.push({x:tx,y:-30,vy:0,warn:50,r:16});
+      }
+      if(d.t<=0)setState('hover',60);break;
+    case 'swoopPrep':
+      d.y+=(140-d.y)*.08;d.x+=d.face*-1.5;
+      if(d.t%6===0)burst(d.x+d.face*80,d.y-20,4,'#ff3b2a',2,20);
+      if(d.t<=0){setState('swoop',999);d.vx=d.face*(p2?14:11);d.dir=d.face;}
+      break;
+    case 'swoop':
+      d.x+=d.vx;d.face=d.dir;
+      d.y+=((GROUND-70)-d.y)*.12;
+      if(hit(dragonBox(),k))hurtKnight(p2?22:18,d.x);
+      if(d.x<-120||d.x>W+120){d.x=d.x<0?-100:W+100;setState('return',70);}
+      break;
+    case 'return':
+      hoverTo(d.x<0?180:780,200,.06);if(d.t<=0)setState(Math.random()<.5?'hover':'stomp',40);break;
+    case 'stomp':
+      if(d.t>20){hoverTo(k.x+15,90,.08);}
+      else{d.vy=(d.vy||0)+1.4;d.y+=d.vy;
+        if(d.y+d.h/2>=GROUND){d.y=GROUND-d.h/2;d.vy=0;shake=18;
+          burst(d.x,GROUND,40,'#a08a70',6,40,4);
+          // shockwaves
+          fireballs.push({x:d.x-90,y:GROUND-14,vx:-6,vy:0,r:14,wave:true},{x:d.x+90,y:GROUND-14,vx:6,vy:0,r:14,wave:true});
+          if(hit(dragonBox(),k))hurtKnight(25,d.x);
+          setState('stunned',p2?110:150);}
+      }break;
+    case 'stunned':
+      if(d.t%60===0&&k.hp>0&&k.hp<100){k.hp=Math.min(100,k.hp+2);
+        for(let i=0;i<10;i++)particles.push({x:k.x+15+rand(-18,18),y:k.y+rand(0,56),vx:rand(-.4,.4),vy:rand(-2.5,-1),life:40,max:40,col:'#5aff9a',size:rand(2,4)});}
+      if(d.t%10===0)particles.push({x:d.x+d.face*85+rand(-10,10),y:d.y-60,vx:0,vy:-.6,life:40,max:40,col:'#ffe066',size:4,star:true});
+      if(d.t<=0){setState('hover',90);d.vy=0;}break;
+  }
+  d.x=Math.max(-150,Math.min(W+150,d.x));
+}
+
+function updateProjectiles(){
+  const kb={x:knight.x+4,y:knight.y+4,w:knight.w-8,h:knight.h-8};
+  fireballs=fireballs.filter(f=>{
+    f.x+=f.vx;f.y+=f.vy;
+    particles.push({x:f.x,y:f.y,vx:rand(-.5,.5),vy:rand(-1,0),life:20,max:20,col:f.wave?'#ffcf5a':'#ff7a1a',size:f.r*.5});
+    if(hit({x:f.x-f.r,y:f.y-f.r,w:f.r*2,h:f.r*2},kb)&&knight.inv<=0&&knight.roll<=0){hurtKnight(f.wave?12:10,f.x);return false;}
+    if(f.y>GROUND-4&&!f.wave){burst(f.x,GROUND,12,'#ff7a1a',3,25);return false;}
+    return f.x>-50&&f.x<W+50&&f.y<H+50;
+  });
+  meteors=meteors.filter(m=>{
+    if(m.warn>0){m.warn--;return true;}
+    m.vy+=.6;m.y+=m.vy;
+    particles.push({x:m.x,y:m.y,vx:rand(-.5,.5),vy:-1,life:18,max:18,col:'#ff5a1a',size:7});
+    if(hit({x:m.x-m.r,y:m.y-m.r,w:m.r*2,h:m.r*2},kb))hurtKnight(14,m.x);
+    if(m.y>=GROUND-6){burst(m.x,GROUND,18,'#ffae3a',4,30);shake=Math.max(shake,4);return false;}
+    return true;
+  });
+  particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.star?0:.08;return --p.life>0;});
+}
+
+function killDragon(){
+  dragon.dead=true;dragon.vy=0;shake=25;
+  for(let i=0;i<5;i++)setTimeout(()=>{burst(dragon.x+rand(-60,60),dragon.y+rand(-40,40),40,'#ffb02a',7,60,4);shake=15;},i*250);
+  setTimeout(()=>end(true),2200);
+}
+
+// ---------- draw ----------
+function drawCastle(){
+  // wall gradient
+  const g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,'#1b1214');g.addColorStop(1,'#3a2a26');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,GROUND);
+  // bricks
+  ctx.strokeStyle='#0000004d';ctx.lineWidth=2;
+  for(let y=0;y<GROUND;y+=30){const off=(y/30)%2?30:0;
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    for(let x=off;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+30);ctx.stroke();}}
+  // windows with moon light
+  [[200,80],[480,60],[760,80]].forEach(([x,y])=>{
+    const wg=ctx.createLinearGradient(0,y,0,y+150);wg.addColorStop(0,'#2c3d6b');wg.addColorStop(1,'#141a33');
+    ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(x-35,y+150);ctx.lineTo(x-35,y+40);ctx.arc(x,y+40,35,Math.PI,0);ctx.lineTo(x+35,y+150);ctx.fill();
+    ctx.fillStyle='#e8eaff';ctx.beginPath();ctx.arc(x+10,y+40,9,0,7);ctx.fill();
+    ctx.strokeStyle='#120b0a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y+5);ctx.lineTo(x,y+150);ctx.moveTo(x-35,y+90);ctx.lineTo(x+35,y+90);ctx.stroke();
+    ctx.strokeStyle='#5a4238';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x-35,y+150);ctx.lineTo(x-35,y+40);ctx.arc(x,y+40,35,Math.PI,0);ctx.lineTo(x+35,y+150);ctx.stroke();
+  });
+  // banners
+  [[340],[620]].forEach(([x])=>{
+    ctx.fillStyle='#7a1418';ctx.beginPath();ctx.moveTo(x-28,40);ctx.lineTo(x+28,40);ctx.lineTo(x+28,200);ctx.lineTo(x,180);ctx.lineTo(x-28,200);ctx.fill();
+    ctx.fillStyle='#d9a441';ctx.beginPath();ctx.arc(x,100,14,0,7);ctx.fill();
+    ctx.fillStyle='#7a1418';ctx.beginPath();ctx.arc(x,100,7,0,7);ctx.fill();
+    ctx.fillStyle='#5a4238';ctx.fillRect(x-34,36,68,6);
+  });
+  // pillars
+  [40,W-40].forEach(x=>{const pg=ctx.createLinearGradient(x-30,0,x+30,0);pg.addColorStop(0,'#2a1e1c');pg.addColorStop(.5,'#5a4a44');pg.addColorStop(1,'#2a1e1c');
+    ctx.fillStyle=pg;ctx.fillRect(x-30,0,60,GROUND);});
+  // torches
+  [[110,250],[W-110,250],[480,270]].forEach(([x,y])=>{
+    const fl=Math.sin(time*.3+x)*3+rand(-1,1);
+    const lg=ctx.createRadialGradient(x,y-15,5,x,y-15,140);lg.addColorStop(0,'#ffaa4a55');lg.addColorStop(1,'#ffaa4a00');
+    ctx.fillStyle=lg;ctx.fillRect(x-140,y-155,280,280);
+    ctx.fillStyle='#3a2a1a';ctx.fillRect(x-4,y,8,26);ctx.fillRect(x-9,y-4,18,6);
+    ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.ellipse(x,y-14,8,16+fl,0,0,7);ctx.fill();
+    ctx.fillStyle='#ffe07a';ctx.beginPath();ctx.ellipse(x,y-10,4,9+fl*.5,0,0,7);ctx.fill();
+  });
+  // floor
+  const fg=ctx.createLinearGradient(0,GROUND,0,H);fg.addColorStop(0,'#4a3a32');fg.addColorStop(1,'#1a1210');
+  ctx.fillStyle=fg;ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.strokeStyle='#00000066';for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x-40,H);ctx.stroke();}
+  ctx.fillStyle='#6a5248';ctx.fillRect(0,GROUND,W,4);
+  // carpet
+  ctx.fillStyle='#6a1216';ctx.fillRect(260,GROUND+4,440,14);ctx.fillStyle='#d9a441';ctx.fillRect(260,GROUND+8,440,2);
+}
+
+function drawKnight(){
+  const k=knight;
+  if(k.inv>0&&Math.floor(k.inv/4)%2)return;
+  ctx.save();ctx.translate(k.x+k.w/2,k.y+k.h);ctx.scale(k.face,1);
+  // shadow
+  ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,GROUND-(k.y+k.h),20,5,0,0,7);ctx.fill();
+  if(k.roll>0){ctx.rotate((20-k.roll)/20*Math.PI*2);ctx.translate(0,-20);
+    ctx.fillStyle='#9aa4b8';ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.fill();ctx.fillStyle='#2a4a9a';ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();ctx.restore();return;}
+  const sw=Math.sin(k.walk)*6;
+  // legs
+  ctx.fillStyle='#5a6274';ctx.fillRect(-9+sw*.5,-18,7,18);ctx.fillRect(2-sw*.5,-18,7,18);
+  ctx.fillStyle='#2a2a30';ctx.fillRect(-10+sw*.5,-4,9,4);ctx.fillRect(1-sw*.5,-4,9,4);
+  // cape
+  ctx.fillStyle='#8a1a22';ctx.beginPath();ctx.moveTo(-6,-46);ctx.lineTo(-18-Math.abs(k.vx)*1.5,-12+Math.sin(time*.2)*2);ctx.lineTo(-4,-16);ctx.fill();
+  // body armor
+  const ag=ctx.createLinearGradient(-12,0,12,0);ag.addColorStop(0,'#7a8498');ag.addColorStop(.5,'#d8dee8');ag.addColorStop(1,'#7a8498');
+  ctx.fillStyle=ag;ctx.beginPath();ctx.roundRect(-11,-44,22,28,4);ctx.fill();
+  ctx.fillStyle='#2a4a9a';ctx.fillRect(-11,-24,22,5);
+  // helmet
+  ctx.fillStyle=ag;ctx.beginPath();ctx.roundRect(-9,-60,18,18,6);ctx.fill();
+  ctx.fillStyle='#111';ctx.fillRect(0,-54,9,3);
+  ctx.fillStyle='#c22';ctx.beginPath();ctx.moveTo(-2,-60);ctx.quadraticCurveTo(-14,-72,-18,-58);ctx.lineTo(-4,-58);ctx.fill();
+  // shield (back arm)
+  ctx.fillStyle='#2a4a9a';ctx.beginPath();ctx.moveTo(-16,-40);ctx.lineTo(-4,-40);ctx.lineTo(-4,-26);ctx.lineTo(-10,-20);ctx.lineTo(-16,-26);ctx.fill();
+  ctx.fillStyle='#d9a441';ctx.fillRect(-11,-37,2,12);ctx.fillRect(-14,-33,8,2);
+  // sword arm
+  let ang=-0.6;
+  if(k.atk>0){const p=1-k.atk/16;ang=-2.2+p*3.2;}
+  ctx.save();ctx.translate(6,-38);ctx.rotate(ang);
+  ctx.fillStyle='#7a8498';ctx.fillRect(0,-3,12,6);
+  ctx.fillStyle='#5a3a1a';ctx.fillRect(12,-2,6,4);
+  ctx.fillStyle='#d9a441';ctx.fillRect(17,-7,3,14);
+  const bg=ctx.createLinearGradient(20,0,62,0);bg.addColorStop(0,'#eef3ff');bg.addColorStop(1,'#9fb4d8');
+  ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(20,-3);ctx.lineTo(58,-2);ctx.lineTo(64,0);ctx.lineTo(58,2);ctx.lineTo(20,3);ctx.fill();
+  ctx.restore();
+  // slash arc
+  if(k.atk>4&&k.atk<14){ctx.strokeStyle=`rgba(255,240,200,${k.atk/14})`;ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(6,-38,62,-2.0,ang,false);ctx.stroke();}
+  ctx.restore();
+}
+
+function drawDragon(){
+  const d=dragon;
+  ctx.save();ctx.translate(d.x,d.y);ctx.scale(d.face,1);
+  if(d.dead)ctx.rotate(.3);
+  // shadow on floor
+  ctx.save();ctx.scale(d.face,1);ctx.fillStyle='#0005';ctx.beginPath();
+  ctx.ellipse(0,GROUND-d.y,Math.max(30,110-(GROUND-d.y)*.2),10,0,0,7);ctx.fill();ctx.restore();
+  const p2=phase2();
+  const body=d.hurt>0?'#ffffff':(p2?'#8a1010':'#5a1a2a');
+  const belly=d.hurt>0?'#ffffff':'#d98a3a';
+  const flapA=Math.sin(d.flap)*0.8;
+  // back wing
+  ctx.save();ctx.translate(-10,-30);ctx.rotate(-flapA*.8-.3);
+  ctx.fillStyle=p2?'#4a0808':'#3a1020';
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-40,-110);ctx.lineTo(-90,-60);ctx.lineTo(-70,-40);ctx.lineTo(-100,-10);ctx.closePath();ctx.fill();ctx.restore();
+  // tail
+  ctx.strokeStyle=body;ctx.lineWidth=18;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-60,10);ctx.quadraticCurveTo(-120,30+Math.sin(time*.08)*15,-150,-10+Math.sin(time*.08)*20);ctx.stroke();
+  ctx.fillStyle=body;ctx.beginPath();const tx=-150,ty=-10+Math.sin(time*.08)*20;
+  ctx.moveTo(tx,ty);ctx.lineTo(tx-25,ty-15);ctx.lineTo(tx-10,ty+10);ctx.fill();
+  // legs
+  ctx.fillStyle=body;ctx.fillRect(-45,25,20,28);ctx.fillRect(25,25,20,28);
+  ctx.fillStyle='#eee';for(const lx of[-45,25])for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(lx+i*7,53);ctx.lineTo(lx+i*7+3,60);ctx.lineTo(lx+i*7+6,53);ctx.fill();}
+  // body
+  const bgr=ctx.createRadialGradient(0,-10,10,0,0,90);bgr.addColorStop(0,d.hurt>0?'#fff':(p2?'#b02020':'#7a2a3a'));bgr.addColorStop(1,body);
+  ctx.fillStyle=bgr;ctx.beginPath();ctx.ellipse(0,0,80,45,0,0,7);ctx.fill();
+  ctx.fillStyle=belly;ctx.beginPath();ctx.ellipse(10,18,55,20,0,0,Math.PI);ctx.fill();
+  // spikes
+  ctx.fillStyle='#e8c060';for(let i=-3;i<=2;i++){ctx.beginPath();ctx.moveTo(i*22-8,-40);ctx.lineTo(i*22,-58);ctx.lineTo(i*22+8,-40);ctx.fill();}
+  // neck & head
+  ctx.strokeStyle=body;ctx.lineWidth=26;
+  const hy=d.state==='stunned'?-10+Math.sin(time*.1)*5:-55;
+  ctx.beginPath();ctx.moveTo(50,-15);ctx.quadraticCurveTo(80,-60,90,hy);ctx.stroke();
+  ctx.save();ctx.translate(95,hy);
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,30,20,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(10,-10);ctx.lineTo(48,-2);ctx.lineTo(48,8);ctx.lineTo(10,14);ctx.fill();
+  // horns
+  ctx.fillStyle='#e8d8b0';ctx.beginPath();ctx.moveTo(-10,-15);ctx.lineTo(-38,-38);ctx.lineTo(-2,-20);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-2,-18);ctx.lineTo(-20,-44);ctx.lineTo(6,-20);ctx.fill();
+  // teeth
+  ctx.fillStyle='#fff';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(16+i*8,8);ctx.lineTo(19+i*8,15);ctx.lineTo(22+i*8,8);ctx.fill();}
+  // eye
+  if(d.state==='stunned'){ctx.strokeStyle='#ffe066';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(4,-10);ctx.lineTo(14,-2);ctx.moveTo(14,-10);ctx.lineTo(4,-2);ctx.stroke();}
+  else{ctx.shadowColor='#ffcc00';ctx.shadowBlur=15;ctx.fillStyle='#ffdd33';ctx.beginPath();ctx.ellipse(8,-6,7,5,0,0,7);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle='#000';ctx.fillRect(7,-10,3,9);}
+  // mouth glow
+  if(d.state==='fireballs'||d.state==='swoopPrep'){ctx.shadowColor='#ff6a00';ctx.shadowBlur=25;ctx.fillStyle='#ffae3a';ctx.beginPath();ctx.arc(46,4,6+Math.sin(time*.5)*2,0,7);ctx.fill();ctx.shadowBlur=0;}
+  ctx.restore();
+  // front wing
+  ctx.save();ctx.translate(0,-30);ctx.rotate(-flapA);
+  const wg=ctx.createLinearGradient(0,0,-60,-120);wg.addColorStop(0,body);wg.addColorStop(1,p2?'#ff4a2a':'#a03a5a');
+  ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.lineTo(-100,-80);ctx.lineTo(-80,-55);ctx.lineTo(-120,-25);ctx.lineTo(-70,-15);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#2a0a10';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.moveTo(-5,-5);ctx.lineTo(-100,-80);ctx.moveTo(-5,-5);ctx.lineTo(-120,-25);ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawProjectiles(){
+  meteors.forEach(m=>{
+    if(m.warn>0){const a=.3+.4*Math.sin(m.warn*.5);ctx.fillStyle=`rgba(255,60,30,${a})`;ctx.beginPath();ctx.ellipse(m.x,GROUND+2,24,6,0,0,7);ctx.fill();return;}
+    ctx.shadowColor='#ff6a00';ctx.shadowBlur=20;ctx.fillStyle='#ffb04a';ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.fill();ctx.shadowBlur=0;
+  });
+  fireballs.forEach(f=>{ctx.shadowColor='#ff6a00';ctx.shadowBlur=25;
+    const g=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);g.addColorStop(0,'#fff6c0');g.addColorStop(.5,f.wave?'#ffd04a':'#ff9a2a');g.addColorStop(1,'#ff3a0a');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();ctx.shadowBlur=0;});
+}
+function drawParticles(){
+  ctx.globalCompositeOperation='lighter';
+  particles.forEach(p=>{ctx.globalAlpha=p.life/p.max;ctx.fillStyle=p.col;
+    if(p.star){ctx.font='16px serif';ctx.fillText('★',p.x,p.y);}else{ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fill();}});
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+
+function render(){
+  ctx.save();
+  if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.88;if(shake<.5)shake=0;}
+  drawCastle();drawDragon();drawKnight();drawProjectiles();drawParticles();
+  ctx.restore();
+  if(flash>0){ctx.fillStyle=`rgba(255,0,0,${flash/30})`;ctx.fillRect(0,0,W,H);flash--;}
+  if(running&&dragon.state==='stunned'&&!dragon.dead){ctx.font="700 22px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ffe066';ctx.fillText('ΕΠΙΘΕΣΗ ΤΩΡΑ! ×2',W/2,80);}
+  if(running&&phase2()&&dragon.hp>dragon.max/2-30&&!dragon.dead){ctx.font="900 34px Cinzel";ctx.textAlign='center';ctx.fillStyle='#ff4a2a';ctx.fillText('Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!',W/2,140);}
+  kFill.style.width=knight.hp+'%';dFill.style.width=(dragon.hp/dragon.max*100)+'%';
+}
+
+function loop(ts){
+  if(!last)last=ts;let dt=ts-last;
+  // fixed 60fps step
+  while(dt>=16.6){if(running){time++;updateKnight();updateDragon();updateProjectiles();}else time++;dt-=16.6;last+=16.6;}
+  render();requestAnimationFrame(loop);
+}
+
+function end(win){
+  if(!running)return;running=false;
+  document.getElementById('ovTitle').textContent=win?'🏆 Νίκη!':'💀 Ηττήθηκες';
+  document.getElementById('ovText').textContent=win?'Ο παντοδύναμος Ignaroth έπεσε! Το κάστρο σώθηκε και το όνομά σου θα τραγουδιέται για αιώνες.':'Οι φλόγες του δράκου σε κατέκαψαν... Το κάστρο σε χρειάζεται — σήκω και ξαναπολέμησε!';
+  document.getElementById('ovKeys').style.display='none';
+  btn.textContent='Ξανά στη Μάχη';
+  setTimeout(()=>ov.classList.remove('hidden'),win?0:600);
+}
+btn.onclick=()=>{reset();ov.classList.add('hidden');running=true;};
+reset();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
