@@ -135,7 +135,7 @@ button.hidden{display:none}
       <div class="stage-pill" id="stagePill">Πίστα 1 / 5</div>
       <div class="hud-actions">
         <button id="pauseBtn" class="hud-btn" title="Παύση (Esc / P)">⏸ Παύση</button>
-        <button id="exitHudBtn" class="hud-btn exit-hud" title="Έξοδος από το παιχνίδι">✕ Έξοδος</button>
+        <button id="exitHudBtn" class="hud-btn exit-hud" title="Επιστροφή στο Αρχικό Μενού">🏠 Μενού</button>
         <button id="fs" class="hud-btn" title="Πλήρης οθόνη">⛶</button>
       </div>
     </div>
@@ -2009,6 +2009,7 @@ let secondaryAction=()=>startGame(2);
 let tertiaryAction=()=>startGame(3);
 let quaternaryAction=()=>startGame(4);
 let quinaryAction=()=>startGame(5);
+let exitAction=()=>confirmExitGame();
 
 function showOverlay(){
   clearInput();
@@ -2058,6 +2059,7 @@ function showMainMenu(targetStage=1){
   btn5.classList.remove('hidden');
   btn5.classList.add('gold');
   btnExit.classList.remove('hidden');
+  btnExit.textContent='🚪 Έξοδος';
   ovTitle.textContent='Το Κάστρο σε Κίνδυνο';
   ovText.textContent='Πέντε θρυλικοί δράκοι απειλούν το κάστρο — και στην κορυφή περιμένει ο Χρυσός Βασιλιάς Αστραίος! Μόνο εσύ, γενναίε ιππότη, μπορείς να τους νικήσεις όλους!';
   ovTip.textContent='Όταν ο δράκος προσγειωθεί και είναι ζαλισμένος, δέχεται διπλή ζημιά! Στην 5η πίστα πιάσε τα Χρυσά Αστέρια ✨ για υπερδύναμη!';
@@ -2071,7 +2073,14 @@ function showMainMenu(targetStage=1){
   tertiaryAction=()=>startGame(3);
   quaternaryAction=()=>startGame(4);
   quinaryAction=()=>startGame(5);
+  exitAction=()=>confirmExitGame();
   showOverlay();
+}
+
+function exitToMenu(){
+  userExitedFs=true;
+  exitFull();
+  showMainMenu(1);
 }
 
 function startGame(targetStage){
@@ -2092,16 +2101,16 @@ function pauseGame(){
   btn3.classList.remove('hidden','green');
   btn4.classList.add('hidden');
   btn5.classList.add('hidden');
-  btnExit.classList.remove('hidden');
+  btnExit.classList.add('hidden');
   ovTitle.textContent='⏸ Παύση';
   ovText.textContent=stage===5?'Βρίσκεσαι στην Τελική Πίστα 5 ενάντια στον Χρυσό Βασιλιά Αστραίο 👑.':(stage===4?'Βρίσκεσαι στην Πίστα 4 ενάντια στον μπλε δράκο Εφιάλτη.':(stage===3?'Βρίσκεσαι στην Πίστα 3 ενάντια στον πράσινο δράκο Λεωνίδα.':(stage===2?'Βρίσκεσαι στην Πίστα 2 ενάντια στον Δάριο.':'Βρίσκεσαι στην Πίστα 1 ενάντια στον Ignaroth.')));
-  ovTip.textContent='Πάτα «Συνέχεια» για να επιστρέψεις ή «Έξοδος» για να κλείσεις το παιχνίδι.';
+  ovTip.textContent='Πάτα «Συνέχεια» για να επιστρέψεις στη μάχη ή «Αρχικό Μενού» για να αλλάξεις πίστα.';
   btn.textContent='▶ Συνέχεια';
   btn2.textContent='🔄 Επανεκκίνηση';
   btn3.textContent='🏠 Αρχικό Μενού';
   primaryAction=()=>resumeGame();
   secondaryAction=()=>startGame(stage);
-  tertiaryAction=()=>showMainMenu(1);
+  tertiaryAction=()=>exitToMenu();
   showOverlay();
 }
 
@@ -2112,27 +2121,36 @@ function resumeGame(){
   hideOverlay();
 }
 
-function exitGame(){
+function confirmExitGame(){
   userExitedFs=true;
   exitFull();
   running=false;
   paused=false;
   clearTimers();
   clearInput();
-  try{window.close();}catch(e){}
   ovKeys.style.display='none';
   btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn');
   btn2.classList.add('hidden');
   btn3.classList.add('hidden');
   btn4.classList.add('hidden');
   btn5.classList.add('hidden');
-  btnExit.classList.add('hidden');
+  btnExit.classList.remove('hidden');
+  btnExit.textContent='✕ Κλείσιμο Εφαρμογής';
   ovTitle.textContent='👋 Έξοδος από το Παιχνίδι';
-  ovText.textContent='Η μάχη σταμάτησε και βγήκες από την πλήρη οθόνη.';
-  ovTip.textContent='Στο tablet: σύρε από το κάτω μέρος της οθόνης ή πάτα το κουμπί Home / Πίσω για να κλείσεις την εφαρμογή ή την καρτέλα.';
+  ovText.textContent='Βγήκες από την πλήρη οθόνη. Θέλεις να επιστρέψεις στο μενού ή να κλείσεις την εφαρμογή;';
+  ovTip.textContent='Στο tablet μπορείς επίσης να σύρεις από το κάτω μέρος ή να πατήσεις Home / Πίσω χωρίς να κλείσεις τίποτα από εδώ.';
   btn.textContent='🏠 Επιστροφή στο Μενού';
   primaryAction=()=>showMainMenu(1);
+  exitAction=()=>closeAppNow();
   showOverlay();
+}
+
+function closeAppNow(){
+  exitFull();
+  try{window.close();}catch(e){}
+  btnExit.classList.add('hidden');
+  ovText.textContent='Ο browser δεν επιτρέπει αυτόματο κλείσιμο της καρτέλας.';
+  ovTip.textContent='Κλείσε την καρτέλα ή την εφαρμογή από το κουμπί Home / Πίσω του tablet ή του browser.';
 }
 
 function end(win){
@@ -2144,7 +2162,7 @@ function end(win){
   btn3.classList.add('hidden');
   btn4.classList.add('hidden');
   btn5.classList.add('hidden');
-  btnExit.classList.remove('hidden');
+  btnExit.classList.add('hidden');
 
   if(win&&stage===1){
     applyStageTheme();
@@ -2154,8 +2172,11 @@ function end(win){
     btn.textContent='Πίστα 2: Ενάντια στον Δάριο! 🐉';
     btn.classList.add('darius-btn');
     btn2.textContent='Ξανά Πίστα 1';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
     primaryAction=()=>startGame(2);
     secondaryAction=()=>startGame(1);
+    tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
@@ -2168,8 +2189,11 @@ function end(win){
     btn.textContent='Πίστα 3: Ενάντια στον Λεωνίδα! 🐉';
     btn.classList.add('leonidas-btn');
     btn2.textContent='Ξανά Πίστα 2';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
     primaryAction=()=>startGame(3);
     secondaryAction=()=>startGame(2);
+    tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
@@ -2182,8 +2206,11 @@ function end(win){
     btn.textContent='Πίστα 4: Ενάντια στον Εφιάλτη! 🐉';
     btn.classList.add('efialtis-btn');
     btn2.textContent='Ξανά Πίστα 3';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
     primaryAction=()=>startGame(4);
     secondaryAction=()=>startGame(3);
+    tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
@@ -2196,8 +2223,11 @@ function end(win){
     btn.textContent='👑 Τελική Πίστα 5: Αστραίος!';
     btn.classList.add('astraios-btn');
     btn2.textContent='Ξανά Πίστα 4';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
     primaryAction=()=>startGame(5);
     secondaryAction=()=>startGame(4);
+    tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
@@ -2213,7 +2243,7 @@ function end(win){
     btn3.classList.remove('hidden');
     primaryAction=()=>startGame(1);
     secondaryAction=()=>startGame(5);
-    tertiaryAction=()=>showMainMenu(1);
+    tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
@@ -2226,7 +2256,7 @@ function end(win){
     btn.classList.add('astraios-btn');
     btn2.textContent='🏠 Αρχικό Μενού';
     primaryAction=()=>startGame(5);
-    secondaryAction=()=>showMainMenu(1);
+    secondaryAction=()=>exitToMenu();
   }else if(stage===4){
     ovTitle.textContent='💀 Ηττήθηκες από τον Εφιάλτη';
     ovText.textContent='Ο μπλε δράκος Εφιάλτης σε λύγισε... Σήκω ξανά, γενναίε ιππότη — έχεις σπαθί, τόξο και σύμμαχο στο πλευρό σου!';
@@ -2235,7 +2265,7 @@ function end(win){
     btn.classList.add('efialtis-btn');
     btn2.textContent='🏠 Αρχικό Μενού';
     primaryAction=()=>startGame(4);
-    secondaryAction=()=>showMainMenu(1);
+    secondaryAction=()=>exitToMenu();
   }else if(stage===3){
     ovTitle.textContent='💀 Ηττήθηκες από τον Λεωνίδα';
     ovText.textContent='Η πράσινη δύναμη του Λεωνίδα σε λύγισε... Σήκω ξανά, γενναίε ιππότη — έχεις σπαθί, τόξο και σύμμαχο στο πλευρό σου!';
@@ -2244,7 +2274,7 @@ function end(win){
     btn.classList.add('leonidas-btn');
     btn2.textContent='🏠 Αρχικό Μενού';
     primaryAction=()=>startGame(3);
-    secondaryAction=()=>showMainMenu(1);
+    secondaryAction=()=>exitToMenu();
   }else if(stage===2){
     ovTitle.textContent='💀 Ηττήθηκες από τον Δάριο';
     ovText.textContent='Η σκοτεινή μωβ δύναμη του Δάριου σε λύγισε... Σήκω ξανά, γενναίε ιππότη — η 2η πίστα σε περιμένει!';
@@ -2252,8 +2282,11 @@ function end(win){
     btn.textContent='Ξανά στην Πίστα 2 🐉';
     btn.classList.add('darius-btn');
     btn2.textContent='Από την Αρχή (Πίστα 1)';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
     primaryAction=()=>startGame(2);
     secondaryAction=()=>startGame(1);
+    tertiaryAction=()=>exitToMenu();
   }else{
     ovTitle.textContent='💀 Ηττήθηκες';
     ovText.textContent='Οι φλόγες του δράκου σε κατέκαψαν... Το κάστρο σε χρειάζεται — σήκω και ξαναπολέμησε!';
@@ -2280,13 +2313,13 @@ function end(win){
 
 fsBtn.onclick=goFull;
 pauseBtn.onclick=()=>paused?resumeGame():pauseGame();
-exitHudBtn.onclick=exitGame;
+exitHudBtn.onclick=exitToMenu;
 btn.onclick=()=>primaryAction();
 btn2.onclick=()=>secondaryAction();
 btn3.onclick=()=>tertiaryAction();
 btn4.onclick=()=>quaternaryAction();
 btn5.onclick=()=>quinaryAction();
-btnExit.onclick=exitGame;
+btnExit.onclick=()=>exitAction();
 document.addEventListener('fullscreenchange',updateFsBtn);
 document.addEventListener('webkitfullscreenchange',updateFsBtn);
 updateFsBtn();
