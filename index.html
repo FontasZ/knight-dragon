@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#3b1a12">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Ο Ιππότης και ο Δράκος — Πίστα 1–7 (Δικέφαλος)</title>
-<meta name="description" content="Παιχνίδι δράσης: ένας ιππότης πολεμά 7 θρυλικούς δράκους — Ignaroth, Δάριο, Λεωνίδα, Εφιάλτη, Αστραίο, Έρεβο και τον Δικέφαλο Τιτάνα!">
+<title>Ο Ιππότης και ο Δράκος — Πίστα 1–8 (Μπισκοτόδρακος 🍪🎅)</title>
+<meta name="description" content="Παιχνίδι δράσης: ένας ιππότης πολεμά 8 θρυλικούς δράκους — Ignaroth, Δάριο, Λεωνίδα, Εφιάλτη, Αστραίο, Έρεβο, Δικέφαλο Τιτάνα και τον Χριστουγεννιάτικο Μπισκοτόδρακο!">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -20,6 +20,7 @@ body.stage4{background:radial-gradient(circle at 50% 0%,#0c2454,#030712 72%)}
 body.stage5{background:radial-gradient(circle at 50% 0%,#422806,#120924 48%,#04030c 82%)}
 body.stage6{background:radial-gradient(circle at 50% 0%,#1a0826,#07030c 52%,#010103 85%)}
 body.stage7{background:radial-gradient(circle at 22% 0%,#4a0c12,#0b1020 52%,#041a2b 88%)}
+body.stage8{background:radial-gradient(circle at 50% 0%,#4c1d12,#122922 50%,#071426 88%)}
 h1{font-family:Georgia,'Times New Roman',serif;font-size:2rem;letter-spacing:1.5px;margin-bottom:.6rem;
   background:linear-gradient(180deg,#ffd27a,#c9781c);-webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 0 30px #ff8a2a44;transition:filter .5s}
@@ -29,6 +30,7 @@ body.stage4 h1{background:linear-gradient(180deg,#bae6fd,#3b82f6,#c084fc);-webki
 body.stage5 h1{background:linear-gradient(180deg,#fffbeb,#facc15,#f59e0b,#38bdf8);-webkit-background-clip:text;background-clip:text;text-shadow:0 0 35px #facc1588}
 body.stage6 h1{background:linear-gradient(90deg,#4ade80,#c084fc,#ef4444);-webkit-background-clip:text;background-clip:text;text-shadow:0 0 32px #9333ea88}
 body.stage7 h1{background:linear-gradient(90deg,#fb923c,#ef4444,#e2e8f0,#38bdf8);-webkit-background-clip:text;background-clip:text;text-shadow:0 0 34px #ef444477}
+body.stage8 h1{background:linear-gradient(90deg,#fde68a,#ef4444,#ffffff,#22c55e);-webkit-background-clip:text;background-clip:text;text-shadow:0 0 34px #f59e0b77}
 .wrap{position:relative;border:3px solid #6b4a2a;border-radius:12px;box-shadow:0 0 60px #ff6a1a33,inset 0 0 20px #000;overflow:hidden;transition:border-color .5s,box-shadow .5s}
 body.stage2 .wrap{border-color:#7e22ce;box-shadow:0 0 65px #9333ea44,inset 0 0 20px #000}
 body.stage3 .wrap{border-color:#16a34a;box-shadow:0 0 65px #22c55e44,inset 0 0 20px #000}
@@ -36,6 +38,7 @@ body.stage4 .wrap{border-color:#2563eb;box-shadow:0 0 68px #3b82f655,inset 0 0 2
 body.stage5 .wrap{border-color:#facc15;box-shadow:0 0 75px #facc1566,inset 0 0 24px #000}
 body.stage6 .wrap{border-color:#7e22ce;box-shadow:0 0 80px #9333ea55,0 0 25px #ef444433,inset 0 0 30px #000}
 body.stage7 .wrap{border-color:#ef4444;box-shadow:0 0 78px #ef444455,0 0 38px #38bdf844,inset 0 0 28px #000}
+body.stage8 .wrap{border-color:#dc2626;box-shadow:0 0 78px #f59e0b55,0 0 34px #22c55e44,inset 0 0 28px #000}
 canvas{display:block;max-width:96vw;max-height:calc(100vh - 76px);width:auto;height:auto}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;overflow:hidden}
 .touch{display:none;position:fixed;bottom:18px;z-index:10;gap:14px}
@@ -63,6 +66,7 @@ body.in-menu .touch{display:none!important}
 #dFill.astraios{background:linear-gradient(90deg,#d97706,#facc15,#fef08a,#38bdf8)}
 #dFill.erevos{background:linear-gradient(90deg,#22c55e,#9333ea,#ef4444)}
 #dFill.twin{background:linear-gradient(90deg,#dc2626,#f97316,#38bdf8,#e0f2fe)}
+#dFill.cookie{background:linear-gradient(90deg,#92400e,#d97706,#fef3c7,#dc2626,#16a34a)}
 .hud-mid{display:flex;flex-direction:column;align-items:center;gap:6px}
 .stage-pill{font-family:Georgia,'Times New Roman',serif;font-size:.82rem;padding:4px 12px;border-radius:999px;background:rgba(15,8,18,.72);
   border:1px solid #ffd27a66;color:#ffd27a;text-shadow:0 1px 3px #000;white-space:nowrap;letter-spacing:.5px}
@@ -72,6 +76,7 @@ body.stage4 .stage-pill{border-color:#60a5fa88;color:#bfdbfe}
 body.stage5 .stage-pill{border-color:#fde047aa;color:#fef08a;box-shadow:0 0 14px #facc1544}
 body.stage6 .stage-pill{border-color:#a855f7aa;color:#e9d5ff;background:rgba(8,3,14,.85);box-shadow:0 0 14px #9333ea55}
 body.stage7 .stage-pill{border-color:#f97316bb;color:#fef2f2;background:rgba(18,10,20,.85);box-shadow:0 0 14px #ef444455,0 0 12px #38bdf844}
+body.stage8 .stage-pill{border-color:#fca5a5cc;color:#fef3c7;background:rgba(69,26,12,.86);box-shadow:0 0 14px #ef444466,0 0 12px #22c55e44}
 .hud-actions{display:flex;gap:6px;pointer-events:auto}
 .hud-btn{font-family:inherit;font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:8px;min-height:32px;white-space:nowrap;
   color:#ffd27a;background:rgba(28,16,12,.76);border:1px solid #ffd27a66;backdrop-filter:blur(4px);line-height:1;display:inline-flex;align-items:center;gap:4px}
@@ -81,6 +86,7 @@ body.stage4 .hud-btn{color:#dbeafe;background:rgba(10,22,48,.8);border-color:#60
 body.stage5 .hud-btn{color:#fef9c3;background:rgba(36,20,8,.82);border-color:#facc1599}
 body.stage6 .hud-btn{color:#e9d5ff;background:rgba(12,5,20,.86);border-color:#a855f799}
 body.stage7 .hud-btn{color:#fed7aa;background:rgba(24,10,16,.86);border-color:#fb923c99}
+body.stage8 .hud-btn{color:#fef3c7;background:rgba(52,20,12,.86);border-color:#f59e0b99}
 .hud-btn:hover{transform:translateY(-1px);box-shadow:0 0 12px #ffb04a66}
 .hud-btn.exit-hud{color:#fecaca;border-color:#f8717188}
 .hud-btn.exit-hud:hover{box-shadow:0 0 12px #ef444466}
@@ -94,6 +100,7 @@ body.stage7 .hud-btn{color:#fed7aa;background:rgba(24,10,16,.86);border-color:#f
 .eff.pet{background:rgba(14,116,144,.88);color:#fef08a;border-color:#38bdf8}
 .eff.grab{background:rgba(153,27,27,.94);color:#fef2f2;border-color:#fca5a5;box-shadow:0 0 12px #ef4444aa}
 .eff.luffy{background:linear-gradient(90deg,rgba(185,28,28,.94),rgba(202,138,4,.92));color:#fef9c3;border-color:#fde047;box-shadow:0 0 12px #ef4444aa}
+.eff.cookie-boss{background:linear-gradient(90deg,rgba(146,64,14,.94),rgba(185,28,28,.92));color:#fef3c7;border-color:#fde68a;box-shadow:0 0 12px #f59e0baa}
 body.stage7 .stage-pill{pointer-events:auto;cursor:pointer}
 .right{text-align:right}
 .overlay{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;
@@ -104,6 +111,7 @@ body.stage4 .overlay{background:rgba(5,12,28,.85)}
 body.stage5 .overlay{background:rgba(16,9,26,.86)}
 body.stage6 .overlay{background:rgba(6,2,12,.9)}
 body.stage7 .overlay{background:rgba(14,7,14,.88)}
+body.stage8 .overlay{background:rgba(18,12,14,.86)}
 .overlay.hidden{opacity:0;pointer-events:none}
 .overlay h2{font-family:Georgia,'Times New Roman',serif;font-size:2rem;color:#ffd27a}
 body.stage2 .overlay h2{color:#e9d5ff}
@@ -112,6 +120,7 @@ body.stage4 .overlay h2{color:#bfdbfe}
 body.stage5 .overlay h2{color:#fef08a;text-shadow:0 0 18px #facc1566}
 body.stage6 .overlay h2{color:#e9d5ff;text-shadow:0 0 20px #9333ea99}
 body.stage7 .overlay h2{color:#fed7aa;text-shadow:0 0 20px #ef444499}
+body.stage8 .overlay h2{color:#fef3c7;text-shadow:0 0 20px #ef444499}
 .overlay p{max-width:580px;line-height:1.5;opacity:.92}
 .keys{display:grid;grid-template-columns:auto auto;gap:.28rem 1rem;text-align:left;font-size:.9rem}
 kbd{background:#2a1a10;border:1px solid #8a6a40;border-radius:5px;padding:1px 7px;font-family:inherit}
@@ -131,6 +140,8 @@ button.erevos-btn{color:#f5f3ff;background:linear-gradient(90deg,#14532d,#1e0b2e
 button.erevos-btn:hover{box-shadow:0 0 30px #a855f7cc,0 0 18px #ef444488}
 button.twin-btn{color:#fff7ed;background:linear-gradient(90deg,#991b1b,#ea580c 44%,#0284c7 68%,#0c4a6e);border-color:#fde68acc;box-shadow:0 0 22px #ef444488,0 0 18px #38bdf866}
 button.twin-btn:hover{box-shadow:0 0 32px #f97316cc,0 0 24px #38bdf8aa}
+button.cookie-btn{color:#fffbeb;background:linear-gradient(90deg,#92400e,#b45309 36%,#dc2626 68%,#15803d);border-color:#fef3c7cc;box-shadow:0 0 22px #f59e0b88,0 0 18px #ef444466}
+button.cookie-btn:hover{box-shadow:0 0 32px #fbbf24cc,0 0 24px #ef4444aa}
 button.btn-sec{font-size:.88rem;padding:.6rem 1.15rem;color:#f3e6d0;background:rgba(38,22,48,.75);border:1px solid #c084fc88}
 button.btn-sec:hover{box-shadow:0 0 18px #a855f766}
 button.btn-sec.green{background:rgba(12,48,28,.78);border-color:#4ade8088;color:#dcfce7}
@@ -143,6 +154,8 @@ button.btn-sec.dark{background:linear-gradient(90deg,rgba(10,30,18,.92),rgba(20,
 button.btn-sec.dark:hover{box-shadow:0 0 26px #a855f7aa}
 button.btn-sec.twin{background:linear-gradient(90deg,rgba(127,29,29,.92),rgba(30,20,38,.92),rgba(12,74,110,.92));border-color:#fb923cbb;color:#fff7ed;box-shadow:0 0 16px #ef444466}
 button.btn-sec.twin:hover{box-shadow:0 0 26px #f97316aa,0 0 18px #38bdf888}
+button.btn-sec.cookie{background:linear-gradient(90deg,rgba(120,53,15,.94),rgba(153,27,27,.92),rgba(21,128,61,.92));border-color:#fde68acc;color:#fffbeb;box-shadow:0 0 16px #f59e0b66}
+button.btn-sec.cookie:hover{box-shadow:0 0 26px #fbbf24aa,0 0 18px #ef444488}
 button.btn-exit{font-size:.88rem;padding:.6rem 1.15rem;color:#fee2e2;background:rgba(127,29,29,.72);border:1px solid #f8717188}
 button.btn-exit:hover{box-shadow:0 0 18px #ef444466}
 button.hidden{display:none}
@@ -159,7 +172,7 @@ button.hidden{display:none}
       <div class="effects" id="effBox"></div>
     </div>
     <div class="hud-mid">
-      <div class="stage-pill" id="stagePill">Πίστα 1 / 7</div>
+      <div class="stage-pill" id="stagePill">Πίστα 1 / 8</div>
       <div class="hud-actions">
         <button id="pauseBtn" class="hud-btn" title="Παύση (Esc / P)">⏸ Παύση</button>
         <button id="exitHudBtn" class="hud-btn exit-hud" title="Επιστροφή στο Αρχικό Μενού">🏠 Μενού</button>
@@ -173,16 +186,16 @@ button.hidden{display:none}
   </div>
   <div class="overlay" id="ov">
     <h2 id="ovTitle">Το Κάστρο σε Κίνδυνο</h2>
-    <p id="ovText">Επτά θρυλικοί δράκοι απειλούν το κάστρο — και στην κορυφή περιμένει ο Δικέφαλος Τιτάνας με δύο κεφάλια και κοφτερά νύχια! Μόνο εσύ μπορείς να τους νικήσεις όλους!</p>
+    <p id="ovText">Οκτώ θρυλικοί δράκοι απειλούν το κάστρο — και στην κορυφή περιμένει η μεγάλη έκπληξη: ο Χριστουγεννιάτικος Μπισκοτόδρακος με σκούφο Άη Βασίλη! Μόνο εσύ μπορείς να τους νικήσεις όλους!</p>
     <div class="keys" id="ovKeys">
       <span><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd></span><span>Κίνηση</span>
       <span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></span><span>Άλμα</span>
       <span><kbd>J</kbd> / <kbd>Z</kbd></span><span>Επίθεση με σπαθί</span>
       <span><kbd>K</kbd> / <kbd>X</kbd></span><span>Κυλίσου (άτρωτος για λίγο)</span>
-      <span><kbd>L</kbd> / <kbd>C</kbd></span><span>🏹 Τόξο (από την αρχή σε Πίστα 3–7, αλλιώς όταν εξαγριωθεί)</span>
+      <span><kbd>L</kbd> / <kbd>C</kbd></span><span>🏹 Τόξο (από την αρχή σε Πίστα 3–8, αλλιώς όταν εξαγριωθεί)</span>
       <span><kbd>Esc</kbd> / <kbd>P</kbd></span><span>Παύση / Έξοδος</span>
     </div>
-    <p id="ovTip" style="font-size:.88rem;opacity:.8">Όταν ο δράκος προσγειωθεί και είναι ζαλισμένος, δέχεται διπλή ζημιά! Σε Πίστα 5–7 πιάσε τα Χρυσά Αστέρια ✨ για υπερδύναμη!</p>
+    <p id="ovTip" style="font-size:.88rem;opacity:.8">Όταν ο δράκος προσγειωθεί και είναι ζαλισμένος, δέχεται διπλή ζημιά! Σε Πίστα 5–8 πιάσε τα Χρυσά Αστέρια / Χριστουγεννιάτικα Δώρα 🎁 για υπερδύναμη!</p>
     <div class="btn-row">
       <button id="btn">Στη Μάχη!</button>
       <button id="btn2" class="btn-sec">Πίστα 2: Δάριος 🐉</button>
@@ -191,6 +204,7 @@ button.hidden{display:none}
       <button id="btn5" class="btn-sec gold">👑 Πίστα 5: Αστραίος</button>
       <button id="btn6" class="btn-sec dark">🖤 Πίστα 6: Έρεβος</button>
       <button id="btn7" class="btn-sec twin">🔥❄️ Πίστα 7: Δικέφαλος</button>
+      <button id="btn8" class="btn-sec cookie">🍪🎅 Πίστα 8: Μπισκοτόδρακος</button>
       <button id="btnExit" class="btn-exit">🚪 Έξοδος</button>
     </div>
   </div>
@@ -208,7 +222,7 @@ button.hidden{display:none}
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const W=cv.width,H=cv.height,GROUND=470,GRAV=0.7;
-const ov=document.getElementById('ov'),btn=document.getElementById('btn'),btn2=document.getElementById('btn2'),btn3=document.getElementById('btn3'),btn4=document.getElementById('btn4'),btn5=document.getElementById('btn5'),btn6=document.getElementById('btn6'),btn7=document.getElementById('btn7'),btnExit=document.getElementById('btnExit');
+const ov=document.getElementById('ov'),btn=document.getElementById('btn'),btn2=document.getElementById('btn2'),btn3=document.getElementById('btn3'),btn4=document.getElementById('btn4'),btn5=document.getElementById('btn5'),btn6=document.getElementById('btn6'),btn7=document.getElementById('btn7'),btn8=document.getElementById('btn8'),btnExit=document.getElementById('btnExit');
 const pauseBtn=document.getElementById('pauseBtn'),exitHudBtn=document.getElementById('exitHudBtn'),fsBtn=document.getElementById('fs');
 const kFill=document.getElementById('kFill'),dFill=document.getElementById('dFill');
 const bossName=document.getElementById('bossName'),stagePill=document.getElementById('stagePill'),effBox=document.getElementById('effBox');
@@ -247,6 +261,7 @@ let poisonOrbs=[],poisonPools=[],blindWaves=[],tornadoes=[],quakeRocks=[],bubble
 let lightnings=[],powerStars=[],petDragon=null,starCd=0,fireworkT=0;
 let ally=null,allyCalled=false,allyMsg=0;
 let luffy=null,luffyCalled=false,luffyMsg=0,luffyTaps=0;
+let cookieWarrior=null,cookieWarriorSpawned=false,cookieWarriorMsg=0;
 let shake=0,running=false,paused=false,userExitedFs=false,time=0,last=0,flash=0,flashCol='255,0,0';
 let quakeTimer=0,quakeRockCd=0,quakeWaveCd=0,stompCounter=0;
 let attackBanner={text:'',col:'#e879f9',t:0};
@@ -256,27 +271,33 @@ const starsBg=Array.from({length:52},(_,i)=>({
   x:(i*173+47)%940+10,y:(i*97+23)%390+12,r:i%5===0?2.4:(i%2?1.5:1.1),
   ph:i*0.7,col:i%7===0?'#bae6fd':(i%5===0?'#f5d0fe':'#fef08a')
 }));
+const snowflakes=Array.from({length:70},(_,i)=>({
+  x:(i*137+29)%960,y:(i*73+11)%470,r:1.4+(i%4)*0.85,
+  vy:0.55+(i%5)*0.22,ph:i*0.65
+}));
 
 function clearTimers(){pendingTimers.forEach(id=>clearTimeout(id));pendingTimers=[];}
 function later(fn,ms){const id=setTimeout(fn,ms);pendingTimers.push(id);return id;}
 function showBanner(text,col='#e879f9',t=95){attackBanner={text,col,t};}
 
 function applyStageTheme(){
-  const s2=stage===2,s3=stage===3,s4=stage===4,s5=stage===5,s6=stage===6,s7=stage===7;
+  const s2=stage===2,s3=stage===3,s4=stage===4,s5=stage===5,s6=stage===6,s7=stage===7,s8=stage===8;
   document.body.classList.toggle('stage2',s2);
   document.body.classList.toggle('stage3',s3);
   document.body.classList.toggle('stage4',s4);
   document.body.classList.toggle('stage5',s5);
   document.body.classList.toggle('stage6',s6);
   document.body.classList.toggle('stage7',s7);
+  document.body.classList.toggle('stage8',s8);
   dFill.classList.toggle('darius',s2);
   dFill.classList.toggle('leonidas',s3);
   dFill.classList.toggle('efialtis',s4);
   dFill.classList.toggle('astraios',s5);
   dFill.classList.toggle('erevos',s6);
   dFill.classList.toggle('twin',s7);
-  bossName.textContent=s7?'Δικέφαλος Τιτάνας 🔥❄️':(s6?'Έρεβος ο Εξορκισμένος 🖤':(s5?'Αστραίος ο Χρυσός Βασιλιάς 👑':(s4?'Εφιάλτης ο Μπλε 🐉':(s3?'Λεωνίδας ο Πράσινος 🐉':(s2?'Δάριος ο Μωβ 🐉':'Ignaroth ο Παντοδύναμος 🐉')))));
-  stagePill.textContent=s7?'Πίστα 7 / 7 • Δικέφαλος 🔥❄️':(s6?'Πίστα 6 / 7 • Έρεβος 🖤':(s5?'Πίστα 5 / 7 • Αστραίος 👑':(s4?'Πίστα 4 / 7 • Εφιάλτης':(s3?'Πίστα 3 / 7 • Λεωνίδας':(s2?'Πίστα 2 / 7 • Δάριος':'Πίστα 1 / 7 • Ignaroth')))));
+  dFill.classList.toggle('cookie',s8);
+  bossName.textContent=s8?'Μπισκοτόδρακος 🍪🎅':(s7?'Δικέφαλος Τιτάνας 🔥❄️':(s6?'Έρεβος ο Εξορκισμένος 🖤':(s5?'Αστραίος ο Χρυσός Βασιλιάς 👑':(s4?'Εφιάλτης ο Μπλε 🐉':(s3?'Λεωνίδας ο Πράσινος 🐉':(s2?'Δάριος ο Μωβ 🐉':'Ignaroth ο Παντοδύναμος 🐉'))))));
+  stagePill.textContent=s8?'Πίστα 8 / 8 • Μπισκοτόδρακος 🍪🎅':(s7?'Πίστα 7 / 8 • Δικέφαλος 🔥❄️':(s6?'Πίστα 6 / 8 • Έρεβος 🖤':(s5?'Πίστα 5 / 8 • Αστραίος 👑':(s4?'Πίστα 4 / 8 • Εφιάλτης':(s3?'Πίστα 3 / 8 • Λεωνίδας':(s2?'Πίστα 2 / 8 • Δάριος':'Πίστα 1 / 8 • Ignaroth'))))));
 }
 
 function reset(targetStage=stage){
@@ -285,8 +306,8 @@ function reset(targetStage=stage){
   paused=false;
   stage=targetStage;
   applyStageTheme();
-  const isDarius=stage===2,isLeonidas=stage===3,isEfialtis=stage===4,isAstraios=stage===5,isErevos=stage===6,isTwin=stage===7;
-  const maxHp=isTwin?1150:(isErevos?1050:(isAstraios?920:(isEfialtis?680:(isLeonidas?580:(isDarius?460:340)))));
+  const isDarius=stage===2,isLeonidas=stage===3,isEfialtis=stage===4,isAstraios=stage===5,isErevos=stage===6,isTwin=stage===7,isCookie=stage===8;
+  const maxHp=isCookie?1220:(isTwin?1150:(isErevos?1050:(isAstraios?920:(isEfialtis?680:(isLeonidas?580:(isDarius?460:340))))));
   knight={
     x:150,y:GROUND-56,w:30,h:56,vx:0,vy:0,face:1,hp:100,onGround:true,
     atk:0,atkCd:0,inv:0,roll:0,rollCd:0,hitDone:false,walk:0,bowCd:0,bowAnim:0,
@@ -294,14 +315,15 @@ function reset(targetStage=stage){
   };
   dragon={
     x:740,y:220,w:170,h:100,hp:maxHp,max:maxHp,
-    state:'hover',t:isTwin?62:(isErevos?52:(isAstraios?60:(isEfialtis?80:(isLeonidas?90:(isDarius?100:115))))),face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false,
-    isDarius,isLeonidas,isEfialtis,isAstraios,isErevos,isTwin,sideHit:false,slashTrail:[],enragedShown:false,lowHealed:false,lowMsg:0,spawnT:0
+    state:'hover',t:isCookie?58:(isTwin?62:(isErevos?52:(isAstraios?60:(isEfialtis?80:(isLeonidas?90:(isDarius?100:115)))))),face:-1,flap:0,hurt:0,vx:0,vy:0,targetY:220,shots:0,dead:false,
+    isDarius,isLeonidas,isEfialtis,isAstraios,isErevos,isTwin,isCookie,sideHit:false,slashTrail:[],enragedShown:false,lowHealed:false,lowMsg:0,spawnT:0
   };
   fireballs=[];meteors=[];particles=[];arrows=[];minions=[];
   poisonOrbs=[];poisonPools=[];blindWaves=[];tornadoes=[];quakeRocks=[];bubbles=[];
-  lightnings=[];powerStars=[];petDragon=null;starCd=isErevos?340:(isAstraios?310:(isTwin?240:0));fireworkT=0;
+  lightnings=[];powerStars=[];petDragon=null;starCd=isCookie?210:(isErevos?340:(isAstraios?310:(isTwin?240:0)));fireworkT=0;
   ally=null;allyCalled=false;allyMsg=0;
   luffy=null;luffyCalled=false;luffyMsg=0;luffyTaps=0;
+  cookieWarrior=null;cookieWarriorSpawned=false;cookieWarriorMsg=0;
   shake=0;flash=0;flashCol='255,0,0';
   quakeTimer=0;quakeRockCd=0;quakeWaveCd=0;stompCounter=0;
   attackBanner={text:'',col:'#e879f9',t:0};
@@ -558,7 +580,7 @@ function hurtKnight(dmg,fromX,opts={}){
   if((knight.grabbed>0&&!opts.fromGrab)||knight.inv>0||knight.roll>0)return false;
   const amount=Math.round(dmg);
   knight.hp=Math.max(0,knight.hp-amount);
-  knight.inv=opts.inv||(dragon.isTwin?(phase2()?52:44):(dragon.isErevos?(phase2()?48:42):(dragon.isAstraios?(phase2()?54:46):(dragon.isEfialtis?(phase2()?68:56):(dragon.isLeonidas?(phase2()?75:62):(dragon.isDarius?(phase2()?85:70):(phase2()?105:85)))))));
+  knight.inv=opts.inv||(dragon.isCookie?(phase2()?50:44):(dragon.isTwin?(phase2()?52:44):(dragon.isErevos?(phase2()?48:42):(dragon.isAstraios?(phase2()?54:46):(dragon.isEfialtis?(phase2()?68:56):(dragon.isLeonidas?(phase2()?75:62):(dragon.isDarius?(phase2()?85:70):(phase2()?105:85))))))));
   shake=Math.max(shake,opts.shake??12);
   flash=opts.flash??8;flashCol=opts.flashCol||'255,0,0';
   knight.vx=(knight.x>fromX?1:-1)*(opts.kbX??7);
@@ -576,7 +598,7 @@ function updateKnight(){
   const isSuper=k.superT>0;
   if(k.superT>0){
     k.superT--;
-    if(time%4===0)particles.push({x:k.x+15+rand(-18,18),y:k.y+rand(4,54),vx:rand(-.5,.5),vy:rand(-2.2,-.6),life:24,max:24,col:Math.random()<.5?'#fef08a':'#38bdf8',size:rand(2,4)});
+    if(time%4===0)particles.push({x:k.x+15+rand(-18,18),y:k.y+rand(4,54),vx:rand(-.5,.5),vy:rand(-2.2,-.6),life:24,max:24,col:dragon.isCookie?(Math.random()<.5?'#ef4444':'#4ade80'):(Math.random()<.5?'#fef08a':'#38bdf8'),size:rand(2,4)});
   }
   if(k.grabbed>0){
     // Held tightly in the Two-Headed Dragon's claws! Tap Attack/Jump/Roll 3 times to break free.
@@ -607,7 +629,7 @@ function updateKnight(){
     const spd=k.atk>0?2:(isSuper?5.7:5);
     k.vx+=(mv*spd-k.vx)*0.35;
     if(mv&&k.atk<=0)k.face=mv;
-    if(down('KeyW','ArrowUp','Space')&&k.onGround){k.vy=-14;k.onGround=false;burst(k.x+15,GROUND,8,isSuper?'#fde047':'#a08a70',2,20);}
+    if(down('KeyW','ArrowUp','Space')&&k.onGround){k.vy=-14;k.onGround=false;burst(k.x+15,GROUND,8,isSuper?'#fde047':(dragon.isCookie?'#e0f2fe':'#a08a70'),2,20);}
     if(down('KeyJ','KeyZ')&&k.atkCd<=0){
       k.atk=16;k.atkCd=isSuper?22:26;k.hitDone=false;k.swing=(k.swing||0)+1;
       if(isSuper&&!dragon.dead){
@@ -617,8 +639,11 @@ function updateKnight(){
     if(down('KeyK','KeyX')&&k.rollCd<=0&&k.onGround){k.roll=20;k.rollCd=48;k.atk=0;}
     if(hasBow()&&!dragon.dead&&down('KeyL','KeyC')&&k.bowCd<=0&&k.atk<=0){
       k.bowCd=isSuper?26:32;k.bowAnim=12;
-      const sx=k.x+15,sy=k.y+20,a=Math.atan2(dragon.y-sy,dragon.x-sx);
-      k.face=dragon.x>sx?1:-1;
+      const sx=k.x+15,sy=k.y+20;
+      const aimX=cookieWarrior&&Math.abs((cookieWarrior.x+cookieWarrior.w/2)-sx)<Math.abs(dragon.x-sx)-60?(cookieWarrior.x+cookieWarrior.w/2):dragon.x;
+      const aimY=cookieWarrior&&Math.abs((cookieWarrior.x+cookieWarrior.w/2)-sx)<Math.abs(dragon.x-sx)-60?(cookieWarrior.y+cookieWarrior.h/2):dragon.y;
+      const a=Math.atan2(aimY-sy,aimX-sx);
+      k.face=aimX>sx?1:-1;
       if(isSuper){
         [-0.14,0,0.14].forEach(off=>{
           arrows.push({x:sx,y:sy,vx:Math.cos(a+off)*14,vy:Math.sin(a+off)*14,superArrow:true});
@@ -664,13 +689,22 @@ function updateKnight(){
       const dmg=isSuper?Math.round(baseDmg*1.45):baseDmg;
       dragon.hp=Math.max(0,dragon.hp-dmg);dragon.hurt=10;shake=Math.max(shake,isSuper?7:5);
       burst(sw.x+(k.face>0?50:5),sw.y+25,isSuper?24:16,isSuper?'#fef08a':'#ffd27a',5,30);
-      burst(sw.x+(k.face>0?50:5),sw.y+25,8,dragon.isTwin?'#f97316':(dragon.isErevos?'#a855f7':(dragon.isAstraios?'#facc15':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#a855f7':'#7a1010'))))),3,40,4);
+      burst(sw.x+(k.face>0?50:5),sw.y+25,8,dragon.isCookie?'#d97706':(dragon.isTwin?'#f97316':(dragon.isErevos?'#a855f7':(dragon.isAstraios?'#facc15':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#a855f7':'#7a1010')))))),3,40,4);
+      if(dragon.isCookie)burst(sw.x+(k.face>0?50:5),sw.y+25,6,'#fef3c7',3.5,32,3);
       if(dragon.hp<=0)killDragon();
     }
   }
   if(k.atk>4&&k.atk<13){
     const sw={x:k.face>0?k.x+k.w:k.x-55,y:k.y-10,w:55,h:70};
-    minions.forEach(m=>{if(m.lastSwing!==k.swing&&hit(sw,m)){m.lastSwing=k.swing;m.hp-=(isSuper?22:14);m.hurt=8;m.x+=k.face*20;burst(m.x+18,m.y+12,10,'#ffd27a',4,25);}});
+    if(cookieWarrior&&cookieWarrior.lastSwing!==k.swing&&hit(sw,cookieWarrior)){
+      cookieWarrior.lastSwing=k.swing;
+      const dmg=isSuper?26:16;
+      cookieWarrior.hp-=dmg;cookieWarrior.hurt=10;cookieWarrior.vx=k.face*6.5;cookieWarrior.vy=-4;cookieWarrior.onGround=false;
+      shake=Math.max(shake,5);
+      burst(cookieWarrior.x+cookieWarrior.w/2,cookieWarrior.y+cookieWarrior.h/2,14,'#d97706',4.5,30,3.5);
+      burst(cookieWarrior.x+cookieWarrior.w/2,cookieWarrior.y+cookieWarrior.h/2,8,'#fef3c7',3.5,24,2.5);
+    }
+    minions.forEach(m=>{if(m.lastSwing!==k.swing&&hit(sw,m)){m.lastSwing=k.swing;m.hp-=(isSuper?22:14);m.hurt=8;m.x+=k.face*20;burst(m.x+18,m.y+12,10,m.cookie?'#d97706':'#ffd27a',4,25);}});
     bubbles=bubbles.filter(b=>{
       if(hit(sw,{x:b.x-b.r,y:b.y-b.r,w:b.r*2,h:b.r*2})){burst(b.x,b.y,14,b.blue?'#93c5fd':'#86efac',4,24,3);return false;}
       return true;
@@ -679,11 +713,11 @@ function updateKnight(){
 }
 
 function updatePowerStars(){
-  if(!(dragon.isAstraios||dragon.isErevos||dragon.isTwin)||dragon.dead)return;
+  if(!(dragon.isAstraios||dragon.isErevos||dragon.isTwin||dragon.isCookie)||dragon.dead)return;
   starCd--;
   if(starCd<=0&&powerStars.length<2){
-    starCd=dragon.isErevos?(phase2()?660:760):(dragon.isAstraios?(phase2()?620:720):(phase2()?510:590));
-    powerStars.push({x:rand(110,W-110),y:-20,vy:1.4,phase:rand(0,6.28),life:620,landed:false});
+    starCd=dragon.isCookie?(phase2()?460:540):(dragon.isErevos?(phase2()?660:760):(dragon.isAstraios?(phase2()?620:720):(phase2()?510:590)));
+    powerStars.push({x:rand(110,W-110),y:-20,vy:1.4,phase:rand(0,6.28),life:620,landed:false,gift:dragon.isCookie});
   }
   const kb={x:knight.x-6,y:knight.y-6,w:knight.w+12,h:knight.h+12};
   powerStars=powerStars.filter(s=>{
@@ -694,17 +728,18 @@ function updatePowerStars(){
     }else{
       s.y=GROUND-24+Math.sin(s.phase)*4;
     }
-    if(time%6===0)particles.push({x:s.x+rand(-8,8),y:s.y+rand(-8,8),vx:rand(-.4,.4),vy:rand(-1.2,-.3),life:22,max:22,col:Math.random()<.5?'#fef08a':'#38bdf8',size:rand(2,3.5)});
+    if(time%6===0)particles.push({x:s.x+rand(-8,8),y:s.y+rand(-8,8),vx:rand(-.4,.4),vy:rand(-1.2,-.3),life:22,max:22,col:s.gift?(Math.random()<.5?'#ef4444':'#4ade80'):(Math.random()<.5?'#fef08a':'#38bdf8'),size:rand(2,3.5)});
     if(hit({x:s.x-18,y:s.y-18,w:36,h:36},kb)){
-      const sHeal=dragon.isErevos?10:(dragon.isAstraios?12:15);
+      const sHeal=dragon.isCookie?16:(dragon.isErevos?10:(dragon.isAstraios?12:15));
       knight.hp=Math.min(100,knight.hp+sHeal);
-      knight.superT=dragon.isErevos?320:(dragon.isAstraios?340:380);
-      if(dragon.isErevos||dragon.isTwin){knight.blind=0;knight.poison=0;}
+      knight.superT=dragon.isCookie?400:(dragon.isErevos?320:(dragon.isAstraios?340:380));
+      if(dragon.isErevos||dragon.isTwin||dragon.isCookie){knight.blind=0;knight.poison=0;}
       if(knight.grabbed>0)breakFreeFromClaws(false);
-      flash=8;flashCol='250,204,21';
-      burst(s.x,s.y,28,'#fef08a',5,38,4);
-      burst(s.x,s.y,16,'#38bdf8',4,32,3);
-      showBanner(dragon.isErevos?'✨ ΦΩΣ ΕΞΟΡΚΙΣΜΟΥ! (+10 ζωή, καθαρίζει κατάρες & Τριπλό Τόξο!)':`✨ ΧΡΥΣΗ ΥΠΕΡΔΥΝΑΜΗ! (+${sHeal} ζωή & Τριπλό Τόξο!)`,'#fde047',105);
+      flash=8;flashCol=s.gift?'239,68,68':'250,204,21';
+      burst(s.x,s.y,28,s.gift?'#ef4444':'#fef08a',5,38,4);
+      burst(s.x,s.y,18,s.gift?'#4ade80':'#38bdf8',4,32,3);
+      if(s.gift)burst(s.x,s.y,14,'#fde047',4.5,34,3.5);
+      showBanner(s.gift?`🎁 ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ ΔΩΡΟ! (+${sHeal} ζωή & Τριπλό Τόξο ✨)`:(dragon.isErevos?'✨ ΦΩΣ ΕΞΟΡΚΙΣΜΟΥ! (+10 ζωή, καθαρίζει κατάρες & Τριπλό Τόξο!)':`✨ ΧΡΥΣΗ ΥΠΕΡΔΥΝΑΜΗ! (+${sHeal} ζωή & Τριπλό Τόξο!)`),s.gift?'#fde047':'#fde047',105);
       return false;
     }
     return s.life>0;
@@ -715,22 +750,48 @@ function drawPowerStars(){
   powerStars.forEach(s=>{
     const blink=s.life<100&&Math.floor(s.life/6)%2;
     if(blink)return;
-    ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.sin(s.phase*0.7)*0.25);
-    const g=ctx.createRadialGradient(0,0,3,0,0,28);
-    g.addColorStop(0,'rgba(254,249,195,0.95)');
-    g.addColorStop(0.5,'rgba(250,204,21,0.45)');
-    g.addColorStop(1,'rgba(56,189,248,0)');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,28,0,7);ctx.fill();
-    ctx.shadowColor='#facc15';ctx.shadowBlur=18;
-    ctx.fillStyle='#fef08a';ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;
-    ctx.beginPath();
-    for(let i=0;i<10;i++){
-      const rad=i%2?7:16,ang=i*Math.PI/5-Math.PI/2;
-      if(i===0)ctx.moveTo(Math.cos(ang)*rad,Math.sin(ang)*rad);
-      else ctx.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad);
+    ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.sin(s.phase*0.7)*(s.gift?0.14:0.25));
+    if(s.gift){
+      // Glowing Christmas Present Box!
+      const g=ctx.createRadialGradient(0,0,4,0,0,30);
+      g.addColorStop(0,'rgba(254,240,138,0.92)');
+      g.addColorStop(0.5,'rgba(239,68,68,0.42)');
+      g.addColorStop(1,'rgba(34,197,94,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.fill();
+      ctx.shadowColor='#fde047';ctx.shadowBlur=16;
+      // Box body
+      ctx.fillStyle='#dc2626';ctx.strokeStyle='#fef3c7';ctx.lineWidth=1.8;
+      ctx.fillRect(-13,-10,26,22);ctx.strokeRect(-13,-10,26,22);
+      // Lid
+      ctx.fillStyle='#ef4444';ctx.fillRect(-15,-14,30,6);ctx.strokeRect(-15,-14,30,6);
+      // Gold & green ribbon cross
+      ctx.fillStyle='#facc15';
+      ctx.fillRect(-3,-14,6,26);
+      ctx.fillRect(-13,-1,26,5);
+      // Bow loops on top
+      ctx.fillStyle='#4ade80';ctx.strokeStyle='#fef08a';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.ellipse(-6,-17,6,3.5,-0.4,0,7);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.ellipse(6,-17,6,3.5,0.4,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(0,-15,3,0,7);ctx.fill();
+      ctx.shadowBlur=0;
+    }else{
+      const g=ctx.createRadialGradient(0,0,3,0,0,28);
+      g.addColorStop(0,'rgba(254,249,195,0.95)');
+      g.addColorStop(0.5,'rgba(250,204,21,0.45)');
+      g.addColorStop(1,'rgba(56,189,248,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,28,0,7);ctx.fill();
+      ctx.shadowColor='#facc15';ctx.shadowBlur=18;
+      ctx.fillStyle='#fef08a';ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;
+      ctx.beginPath();
+      for(let i=0;i<10;i++){
+        const rad=i%2?7:16,ang=i*Math.PI/5-Math.PI/2;
+        if(i===0)ctx.moveTo(Math.cos(ang)*rad,Math.sin(ang)*rad);
+        else ctx.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad);
+      }
+      ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.shadowBlur=0;
     }
-    ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.shadowBlur=0;ctx.restore();
+    ctx.restore();
   });
 }
 
@@ -746,7 +807,9 @@ function updatePetDragon(){
   if(p.shootCd<=0){
     p.shootCd=46;
     let tgtX=dragon.x,tgtY=dragon.y;
-    if(minions.length>0){
+    if(cookieWarrior){
+      tgtX=cookieWarrior.x+cookieWarrior.w/2;tgtY=cookieWarrior.y+cookieWarrior.h/2;
+    }else if(minions.length>0){
       const m=minions[0];tgtX=m.x+18;tgtY=m.y+12;
     }
     const a=Math.atan2(tgtY-p.y,tgtX-p.x);
@@ -863,6 +926,11 @@ function updateAlly(){
   }
   if(a.atk>4&&a.atk<13){
     const sw={x:a.face>0?a.x+a.w:a.x-55,y:a.y-10,w:55,h:70};
+    if(cookieWarrior&&cookieWarrior.lastAllySwing!==a.swing&&hit(sw,cookieWarrior)){
+      cookieWarrior.lastAllySwing=a.swing;
+      cookieWarrior.hp-=16;cookieWarrior.hurt=8;cookieWarrior.vx=a.face*5;
+      burst(cookieWarrior.x+cookieWarrior.w/2,cookieWarrior.y+cookieWarrior.h/2,10,'#d97706',4,25);
+    }
     minions.forEach(m=>{if(m.lastAllySwing!==a.swing&&hit(sw,m)){m.lastAllySwing=a.swing;m.hp-=16;m.hurt=8;m.x+=a.face*22;burst(m.x+18,m.y+12,10,'#fde047',4,25);}});
     bubbles=bubbles.filter(b=>{
       if(hit(sw,{x:b.x-b.r,y:b.y-b.r,w:b.r*2,h:b.r*2})){burst(b.x,b.y,14,'#fde047',4,24,3);return false;}
@@ -871,36 +939,220 @@ function updateAlly(){
   }
 }
 
+function spawnCookieWarrior(){
+  if(cookieWarriorSpawned||dragon.dead)return;
+  cookieWarriorSpawned=true;
+  cookieWarriorMsg=210;
+  cookieWarrior={
+    x:Math.max(80,Math.min(W-120,dragon.x-22)),
+    y:Math.min(GROUND-80,dragon.y),
+    w:44,h:64,vx:dragon.face*5,vy:-9.5,face:knight.x<dragon.x?-1:1,
+    hp:220,max:220,onGround:false,walk:0,hurt:0,
+    atk:0,atkCd:45,throwCd:95,leapCd:130,hitDone:false,lastSwing:-1,lastAllySwing:-1
+  };
+  shake=Math.max(shake,14);
+  flash=10;flashCol='217,119,6';
+  burst(dragon.x,dragon.y,36,'#d97706',6,45,4.5);
+  burst(dragon.x,dragon.y,26,'#fef3c7',5,40,3.5);
+  burst(dragon.x,dragon.y,18,'#ef4444',5,38,3.2);
+  burst(dragon.x,dragon.y,18,'#22c55e',5,38,3.2);
+  showBanner('🍪 ΒΓΗΚΕ Ο ΜΠΙΣΚΟΤΑΝΘΡΩΠΟΣ ΝΑ ΣΕ ΠΟΛΕΜΗΣΕΙ!','#fde68a',125);
+}
+
+function updateCookieWarrior(){
+  if(cookieWarriorMsg>0)cookieWarriorMsg--;
+  if(dragon.isCookie&&!dragon.dead&&phase2()&&!cookieWarriorSpawned){
+    spawnCookieWarrior();
+  }
+  if(!cookieWarrior)return;
+  const cw=cookieWarrior,k=knight;
+  if(dragon.dead||cw.hp<=0){
+    burst(cw.x+cw.w/2,cw.y+cw.h/2,40,'#d97706',6,48,4.5);
+    burst(cw.x+cw.w/2,cw.y+cw.h/2,24,'#fef3c7',5,42,3.5);
+    burst(cw.x+cw.w/2,cw.y+cw.h/2,16,'#ef4444',5,38,3);
+    burst(cw.x+cw.w/2,cw.y+cw.h/2,16,'#22c55e',5,38,3);
+    if(!dragon.dead&&cw.hp<=0){
+      k.hp=Math.min(100,k.hp+20);
+      flash=8;flashCol='74,222,128';
+      showBanner('🍪 Νίκησες τον Μπισκοτάνθρωπο! (+20 ζωή ✨)','#4ade80',105);
+    }
+    cookieWarrior=null;
+    return;
+  }
+  let tgt=k;
+  if(ally&&Math.abs((ally.x+15)-(cw.x+cw.w/2))<Math.abs((k.x+15)-(cw.x+cw.w/2))-35)tgt=ally;
+  const dx=(tgt.x+tgt.w/2)-(cw.x+cw.w/2);
+  if(cw.atk<=0)cw.face=dx>=0?1:-1;
+
+  // Movement & AI
+  const dist=Math.abs(dx);
+  if(cw.atk<=0){
+    if(dist>48){
+      cw.vx+=(cw.face*3.45-cw.vx)*0.22;
+    }else{
+      cw.vx*=0.72;
+      if(cw.atkCd<=0){
+        cw.atk=18;cw.atkCd=44;cw.hitDone=false;
+      }
+    }
+    // Periodic jump-leap toward the player
+    if(cw.onGround&&cw.leapCd<=0&&dist>110&&dist<380){
+      cw.vy=-12.5;cw.vx=cw.face*7.5;cw.onGround=false;cw.leapCd=135;
+      burst(cw.x+cw.w/2,GROUND,12,'#fef3c7',3.5,24,3);
+    }
+    // Periodic spinning cookie throw
+    if(cw.throwCd<=0&&dist>125){
+      cw.throwCd=108;
+      const sx=cw.x+cw.w/2+cw.face*18,sy=cw.y+24;
+      const a=Math.atan2((tgt.y+22)-sy,(tgt.x+15)-sx);
+      fireballs.push({x:sx,y:sy,vx:Math.cos(a)*6.8,vy:Math.sin(a)*6.8,r:12,cookieProj:true,spin:0,dmg:13,life:150});
+      burst(sx,sy,8,'#d97706',3,20,2.5);
+    }
+  }else{
+    cw.vx*=0.82;
+  }
+
+  cw.vy+=GRAV;cw.x+=cw.vx;cw.y+=cw.vy;
+  if(cw.y+cw.h>=GROUND){cw.y=GROUND-cw.h;cw.vy=0;cw.onGround=true;}
+  cw.x=Math.max(24,Math.min(W-cw.w-24,cw.x));
+  if(Math.abs(cw.vx)>0.5&&cw.onGround)cw.walk+=0.28;
+  cw.hurt--;cw.atk--;cw.atkCd--;cw.throwCd--;cw.leapCd--;
+
+  // Candy-cane sword swing hit check
+  if(cw.atk>5&&cw.atk<13&&!cw.hitDone){
+    const sw={x:cw.face>0?cw.x+cw.w-4:cw.x-44,y:cw.y+6,w:48,h:52};
+    const kb={x:k.x+4,y:k.y+4,w:k.w-8,h:k.h-8};
+    const ab=ally?{x:ally.x+4,y:ally.y+4,w:ally.w-8,h:ally.h-8}:null;
+    if(hit(sw,kb)){
+      cw.hitDone=true;
+      hurtKnight(15,cw.x+cw.w/2,{particleCol:'#d97706',flashCol:'217,119,6',kbX:7,kbY:-5,shake:10});
+    }else if(ab&&hit(sw,ab)){
+      cw.hitDone=true;
+      hurtAlly(14,cw.x+cw.w/2);
+    }
+  }
+}
+
+function drawCookieWarrior(){
+  if(!cookieWarrior)return;
+  const cw=cookieWarrior;
+  const cx=cw.x+cw.w/2,cy=cw.y+cw.h;
+  ctx.save();
+  // Floating HP bar above the Gingerbread Warrior
+  const bw=58,bh=7,bx=cx-bw/2,by=cw.y-24;
+  ctx.fillStyle='rgba(0,0,0,0.72)';ctx.fillRect(bx-1,by-1,bw+2,bh+2);
+  ctx.fillStyle='#dc2626';ctx.fillRect(bx,by,bw*(cw.hp/cw.max),bh);
+  ctx.strokeStyle='#fde68a';ctx.lineWidth=1;ctx.strokeRect(bx-1,by-1,bw+2,bh+2);
+  ctx.font="700 11px Georgia,serif";ctx.textAlign='center';ctx.fillStyle='#fef3c7';
+  ctx.fillText('🍪 Μπισκοτάνθρωπος',cx,by-5);
+
+  ctx.translate(cx,cy);ctx.scale(cw.face,1);
+  // Shadow
+  ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(0,GROUND-cy,22,5,0,0,7);ctx.fill();
+
+  const bodyCol=cw.hurt>0?'#fff':'#b45309';
+  const bodyHi=cw.hurt>0?'#fff':'#d97706';
+  const edgeCol=cw.hurt>0?'#fff':'#5c2d0c';
+  const st=Math.sin(cw.walk)*6;
+
+  // Legs (gingerbread rounded)
+  ctx.fillStyle=bodyCol;ctx.strokeStyle=edgeCol;ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(-14+st,-20,11,20,5);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.roundRect(3-st,-20,11,20,5);ctx.fill();ctx.stroke();
+  // White icing squiggles on ankles
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-13+st,-7);ctx.lineTo(-4+st,-7);ctx.moveTo(4-st,-7);ctx.lineTo(13-st,-7);ctx.stroke();
+
+  // Torso
+  const tg=ctx.createRadialGradient(-2,-32,4,0,-30,24);tg.addColorStop(0,bodyHi);tg.addColorStop(1,bodyCol);
+  ctx.fillStyle=tg;ctx.strokeStyle=edgeCol;ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.roundRect(-16,-45,32,29,11);ctx.fill();ctx.stroke();
+
+  // Festive red & green gumdrop buttons + white icing trim
+  ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(2,-36,3.6,0,7);ctx.fill();
+  ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(2,-26,3.6,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.65)';ctx.beginPath();ctx.arc(1,-37,1.1,0,7);ctx.arc(1,-27,1.1,0,7);ctx.fill();
+  // Green festive bow tie
+  ctx.fillStyle='#16a34a';
+  ctx.beginPath();ctx.moveTo(0,-44);ctx.lineTo(-7,-48);ctx.lineTo(-7,-40);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(0,-44);ctx.lineTo(7,-48);ctx.lineTo(7,-40);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(0,-44,2.4,0,7);ctx.fill();
+
+  // Back arm
+  ctx.fillStyle=bodyCol;ctx.strokeStyle=edgeCol;ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.roundRect(-22,-42,9,18,4);ctx.fill();ctx.stroke();
+
+  // Head (classic gingerbread round head)
+  ctx.fillStyle=tg;ctx.strokeStyle=edgeCol;ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.arc(0,-54,15,0,7);ctx.fill();ctx.stroke();
+
+  // Mini Santa hat on the Gingerbread Warrior!
+  ctx.fillStyle='#dc2626';
+  ctx.beginPath();ctx.moveTo(-12,-64);ctx.quadraticCurveTo(0,-84,-16,-78);ctx.quadraticCurveTo(-8,-70,12,-64);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.ellipse(0,-64,14,4.2,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(-16,-78,4.2,0,7);ctx.fill();
+
+  // Fierce candy eyes & angry frosting eyebrows
+  ctx.fillStyle='#fef08a';ctx.shadowColor='#f59e0b';ctx.shadowBlur=8;
+  ctx.beginPath();ctx.arc(-3,-55,2.6,0,7);ctx.arc(7,-55,2.6,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#1f0b04';ctx.beginPath();ctx.arc(-2.5,-55,1.2,0,7);ctx.arc(7.5,-55,1.2,0,7);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-7,-60);ctx.lineTo(-1,-57);ctx.moveTo(11,-60);ctx.lineTo(5,-57);ctx.stroke();
+  // Determined frosting mouth
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-3,-47);ctx.quadraticCurveTo(2,-50,8,-47);ctx.stroke();
+
+  // Front arm + Candy-Cane Sword!
+  const swAng=cw.atk>0?(-1.5+(18-cw.atk)*0.19):-0.35;
+  ctx.save();ctx.translate(10,-38);ctx.rotate(swAng);
+  ctx.fillStyle=bodyHi;ctx.strokeStyle=edgeCol;ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.roundRect(-4,-4,16,9,4);ctx.fill();ctx.stroke();
+  // Candy-cane blade (white with diagonal red stripes + curved hook tip)
+  ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(36,0);ctx.arc(36,-6,6,Math.PI/2,-Math.PI/2,true);ctx.stroke();
+  ctx.strokeStyle='#ef4444';ctx.lineWidth=3.5;ctx.setLineDash([5,5]);
+  ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(36,0);ctx.arc(36,-6,6,Math.PI/2,-Math.PI/2,true);ctx.stroke();
+  ctx.setLineDash([]);
+  // Slash arc when swinging
+  if(cw.atk>5&&cw.atk<14){
+    ctx.strokeStyle='rgba(254,240,138,0.85)';ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(10,0,36,-0.7,0.7);ctx.stroke();
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
 function updateMinions(){
   const d=dragon,k=knight;
-  if(d.isLeonidas||d.isEfialtis||d.isAstraios||d.isErevos||d.isTwin){
-    const isE=d.isEfialtis,isA=d.isAstraios,isR=d.isErevos,isT=d.isTwin;
-    const healThr=isR?0.3:(isA?0.28:0.25);
+  if(d.isLeonidas||d.isEfialtis||d.isAstraios||d.isErevos||d.isTwin||d.isCookie){
+    const isE=d.isEfialtis,isA=d.isAstraios,isR=d.isErevos,isT=d.isTwin,isC=d.isCookie;
+    const healThr=isR?0.3:(isA||isC?0.28:0.25);
     if(!d.dead&&!d.lowHealed&&d.hp<d.max*healThr){
       d.lowHealed=true;
-      d.hp=Math.min(d.max,d.hp+(isT?140:(isR?150:(isA?130:(isE?85:70)))));
+      d.hp=Math.min(d.max,d.hp+(isC?130:(isT?140:(isR?150:(isA?130:(isE?85:70))))));
       d.lowMsg=175;
       for(let i=0;i<50;i++){
-        const pcol=isT?(i%2?'#f97316':'#38bdf8'):(isR?(i%3===0?'#a855f7':(i%3===1?'#22c55e':'#ef4444')):(isA?(i%2?'#fde047':'#38bdf8'):(isE?(i%2?'#60a5fa':'#c084fc'):(i%2?'#4ade80':'#fde047'))));
+        const pcol=isC?(i%3===0?'#d97706':(i%3===1?'#ef4444':'#22c55e')):(isT?(i%2?'#f97316':'#38bdf8'):(isR?(i%3===0?'#a855f7':(i%3===1?'#22c55e':'#ef4444')):(isA?(i%2?'#fde047':'#38bdf8'):(isE?(i%2?'#60a5fa':'#c084fc'):(i%2?'#4ade80':'#fde047')))));
         particles.push({x:d.x+rand(-75,75),y:d.y+rand(-35,35),vx:rand(-.8,.8),vy:rand(-3.2,-1),life:65,max:65,col:pcol,size:rand(3,5)});
       }
       const initCount=(isR||isA)?3:2;
       for(let i=0;i<initCount;i++){
         if(minions.length<(isR?4:3)){
           const sx=Math.max(50,Math.min(W-90,d.x+(i-1)*65));
-          minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:isT?34:(isR?36:(isA?32:(isE?24:22))),face:-1,bite:0,hurt:0,step:0,green:d.isLeonidas,blue:isE,gold:isA,dark:isR,twin:isT});
-          burst(sx+18,GROUND-10,24,isT?(i%2?'#38bdf8':'#f97316'):(isR?'#a855f7':(isA?'#fde047':(isE?'#60a5fa':'#4ade80'))),4,30);
+          minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:isC?32:(isT?34:(isR?36:(isA?32:(isE?24:22)))),face:-1,bite:0,hurt:0,step:0,green:d.isLeonidas,blue:isE,gold:isA,dark:isR,twin:isT,cookie:isC});
+          burst(sx+18,GROUND-10,24,isC?'#d97706':(isT?(i%2?'#38bdf8':'#f97316'):(isR?'#a855f7':(isA?'#fde047':(isE?'#60a5fa':'#4ade80')))),4,30);
         }
       }
-      d.spawnT=isR?125:(isT?140:(isA?140:(isE?165:175)));
+      d.spawnT=isR?125:(isC?150:(isT?140:(isA?140:(isE?165:175))));
     }
     if(!d.dead&&d.lowHealed){
       d.spawnT=(d.spawnT||60)-1;
       if(d.spawnT<=0&&minions.length<(isR?4:3)){
-        d.spawnT=isR?125:(isT?140:(isA?140:(isE?165:175)));
+        d.spawnT=isR?125:(isC?150:(isT?140:(isA?140:(isE?165:175))));
         const sx=Math.max(40,Math.min(W-80,d.x));
-        minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:isT?34:(isR?36:(isA?32:(isE?24:22))),face:-1,bite:0,hurt:0,step:0,green:d.isLeonidas,blue:isE,gold:isA,dark:isR,twin:isT});
-        burst(sx+18,GROUND-10,25,isT?'#f97316':(isR?'#a855f7':(isA?'#fde047':(isE?'#60a5fa':'#4ade80'))),4,30);
+        minions.push({x:sx,y:GROUND-26,w:36,h:26,hp:isC?32:(isT?34:(isR?36:(isA?32:(isE?24:22)))),face:-1,bite:0,hurt:0,step:0,green:d.isLeonidas,blue:isE,gold:isA,dark:isR,twin:isT,cookie:isC});
+        burst(sx+18,GROUND-10,25,isC?'#d97706':(isT?'#f97316':(isR?'#a855f7':(isA?'#fde047':(isE?'#60a5fa':'#4ade80')))),4,30);
       }
     }
   }else if(!d.dead&&d.hp<d.max*0.2){
@@ -916,14 +1168,14 @@ function updateMinions(){
   const kb={x:k.x+4,y:k.y+4,w:k.w-8,h:k.h-8};
   const ab=ally?{x:ally.x+4,y:ally.y+4,w:ally.w-8,h:ally.h-8}:null;
   minions=minions.filter(m=>{
-    if(d.dead||m.hp<=0){burst(m.x+18,m.y+13,20,m.twin?'#f97316':(m.dark?'#a855f7':(m.gold?'#fde047':(m.blue?'#60a5fa':(m.green?'#4ade80':(m.purple?'#c084fc':'#ff7a3a'))))),4,35);return false;}
+    if(d.dead||m.hp<=0){burst(m.x+18,m.y+13,20,m.cookie?'#d97706':(m.twin?'#f97316':(m.dark?'#a855f7':(m.gold?'#fde047':(m.blue?'#60a5fa':(m.green?'#4ade80':(m.purple?'#c084fc':'#ff7a3a')))))),4,35);return false;}
     let tgt=k;
     if(ally&&Math.abs((ally.x+15)-(m.x+18))<Math.abs((k.x+15)-(m.x+18))-25)tgt=ally;
     m.face=tgt.x+15<m.x+18?-1:1;m.hurt--;m.bite--;
-    const spd=m.dark?2.75:(m.twin?2.55:(m.gold?2.55:(m.blue?2.25:(m.green?2.15:(m.purple?2.0:1.5)))));
+    const spd=m.dark?2.75:(m.cookie?2.5:(m.twin?2.55:(m.gold?2.55:(m.blue?2.25:(m.green?2.15:(m.purple?2.0:1.5))))));
     if(Math.abs(tgt.x+15-(m.x+18))>20){m.x+=m.face*spd;m.step+=.3;}
-    if(hit(m,kb)&&m.bite<=0){m.bite=m.dark?34:(m.twin?38:(m.gold?37:(m.blue?44:(m.green?46:(m.purple?50:58)))));hurtKnight(m.dark?17:(m.twin?16:(m.gold?15:(m.blue?12:(m.green?11:(m.purple?9:5))))),m.x+18);}
-    else if(ab&&hit(m,ab)&&m.bite<=0){m.bite=44;hurtAlly(m.dark?17:(m.twin?16:(m.gold?15:(m.blue?12:(m.green?11:8)))),m.x+18);}
+    if(hit(m,kb)&&m.bite<=0){m.bite=m.dark?34:(m.cookie?40:(m.twin?38:(m.gold?37:(m.blue?44:(m.green?46:(m.purple?50:58))))));hurtKnight(m.dark?17:(m.cookie?14:(m.twin?16:(m.gold?15:(m.blue?12:(m.green?11:(m.purple?9:5)))))),m.x+18);}
+    else if(ab&&hit(m,ab)&&m.bite<=0){m.bite=44;hurtAlly(m.dark?17:(m.cookie?14:(m.twin?16:(m.gold?15:(m.blue?12:(m.green?11:8))))),m.x+18);}
     return true;
   });
 }
@@ -931,6 +1183,34 @@ function updateMinions(){
 function drawMinions(){
   minions.forEach(m=>{
     ctx.save();ctx.translate(m.x+18,m.y+26);ctx.scale(m.face,1);
+    if(m.cookie){
+      // Cute angry running Chocolate-Chip Cookie critter with a tiny Santa hat!
+      ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(0,0,16,4,0,0,7);ctx.fill();
+      const st=Math.sin(m.step)*3.5;
+      ctx.fillStyle=m.hurt>0?'#fff':'#7c3f14';
+      ctx.fillRect(-8+st,-7,5,7);ctx.fillRect(3-st,-7,5,7);
+      // Round biscuit body
+      ctx.fillStyle=m.hurt>0?'#fff':'#d97706';ctx.strokeStyle='#5c2d0c';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(0,-16,13,0,7);ctx.fill();ctx.stroke();
+      // Chocolate chips
+      if(m.hurt<=0){
+        ctx.fillStyle='#3b1c0a';
+        [[-6,-20],[6,-12],[-4,-11],[1,-23]].forEach(([cx,cy])=>{ctx.beginPath();ctx.arc(cx,cy,2.1,0,7);ctx.fill();});
+      }
+      // Angry eyes
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(2,-17,2.4,0,7);ctx.arc(8,-17,2.4,0,7);ctx.fill();
+      ctx.fillStyle='#1f0b04';ctx.beginPath();ctx.arc(3,-17,1.2,0,7);ctx.arc(9,-17,1.2,0,7);ctx.fill();
+      ctx.strokeStyle='#5c2d0c';ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.moveTo(0,-21);ctx.lineTo(5,-19);ctx.moveTo(10,-21);ctx.lineTo(6,-19);ctx.stroke();
+      // Tiny Santa hat
+      ctx.fillStyle='#dc2626';
+      ctx.beginPath();ctx.moveTo(-8,-27);ctx.lineTo(-12,-38);ctx.lineTo(8,-27);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.ellipse(0,-27,10,3,0,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(-12,-38,3,0,7);ctx.fill();
+      ctx.restore();
+      return;
+    }
     const c=m.hurt>0?'#fff':(m.twin?'#334155':(m.dark?'#14111c':(m.gold?'#d97706':(m.blue?'#1d4ed8':(m.green?'#15803d':(m.purple?'#7e22ce':'#9a2a2a'))))));
     ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(0,0,18,4,0,0,7);ctx.fill();
     const st=Math.sin(m.step)*3;
@@ -977,6 +1257,30 @@ function setState(s,t){dragon.state=s;dragon.t=t;dragon.shots=0;dragon.sideHit=f
 
 function nextAttack(){
   const p2=phase2();
+  if(dragon.isCookie){
+    stompCounter++;
+    if(stompCounter>=4){
+      stompCounter=0;
+      showBanner('🍪🎅 Πάτημα Μπισκοτόδρακου!','#fde68a',78);
+      setState('stomp',52);
+      return;
+    }
+    const pool=[];
+    pool.push({s:'cookieBarrage',t:p2?96:82,w:2.1});
+    pool.push({s:'cookieBreath',t:p2?108:92,w:1.85});
+    pool.push({s:'frostingNova',t:p2?72:64,w:1.55});
+    pool.push({s:'stomp',t:52,w:1.25});
+
+    const total=pool.reduce((a,b)=>a+b.w,0);
+    let r=Math.random()*total,pick=pool[0];
+    for(const item of pool){r-=item.w;if(r<=0){pick=item;break;}}
+    if(pick.s==='stomp'){stompCounter=0;showBanner('🍪🎅 Πάτημα Μπισκοτόδρακου!','#fde68a',78);}
+    else if(pick.s==='cookieBarrage')showBanner('🍪 Βροχή από Σοκολατένια Μπισκότα!','#fbbf24',88);
+    else if(pick.s==='cookieBreath')showBanner('☕🔥 Καυτή Ανάσα Κακάο & Κανέλας!','#f59e0b',92);
+    else if(pick.s==='frostingNova')showBanner('❄️🍬 Χριστουγεννιάτικη Έκρηξη Ζαχαρωτών!','#fca5a5',90);
+    setState(pick.s,pick.t);
+    return;
+  }
   if(dragon.isTwin){
     stompCounter++;
     if(stompCounter>=5){
@@ -1155,7 +1459,7 @@ function updateDragon(){
   d.flap+=d.state==='stunned'?0.05:(p2?0.28:0.2);d.hurt--;d.t--;
   if(d.dead){
     d.vy+=.3;d.y=Math.min(GROUND-40,d.y+d.vy);d.flap=0;
-    if(Math.random()<.4)burst(d.x+rand(-60,60),d.y+rand(-30,30),2,d.isTwin?(Math.random()<.5?'#f97316':'#38bdf8'):(d.isErevos?'#a855f7':(d.isAstraios?'#fde047':(d.isEfialtis?'#60a5fa':(d.isLeonidas?'#4ade80':(d.isDarius?'#c084fc':'#ff8a2a'))))),2,40);
+    if(Math.random()<.4)burst(d.x+rand(-60,60),d.y+rand(-30,30),2,d.isCookie?(Math.random()<.5?'#d97706':'#fef3c7'):(d.isTwin?(Math.random()<.5?'#f97316':'#38bdf8'):(d.isErevos?'#a855f7':(d.isAstraios?'#fde047':(d.isEfialtis?'#60a5fa':(d.isLeonidas?'#4ade80':(d.isDarius?'#c084fc':'#ff8a2a')))))),2,40);
     return;
   }
   if(d.state!=='swoop'&&d.state!=='sideStrike'&&d.state!=='airStrike'&&d.state!=='grabDive'&&d.state!=='grabHold')d.face=k.x+15<d.x?-1:1;
@@ -1166,6 +1470,55 @@ function updateDragon(){
     case 'hover':
       hoverTo(k.x<W/2?720:240,200);
       if(d.t<=0)nextAttack();break;
+    case 'cookieBarrage':
+      hoverTo(k.x<W/2?700:260,185,.05);
+      {
+        const cad=p2?14:18;
+        if(d.t%cad===0&&d.t>8){
+          d.shots++;
+          const hx=d.x+d.face*130,hy=d.y-42;
+          const a=Math.atan2(k.y+22-hy,k.x+15-hx),s=p2?7.4:6.4;
+          fireballs.push({x:hx,y:hy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:14,cookieProj:true,spin:0,dmg:p2?17:15,life:180});
+          if(p2&&d.shots%2===0){
+            fireballs.push(
+              {x:hx,y:hy,vx:Math.cos(a-0.22)*s,vy:Math.sin(a-0.22)*s,r:11,cookieProj:true,spin:1,dmg:14,life:170},
+              {x:hx,y:hy,vx:Math.cos(a+0.22)*s,vy:Math.sin(a+0.22)*s,r:11,cookieProj:true,spin:2,dmg:14,life:170}
+            );
+          }
+          burst(hx,hy,10,'#d97706',3.5,20,3);
+        }
+      }
+      if(d.t<=0)setState('hover',p2?28:40);break;
+    case 'cookieBreath':
+      hoverTo(k.x<W/2?660:300,210,.045);
+      {
+        const hx=d.x+d.face*136,hy=d.y-45;
+        if(time%2===0){
+          const a=Math.atan2(k.y+24-hy,k.x+15-hx);
+          particles.push({x:hx,y:hy,vx:Math.cos(a+rand(-.22,.22))*rand(5,9.5),vy:Math.sin(a+rand(-.22,.22))*rand(5,9.5),life:20,max:20,col:Math.random()<.5?'#f59e0b':(Math.random()<.5?'#fef3c7':'#ef4444'),size:rand(3,6)});
+        }
+        const cad=p2?13:16;
+        if(d.t%cad===0&&d.t>10){
+          const a=Math.atan2(k.y+26-hy,k.x+15-hx),s=p2?7.0:6.1;
+          fireballs.push({x:hx,y:hy,vx:Math.cos(a+rand(-.08,.08))*s,vy:Math.sin(a+rand(-.08,.08))*s,r:13,cocoaFire:true,dmg:p2?17:15,life:150});
+        }
+      }
+      if(d.t<=0)setState('hover',p2?28:40);break;
+    case 'frostingNova':
+      hoverTo(W/2+(k.x<W/2?120:-120),175,.06);
+      if(d.t%5===0)burst(d.x+d.face*125,d.y-45,5,d.t%10===0?'#ef4444':'#4ade80',4,22,3);
+      if(d.t===22){
+        const count=p2?10:8;
+        const hx=d.x+d.face*110,hy=d.y-42;
+        for(let i=0;i<count;i++){
+          const a=(Math.PI*2/count)*i+0.15;
+          const sp=p2?5.9:5.1;
+          fireballs.push({x:hx,y:hy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:12,candyOrb:true,candyCol:i%2===0?'#ef4444':'#22c55e',dmg:p2?16:14,life:165});
+        }
+        shake=Math.max(shake,9);
+        burst(hx,hy,28,'#fef3c7',5.5,34,4);
+      }
+      if(d.t<=0)setState('hover',p2?28:40);break;
     case 'grabPrep':
       hoverTo(Math.max(130,Math.min(W-130,k.x+15+(k.x<W/2?160:-160))),145,.075);
       if(d.t%4===0)burst(d.x+rand(-35,35),d.y+52,4,'#f97316',3.5,20,3.2);
@@ -1576,11 +1929,21 @@ function updateDragon(){
     case 'stomp':
       if(d.t>20){hoverTo(k.x+15,90,.08);}
       else{
-        d.vy=(d.vy||0)+(d.isTwin?1.6:(d.isErevos?1.75:(d.isAstraios?1.62:(d.isEfialtis?1.45:(d.isLeonidas?1.4:(d.isDarius?1.3:1.15))))));d.y+=d.vy;
+        d.vy=(d.vy||0)+(d.isCookie?1.58:(d.isTwin?1.6:(d.isErevos?1.75:(d.isAstraios?1.62:(d.isEfialtis?1.45:(d.isLeonidas?1.4:(d.isDarius?1.3:1.15)))))));d.y+=d.vy;
         if(d.y+d.h/2>=GROUND){
-          d.y=GROUND-d.h/2;d.vy=0;shake=d.isTwin?21:(d.isErevos?21:(d.isAstraios?20:(d.isEfialtis?18:(d.isLeonidas?17:(d.isDarius?15:16)))));
-          burst(d.x,GROUND,44,d.isTwin?'#f97316':(d.isErevos?'#a855f7':(d.isAstraios?'#fde047':(d.isEfialtis?'#60a5fa':(d.isLeonidas?'#4ade80':(d.isDarius?'#c084fc':'#a08a70'))))),6,40,4);
-          if(d.isTwin){
+          d.y=GROUND-d.h/2;d.vy=0;shake=d.isCookie?20:(d.isTwin?21:(d.isErevos?21:(d.isAstraios?20:(d.isEfialtis?18:(d.isLeonidas?17:(d.isDarius?15:16))))));
+          burst(d.x,GROUND,44,d.isCookie?'#d97706':(d.isTwin?'#f97316':(d.isErevos?'#a855f7':(d.isAstraios?'#fde047':(d.isEfialtis?'#60a5fa':(d.isLeonidas?'#4ade80':(d.isDarius?'#c084fc':'#a08a70')))))),6,40,4);
+          if(d.isCookie){
+            burst(d.x,GROUND,24,'#fef3c7',5.5,36,3.5);
+            fireballs.push(
+              {x:d.x-85,y:GROUND-14,vx:-6.4,vy:0,r:14,wave:true,cookieProj:true,spin:0,dmg:16,life:75},
+              {x:d.x+85,y:GROUND-14,vx:6.4,vy:0,r:14,wave:true,cookieProj:true,spin:0,dmg:16,life:75}
+            );
+            const stompBox={x:d.x-d.w/2-14,y:d.y-d.h/2,w:d.w+28,h:d.h+10};
+            if(hit(stompBox,k))hurtKnight(22,d.x,{particleCol:'#d97706',flashCol:'217,119,6',kbX:8,kbY:-6,shake:15});
+            if(ally&&hit(stompBox,ally))hurtAlly(16,d.x);
+            setState('stunned',p2?98:124);
+          }else if(d.isTwin){
             fireballs.push(
               {x:d.x-85,y:GROUND-12,vx:-6.5,vy:0,r:13,wave:true,twinFire:true,dmg:16,life:72},
               {x:d.x+85,y:GROUND-12,vx:6.5,vy:0,r:13,wave:true,twinIce:true,dmg:16,life:72}
@@ -1654,8 +2017,8 @@ function updateDragon(){
       }break;
 
     case 'stunned':
-      if(d.t%10===0)particles.push({x:d.x+d.face*85+rand(-10,10),y:d.y-60,vx:0,vy:-.6,life:40,max:40,col:d.isTwin?(d.t%20===0?'#fb923c':'#38bdf8'):(d.isErevos?'#a855f7':(d.isAstraios?'#38bdf8':(d.isEfialtis?'#c084fc':(d.isLeonidas?'#fde047':(d.isDarius?'#f0abfc':'#ffe066'))))),size:4,star:true});
-      if(d.t<=0){setState('hover',d.isTwin?(p2?28:40):(d.isErevos?(p2?20:30):(d.isAstraios?(p2?24:34):(d.isEfialtis?(p2?34:46):(d.isLeonidas?(p2?38:52):(d.isDarius?(p2?44:58):(p2?62:76)))))));d.vy=0;}break;
+      if(d.t%10===0)particles.push({x:d.x+d.face*85+rand(-10,10),y:d.y-60,vx:0,vy:-.6,life:40,max:40,col:d.isCookie?(d.t%20===0?'#ef4444':'#4ade80'):(d.isTwin?(d.t%20===0?'#fb923c':'#38bdf8'):(d.isErevos?'#a855f7':(d.isAstraios?'#38bdf8':(d.isEfialtis?'#c084fc':(d.isLeonidas?'#fde047':(d.isDarius?'#f0abfc':'#ffe066')))))),size:4,star:true});
+      if(d.t<=0){setState('hover',d.isCookie?(p2?28:40):(d.isTwin?(p2?28:40):(d.isErevos?(p2?20:30):(d.isAstraios?(p2?24:34):(d.isEfialtis?(p2?34:46):(d.isLeonidas?(p2?38:52):(d.isDarius?(p2?44:58):(p2?62:76))))))));d.vy=0;}break;
   }
   d.x=Math.max(-150,Math.min(W+150,d.x));
 }
@@ -1865,10 +2228,15 @@ function updateProjectiles(){
     if(bi>=0){burst(bubbles[bi].x,bubbles[bi].y,12,bubbles[bi].blue?'#93c5fd':'#86efac',3.5,22,3);bubbles.splice(bi,1);if(!a.slashWave)return false;}
     const mh=minions.find(m=>hit(abox,m));
     if(mh){mh.hp-=a.slashWave?18:(a.petFire?14:8);mh.hurt=8;burst(a.x,a.y,8,(a.ally||a.superArrow||a.slashWave)?'#fde047':(a.petFire?'#38bdf8':'#ffd27a'),3,20);if(!a.slashWave)return false;}
+    if(cookieWarrior&&hit(abox,cookieWarrior)){
+      cookieWarrior.hp-=a.slashWave?20:(a.petFire?14:9);cookieWarrior.hurt=8;
+      burst(a.x,a.y,10,'#d97706',3.5,22,3);
+      if(!a.slashWave)return false;
+    }
     if(!dragon.dead&&hit(abox,dragonBox())){
       const dmg=a.slashWave?(dragon.state==='stunned'?20:11):(a.petFire?(dragon.state==='stunned'?13:8):(dragon.state==='stunned'?12:7));
       dragon.hp=Math.max(0,dragon.hp-dmg);dragon.hurt=8;
-      burst(a.x,a.y,a.slashWave?16:10,(a.ally||a.superArrow||a.slashWave)?'#fde047':(a.petFire?'#38bdf8':'#ffd27a'),4,25);
+      burst(a.x,a.y,a.slashWave?16:10,(a.ally||a.superArrow||a.slashWave)?'#fde047':(a.petFire?'#38bdf8':(dragon.isCookie?'#d97706':'#ffd27a')),4,25);
       if(knight.grabbed>0&&(a.ally||a.petFire)){knight.grabStruggle++;if(knight.grabStruggle>=3)breakFreeFromClaws(true);}
       if(dragon.hp<=0)killDragon();
       return false;}
@@ -1880,11 +2248,11 @@ function killDragon(){
   dragon.dead=true;dragon.vy=0;shake=25;
   quakeTimer=0;knight.blind=0;knight.poison=0;knight.grabbed=0;knight.grabStruggle=0;
   tornadoes=[];blindWaves=[];poisonOrbs=[];poisonPools=[];quakeRocks=[];bubbles=[];lightnings=[];powerStars=[];
-  const col=dragon.isTwin?'#f97316':(dragon.isErevos?'#a855f7':(dragon.isAstraios?'#fde047':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#e879f9':'#ffb02a')))));
-  for(let i=0;i<5;i++)later(()=>{burst(dragon.x+rand(-60,60),dragon.y+rand(-40,40),40,col,7,60,4);shake=15;},i*250);
-  if(dragon.isAstraios||dragon.isErevos||dragon.isTwin){
+  const col=dragon.isCookie?'#d97706':(dragon.isTwin?'#f97316':(dragon.isErevos?'#a855f7':(dragon.isAstraios?'#fde047':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#e879f9':'#ffb02a'))))));
+  for(let i=0;i<5;i++)later(()=>{burst(dragon.x+rand(-60,60),dragon.y+rand(-40,40),40,col,7,60,4);if(dragon.isCookie)burst(dragon.x+rand(-50,50),dragon.y+rand(-30,30),20,'#fef3c7',5,50,3);shake=15;},i*250);
+  if(dragon.isAstraios||dragon.isErevos||dragon.isTwin||dragon.isCookie){
     fireworkT=260;
-    const fwCols=dragon.isTwin?['#f97316','#ef4444','#38bdf8','#e0f2fe','#fde047','#fff']:(dragon.isErevos?['#c084fc','#4ade80','#ef4444','#fde047','#38bdf8','#fff']:['#fde047','#38bdf8','#f472b6','#4ade80','#c084fc','#fb923c']);
+    const fwCols=dragon.isCookie?['#ef4444','#22c55e','#fde047','#ffffff','#f59e0b','#38bdf8']:(dragon.isTwin?['#f97316','#ef4444','#38bdf8','#e0f2fe','#fde047','#fff']:(dragon.isErevos?['#c084fc','#4ade80','#ef4444','#fde047','#38bdf8','#fff']:['#fde047','#38bdf8','#f472b6','#4ade80','#c084fc','#fb923c']));
     for(let i=0;i<6;i++){
       later(()=>{
         const fx=rand(140,W-140),fy=rand(70,220);
@@ -1893,16 +2261,29 @@ function killDragon(){
       },350+i*320);
     }
   }
-  later(()=>end(true),(dragon.isAstraios||dragon.isErevos||dragon.isTwin)?2500:2100);
+  later(()=>end(true),(dragon.isAstraios||dragon.isErevos||dragon.isTwin||dragon.isCookie)?2500:2100);
 }
 
 function drawCastle(){
-  const s2=stage===2,s3=stage===3,s4=stage===4,s5=stage===5,s6=stage===6,s7=stage===7;
+  const s2=stage===2,s3=stage===3,s4=stage===4,s5=stage===5,s6=stage===6,s7=stage===7,s8=stage===8;
   const g=ctx.createLinearGradient(0,0,0,GROUND);
-  g.addColorStop(0,s7?'#14070c':(s6?'#020105':(s5?'#09051a':(s4?'#061229':(s3?'#071a12':(s2?'#140a21':'#1b1214'))))));
-  g.addColorStop(1,s7?'#121b2e':(s6?'#0d0516':(s5?'#231442':(s4?'#102754':(s3?'#133524':(s2?'#2c1742':'#3a2a26'))))));
+  g.addColorStop(0,s8?'#0b162c':(s7?'#14070c':(s6?'#020105':(s5?'#09051a':(s4?'#061229':(s3?'#071a12':(s2?'#140a21':'#1b1214')))))));
+  g.addColorStop(1,s8?'#1b3048':(s7?'#121b2e':(s6?'#0d0516':(s5?'#231442':(s4?'#102754':(s3?'#133524':(s2?'#2c1742':'#3a2a26')))))));
   ctx.fillStyle=g;ctx.fillRect(0,0,W,GROUND);
-  if(s7){
+  if(s8){
+    // Cozy warm Christmas hearth glow + winter aurora + gently falling snowflakes
+    const hg=ctx.createRadialGradient(W/2,GROUND-30,20,W/2,GROUND-30,450);
+    hg.addColorStop(0,'rgba(245,158,11,0.18)');hg.addColorStop(0.55,'rgba(220,38,38,0.08)');hg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=hg;ctx.fillRect(0,0,W,GROUND);
+    snowflakes.forEach(sf=>{
+      const sy=(sf.y+time*sf.vy)%GROUND;
+      const sx=(sf.x+Math.sin(time*0.025+sf.ph)*16+W)%W;
+      ctx.globalAlpha=0.45+0.35*Math.abs(Math.sin(time*0.03+sf.ph));
+      ctx.fillStyle='#f8fafc';
+      ctx.beginPath();ctx.arc(sx,sy,sf.r,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }else if(s7){
     // Twin Fire & Frost split atmosphere: molten ember glow on left, glacial cyan storm glow on right
     const lgL=ctx.createRadialGradient(180,GROUND-40,20,180,GROUND-40,360);
     lgL.addColorStop(0,'rgba(239,68,68,0.22)');lgL.addColorStop(0.6,'rgba(249,115,22,0.09)');lgL.addColorStop(1,'rgba(0,0,0,0)');
@@ -1951,16 +2332,21 @@ function drawCastle(){
     });
     ctx.globalAlpha=1;
   }
-  ctx.strokeStyle=s7?'#ffffff10':(s6?'#ffffff09':(s5?'#ffffff12':((s2||s3||s4)?'#00000066':'#0000004d')));ctx.lineWidth=2;
+  ctx.strokeStyle=s8?'#ffffff14':(s7?'#ffffff10':(s6?'#ffffff09':(s5?'#ffffff12':((s2||s3||s4)?'#00000066':'#0000004d'))));ctx.lineWidth=2;
   for(let y=0;y<GROUND;y+=30){const off=(y/30)%2?30:0;
     ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
     for(let x=off;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+30);ctx.stroke();}}
   [[200,80],[480,60],[760,80]].forEach(([x,y],wi)=>{
     const wg=ctx.createLinearGradient(0,y,0,y+150);
-    wg.addColorStop(0,s7?(wi===0?'#7f1d1d':(wi===2?'#0c4a6e':'#312e81')):(s6?'#090212':(s5?'#1e1b4b':(s4?'#1d4ed8':(s3?'#15803d':(s2?'#581c87':'#2c3d6b'))))));
-    wg.addColorStop(1,s7?(wi===0?'#431407':(wi===2?'#082f49':'#1e1b4b')):(s6?'#1b0829':(s5?'#312e81':(s4?'#081430':(s3?'#052e16':(s2?'#1e0a36':'#141a33'))))));
+    wg.addColorStop(0,s8?'#0f2b4c':(s7?(wi===0?'#7f1d1d':(wi===2?'#0c4a6e':'#312e81')):(s6?'#090212':(s5?'#1e1b4b':(s4?'#1d4ed8':(s3?'#15803d':(s2?'#581c87':'#2c3d6b')))))));
+    wg.addColorStop(1,s8?'#1e3a5f':(s7?(wi===0?'#431407':(wi===2?'#082f49':'#1e1b4b')):(s6?'#1b0829':(s5?'#312e81':(s4?'#081430':(s3?'#052e16':(s2?'#1e0a36':'#141a33')))))));
     ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(x-35,y+150);ctx.lineTo(x-35,y+40);ctx.arc(x,y+40,35,Math.PI,0);ctx.lineTo(x+35,y+150);ctx.fill();
-    if(s7){
+    if(s8){
+      // Warm Christmas Star of Bethlehem & snowy window sill
+      ctx.fillStyle='#fef08a';ctx.shadowColor='#facc15';ctx.shadowBlur=12;
+      ctx.beginPath();ctx.arc(x+8,y+38,8,0,7);ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle='#e2e8f0';ctx.fillRect(x-35,y+142,70,8);
+    }else if(s7){
       // Twin moons / sun-and-frost celestial orbs
       ctx.fillStyle=wi===0?'#fb923c':(wi===2?'#bae6fd':'#fde047');ctx.beginPath();ctx.arc(x+10,y+40,10,0,7);ctx.fill();
     }else if(s6){
@@ -1971,11 +2357,16 @@ function drawCastle(){
       ctx.fillStyle=s5?'#fef08a':(s4?'#e9d5ff':(s3?'#fef08a':(s2?'#f0abfc':'#e8eaff')));ctx.beginPath();ctx.arc(x+10,y+40,s5?11:9,0,7);ctx.fill();
     }
     ctx.strokeStyle='#08040a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y+5);ctx.lineTo(x,y+150);ctx.moveTo(x-35,y+90);ctx.lineTo(x+35,y+90);ctx.stroke();
-    ctx.strokeStyle=s7?(wi===0?'#b91c1c':(wi===2?'#0284c7':'#64748b')):(s6?'#3b125c':(s5?'#ca8a04':(s4?'#1e3a6e':(s3?'#24593d':(s2?'#4c2f66':'#5a4238')))));ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x-35,y+150);ctx.lineTo(x-35,y+40);ctx.arc(x,y+40,35,Math.PI,0);ctx.lineTo(x+35,y+150);ctx.stroke();
+    ctx.strokeStyle=s8?'#92400e':(s7?(wi===0?'#b91c1c':(wi===2?'#0284c7':'#64748b')):(s6?'#3b125c':(s5?'#ca8a04':(s4?'#1e3a6e':(s3?'#24593d':(s2?'#4c2f66':'#5a4238'))))));ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x-35,y+150);ctx.lineTo(x-35,y+40);ctx.arc(x,y+40,35,Math.PI,0);ctx.lineTo(x+35,y+150);ctx.stroke();
   });
   [[340],[620]].forEach(([x],bi)=>{
-    ctx.fillStyle=s7?(bi===0?'#7f1d1d':'#0c4a6e'):(s6?'#140721':(s5?'#78350f':(s4?'#1e3a8a':(s3?'#166534':(s2?'#4c1d95':'#7a1418')))));ctx.beginPath();ctx.moveTo(x-28,40);ctx.lineTo(x+28,40);ctx.lineTo(x+28,200);ctx.lineTo(x,180);ctx.lineTo(x-28,200);ctx.fill();
-    if(s7){
+    ctx.fillStyle=s8?(bi===0?'#991b1b':'#166534'):(s7?(bi===0?'#7f1d1d':'#0c4a6e'):(s6?'#140721':(s5?'#78350f':(s4?'#1e3a8a':(s3?'#166534':(s2?'#4c1d95':'#7a1418'))))));ctx.beginPath();ctx.moveTo(x-28,40);ctx.lineTo(x+28,40);ctx.lineTo(x+28,200);ctx.lineTo(x,180);ctx.lineTo(x-28,200);ctx.fill();
+    if(s8){
+      // Festive golden Christmas tree emblem on banners
+      ctx.fillStyle='#fde047';
+      ctx.beginPath();ctx.moveTo(x,76);ctx.lineTo(x+14,98);ctx.lineTo(x+7,98);ctx.lineTo(x+16,118);ctx.lineTo(x-16,118);ctx.lineTo(x-7,98);ctx.lineTo(x-14,98);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(x,104,3,0,7);ctx.fill();
+    }else if(s7){
       // Left banner: fiery flame crest; Right banner: icy frost diamond crest
       ctx.fillStyle=bi===0?'#fb923c':'#7dd3fc';
       if(bi===0){
@@ -1999,23 +2390,39 @@ function drawCastle(){
       ctx.fillStyle=s4?'#c084fc':(s3?'#facc15':(s2?'#e879f9':'#d9a441'));ctx.beginPath();ctx.arc(x,100,14,0,7);ctx.fill();
       ctx.fillStyle=s4?'#1e3a8a':(s3?'#166534':(s2?'#4c1d95':'#7a1418'));ctx.beginPath();ctx.arc(x,100,7,0,7);ctx.fill();
     }
-    ctx.fillStyle=s7?(bi===0?'#f97316':'#38bdf8'):(s6?'#4c1d95':(s5?'#facc15':(s4?'#2b4d8a':(s3?'#2f6b47':(s2?'#5b3a78':'#5a4238')))));ctx.fillRect(x-34,36,68,6);
+    ctx.fillStyle=s8?'#fde047':(s7?(bi===0?'#f97316':'#38bdf8'):(s6?'#4c1d95':(s5?'#facc15':(s4?'#2b4d8a':(s3?'#2f6b47':(s2?'#5b3a78':'#5a4238'))))));ctx.fillRect(x-34,36,68,6);
   });
+  if(s8){
+    // Twinkling Christmas Fairy Lights strung across the castle!
+    ctx.strokeStyle='#14532d';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(70,52);ctx.quadraticCurveTo(275,92,480,52);ctx.quadraticCurveTo(685,92,890,52);ctx.stroke();
+    const bulbCols=['#ef4444','#fde047','#22c55e','#38bdf8'];
+    for(let i=0;i<=16;i++){
+      const t=i/16;
+      const lx=70+t*820;
+      const seg=(t<0.5)?(t*2):((t-0.5)*2);
+      const ly=52+Math.sin(seg*Math.PI)*20;
+      const col=bulbCols[i%4];
+      const glow=0.55+0.45*Math.sin(time*0.09+i*0.9);
+      ctx.save();ctx.globalAlpha=glow;ctx.shadowColor=col;ctx.shadowBlur=12;
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(lx,ly+3,4.2,0,7);ctx.fill();ctx.restore();
+    }
+  }
   [40,W-40].forEach((x,pi)=>{const pg=ctx.createLinearGradient(x-30,0,x+30,0);
-    pg.addColorStop(0,s7?(pi===0?'#22080a':'#071829'):(s6?'#05020a':(s5?'#1e1330':(s4?'#091733':(s3?'#0a2116':(s2?'#1c0f2b':'#2a1e1c'))))));
-    pg.addColorStop(.5,s7?(pi===0?'#5c1d1a':'#164e63'):(s6?'#221036':(s5?'#6b4c1e':(s4?'#1e3a6e':(s3?'#1e4d34':(s2?'#452b63':'#5a4a44'))))));
-    pg.addColorStop(1,s7?(pi===0?'#22080a':'#071829'):(s6?'#05020a':(s5?'#1e1330':(s4?'#091733':(s3?'#0a2116':(s2?'#1c0f2b':'#2a1e1c'))))));
+    pg.addColorStop(0,s8?'#2b1810':(s7?(pi===0?'#22080a':'#071829'):(s6?'#05020a':(s5?'#1e1330':(s4?'#091733':(s3?'#0a2116':(s2?'#1c0f2b':'#2a1e1c')))))));
+    pg.addColorStop(.5,s8?'#6b3c22':(s7?(pi===0?'#5c1d1a':'#164e63'):(s6?'#221036':(s5?'#6b4c1e':(s4?'#1e3a6e':(s3?'#1e4d34':(s2?'#452b63':'#5a4a44')))))));
+    pg.addColorStop(1,s8?'#2b1810':(s7?(pi===0?'#22080a':'#071829'):(s6?'#05020a':(s5?'#1e1330':(s4?'#091733':(s3?'#0a2116':(s2?'#1c0f2b':'#2a1e1c')))))));
     ctx.fillStyle=pg;ctx.fillRect(x-30,0,60,GROUND);});
   [[110,250],[W-110,250],[480,270]].forEach(([x,y],ti)=>{
     const fl=Math.sin(time*.3+x)*3+rand(-1,1);
     const rad=s6?96:140;
     const lg=ctx.createRadialGradient(x,y-15,5,x,y-15,rad);
-    lg.addColorStop(0,s7?(ti===0?'#f9731655':(ti===1?'#38bdf855':'#fde04744')):(s6?(ti===0?'#22c55e36':(ti===1?'#ef444436':'#a855f73d')):(s5?'#facc1566':(s4?'#60a5fa55':(s3?'#4ade8055':(s2?'#c084fc55':'#ffaa4a55'))))));
+    lg.addColorStop(0,s8?(ti===0?'#ef444455':(ti===1?'#22c55e55':'#fde04755')):(s7?(ti===0?'#f9731655':(ti===1?'#38bdf855':'#fde04744')):(s6?(ti===0?'#22c55e36':(ti===1?'#ef444436':'#a855f73d')):(s5?'#facc1566':(s4?'#60a5fa55':(s3?'#4ade8055':(s2?'#c084fc55':'#ffaa4a55')))))));
     lg.addColorStop(1,'rgba(0,0,0,0)');
     ctx.fillStyle=lg;ctx.fillRect(x-rad,y-15-rad,rad*2,rad*2);
     ctx.fillStyle=s6?'#1c1426':'#3a2a1a';ctx.fillRect(x-4,y,8,26);ctx.fillRect(x-9,y-4,18,6);
-    ctx.fillStyle=s7?(ti===0?'#ea580c':(ti===1?'#0284c7':'#f59e0b')):(s6?(ti===0?'#16a34a':(ti===1?'#dc2626':'#7e22ce')):(s5?'#f59e0b':(s4?'#3b82f6':(s3?'#22c55e':(s2?'#a855f7':'#ff7a1a')))));ctx.beginPath();ctx.ellipse(x,y-14,s6?6.5:8,(s6?13:16)+fl,0,0,7);ctx.fill();
-    ctx.fillStyle=s7?(ti===0?'#fed7aa':(ti===1?'#e0f2fe':'#fef9c3')):(s6?(ti===0?'#86efac':(ti===1?'#fca5a5':'#e9d5ff')):(s5?'#fffbeb':(s4?'#e9d5ff':(s3?'#fef08a':(s2?'#f5d0fe':'#ffe07a')))));ctx.beginPath();ctx.ellipse(x,y-10,3.5,(s6?7:9)+fl*.5,0,0,7);ctx.fill();
+    ctx.fillStyle=s8?(ti===0?'#ef4444':(ti===1?'#22c55e':'#f59e0b')):(s7?(ti===0?'#ea580c':(ti===1?'#0284c7':'#f59e0b')):(s6?(ti===0?'#16a34a':(ti===1?'#dc2626':'#7e22ce')):(s5?'#f59e0b':(s4?'#3b82f6':(s3?'#22c55e':(s2?'#a855f7':'#ff7a1a'))))));ctx.beginPath();ctx.ellipse(x,y-14,s6?6.5:8,(s6?13:16)+fl,0,0,7);ctx.fill();
+    ctx.fillStyle=s8?'#fef9c3':(s7?(ti===0?'#fed7aa':(ti===1?'#e0f2fe':'#fef9c3')):(s6?(ti===0?'#86efac':(ti===1?'#fca5a5':'#e9d5ff')):(s5?'#fffbeb':(s4?'#e9d5ff':(s3?'#fef08a':(s2?'#f5d0fe':'#ffe07a'))))));ctx.beginPath();ctx.ellipse(x,y-10,3.5,(s6?7:9)+fl*.5,0,0,7);ctx.fill();
   });
   if(s6){
     // Low rolling dark mist along the castle floor
@@ -2025,11 +2432,16 @@ function drawCastle(){
     ctx.fillStyle=mg;ctx.fillRect(0,GROUND-48,W,48);
   }
   const fg=ctx.createLinearGradient(0,GROUND,0,H);
-  fg.addColorStop(0,s7?'#261c2c':(s6?'#160b24':(s5?'#31214a':(s4?'#162d57':(s3?'#1a3d2a':(s2?'#36214a':'#4a3a32'))))));
-  fg.addColorStop(1,s7?'#090812':(s6?'#030106':(s5?'#0b0618':(s4?'#050c1f':(s3?'#07170e':(s2?'#12081c':'#1a1210'))))));
+  fg.addColorStop(0,s8?'#4a2c1c':(s7?'#261c2c':(s6?'#160b24':(s5?'#31214a':(s4?'#162d57':(s3?'#1a3d2a':(s2?'#36214a':'#4a3a32')))))));
+  fg.addColorStop(1,s8?'#1c0f08':(s7?'#090812':(s6?'#030106':(s5?'#0b0618':(s4?'#050c1f':(s3?'#07170e':(s2?'#12081c':'#1a1210')))))));
   ctx.fillStyle=fg;ctx.fillRect(0,GROUND,W,H-GROUND);
   ctx.strokeStyle='#00000077';for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x-40,H);ctx.stroke();}
-  if(s7){
+  if(s8){
+    // Frosty snow trim & royal red-and-gold Christmas carpet
+    ctx.fillStyle='#f1f5f9';ctx.fillRect(0,GROUND-2,W,6);
+    ctx.fillStyle='#b91c1c';ctx.fillRect(260,GROUND+4,440,14);
+    ctx.fillStyle='#fde047';ctx.fillRect(260,GROUND+8,440,2);
+  }else if(s7){
     const trimG=ctx.createLinearGradient(0,GROUND,W,GROUND);
     trimG.addColorStop(0,'#dc2626');trimG.addColorStop(0.5,'#f59e0b');trimG.addColorStop(1,'#0284c7');
     ctx.fillStyle=trimG;ctx.fillRect(0,GROUND,W,4);
@@ -2081,7 +2493,16 @@ function drawKnight(){
   ctx.fillStyle=isSuper?'#0284c7':'#2a4a9a';ctx.fillRect(-11,-24,22,5);
   ctx.fillStyle=ag;ctx.beginPath();ctx.roundRect(-9,-60,18,18,6);ctx.fill();
   ctx.fillStyle='#111';ctx.fillRect(0,-54,9,3);
-  ctx.fillStyle=isSuper?'#38bdf8':'#c22';ctx.beginPath();ctx.moveTo(-2,-60);ctx.quadraticCurveTo(-14,-72,-18,-58);ctx.lineTo(-4,-58);ctx.fill();
+  if(stage===8){
+    // Festive Christmas Santa hat on the Knight's helmet!
+    ctx.fillStyle='#dc2626';
+    ctx.beginPath();ctx.moveTo(-9,-59);ctx.quadraticCurveTo(-2,-76,-16,-69);ctx.quadraticCurveTo(-7,-64,9,-59);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.ellipse(0,-59,10.5,3.2,0,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(-16,-69,3.5,0,7);ctx.fill();
+  }else{
+    ctx.fillStyle=isSuper?'#38bdf8':'#c22';ctx.beginPath();ctx.moveTo(-2,-60);ctx.quadraticCurveTo(-14,-72,-18,-58);ctx.lineTo(-4,-58);ctx.fill();
+  }
   ctx.fillStyle=isSuper?'#0284c7':'#2a4a9a';ctx.beginPath();ctx.moveTo(-16,-40);ctx.lineTo(-4,-40);ctx.lineTo(-4,-26);ctx.lineTo(-10,-20);ctx.lineTo(-16,-26);ctx.fill();
   ctx.fillStyle='#fde047';ctx.fillRect(-11,-37,2,12);ctx.fillRect(-14,-33,8,2);
   if(k.bowAnim>0){
@@ -2160,11 +2581,11 @@ function drawAlly(){
 }
 
 function drawDragon(){
-  const d=dragon,p2=phase2(),purple=d.isDarius,green=d.isLeonidas,blue=d.isEfialtis,gold=d.isAstraios,dark=d.isErevos,twin=d.isTwin;
+  const d=dragon,p2=phase2(),purple=d.isDarius,green=d.isLeonidas,blue=d.isEfialtis,gold=d.isAstraios,dark=d.isErevos,twin=d.isTwin,cookie=d.isCookie;
 
   if(d.state==='stomp'&&d.t>12){
     const pulse=0.35+0.25*Math.sin(time*.4);
-    ctx.strokeStyle=twin?`rgba(249,115,22,${pulse})`:(dark?`rgba(168,85,247,${pulse})`:(gold?`rgba(250,204,21,${pulse})`:(blue?`rgba(96,165,250,${pulse})`:(green?`rgba(74,222,128,${pulse})`:(purple?`rgba(232,121,249,${pulse})`:`rgba(255,140,60,${pulse})`)))));
+    ctx.strokeStyle=cookie?`rgba(245,158,11,${pulse})`:(twin?`rgba(249,115,22,${pulse})`:(dark?`rgba(168,85,247,${pulse})`:(gold?`rgba(250,204,21,${pulse})`:(blue?`rgba(96,165,250,${pulse})`:(green?`rgba(74,222,128,${pulse})`:(purple?`rgba(232,121,249,${pulse})`:`rgba(255,140,60,${pulse})`))))));
     ctx.lineWidth=3;
     ctx.beginPath();ctx.ellipse(d.x,GROUND+2,86,12,0,0,7);ctx.stroke();
   }
@@ -2194,18 +2615,22 @@ function drawDragon(){
   ctx.save();ctx.scale(d.face,1);ctx.fillStyle='#0005';ctx.beginPath();
   ctx.ellipse(0,GROUND-d.y,Math.max(30,110-(GROUND-d.y)*.2),10,0,0,7);ctx.fill();ctx.restore();
 
-  const body=d.hurt>0?'#ffffff':(twin?(p2?'#1e293b':'#27273a'):(dark?(p2?'#06050a':'#0c0a12'):(gold?(p2?'#b45309':'#ca8a04'):(blue?(p2?'#1d4ed8':'#1e3a8a'):(green?(p2?'#15803d':'#166534'):(purple?(p2?'#7e1299':'#581c87'):(p2?'#8a1010':'#5a1a2a')))))));
-  const bodyHi=d.hurt>0?'#ffffff':(twin?(p2?'#475569':'#3f3f58'):(dark?(p2?'#1b1428':'#201b2e'):(gold?(p2?'#fef08a':'#facc15'):(blue?(p2?'#38bdf8':'#2563eb'):(green?(p2?'#22c55e':'#16a34a'):(purple?(p2?'#a855f7':'#7e22ce'):(p2?'#b02020':'#7a2a3a')))))));
-  const belly=d.hurt>0?'#ffffff':(twin?'#94a3b8':(dark?'#261436':(gold?'#fffbeb':(blue?'#bae6fd':(green?'#bef264':(purple?'#d8b4fe':'#d98a3a'))))));
-  const backWing=twin?'#1e1b2e':(dark?'#050408':(gold?(p2?'#312e81':'#451a03'):(blue?(p2?'#172554':'#0f172a'):(green?(p2?'#064e3b':'#052e16'):(purple?(p2?'#4a044e':'#3b0764'):(p2?'#4a0808':'#3a1020'))))));
-  const frontWingTip=twin?(p2?'#38bdf8':'#ea580c'):(dark?(p2?'#9333ea':'#581c87'):(gold?(p2?'#38bdf8':'#fef08a'):(blue?(p2?'#c084fc':'#60a5fa'):(green?(p2?'#a3e635':'#4ade80'):(purple?(p2?'#f0abfc':'#c026d3'):(p2?'#ff4a2a':'#a03a5a'))))));
-  const spikeCol=dark?'#a855f7':(gold?'#fffbeb':(blue?'#c4b5fd':(green?'#fde047':(purple?'#e9d5ff':'#e8c060'))));
-  const hornCol=dark?'#c084fc':(gold?'#fef9c3':(blue?'#e9d5ff':(green?'#fef08a':(purple?'#f3e8ff':'#e8d8b0'))));
+  const body=d.hurt>0?'#ffffff':(cookie?(p2?'#9a4814':'#b86b2b'):(twin?(p2?'#1e293b':'#27273a'):(dark?(p2?'#06050a':'#0c0a12'):(gold?(p2?'#b45309':'#ca8a04'):(blue?(p2?'#1d4ed8':'#1e3a8a'):(green?(p2?'#15803d':'#166534'):(purple?(p2?'#7e1299':'#581c87'):(p2?'#8a1010':'#5a1a2a'))))))));
+  const bodyHi=d.hurt>0?'#ffffff':(cookie?(p2?'#d97706':'#e09a4e'):(twin?(p2?'#475569':'#3f3f58'):(dark?(p2?'#1b1428':'#201b2e'):(gold?(p2?'#fef08a':'#facc15'):(blue?(p2?'#38bdf8':'#2563eb'):(green?(p2?'#22c55e':'#16a34a'):(purple?(p2?'#a855f7':'#7e22ce'):(p2?'#b02020':'#7a2a3a'))))))));
+  const belly=d.hurt>0?'#ffffff':(cookie?'#fef3c7':(twin?'#94a3b8':(dark?'#261436':(gold?'#fffbeb':(blue?'#bae6fd':(green?'#bef264':(purple?'#d8b4fe':'#d98a3a')))))));
+  const backWing=cookie?'#8c4a19':(twin?'#1e1b2e':(dark?'#050408':(gold?(p2?'#312e81':'#451a03'):(blue?(p2?'#172554':'#0f172a'):(green?(p2?'#064e3b':'#052e16'):(purple?(p2?'#4a044e':'#3b0764'):(p2?'#4a0808':'#3a1020')))))));
+  const frontWingTip=cookie?(p2?'#f59e0b':'#f3b86c'):(twin?(p2?'#38bdf8':'#ea580c'):(dark?(p2?'#9333ea':'#581c87'):(gold?(p2?'#38bdf8':'#fef08a'):(blue?(p2?'#c084fc':'#60a5fa'):(green?(p2?'#a3e635':'#4ade80'):(purple?(p2?'#f0abfc':'#c026d3'):(p2?'#ff4a2a':'#a03a5a')))))));
+  const spikeCol=cookie?'#fef3c7':(dark?'#a855f7':(gold?'#fffbeb':(blue?'#c4b5fd':(green?'#fde047':(purple?'#e9d5ff':'#e8c060')))));
+  const hornCol=cookie?'#fef3c7':(dark?'#c084fc':(gold?'#fef9c3':(blue?'#e9d5ff':(green?'#fef08a':(purple?'#f3e8ff':'#e8d8b0')))));
   const flapA=Math.sin(d.flap)*0.8;
 
-  if((purple||green||blue||gold||dark||twin)&&!d.dead){
-    const ag=ctx.createRadialGradient(0,0,20,0,0,(gold||dark||twin)?152:128);
-    if(twin){
+  if((purple||green||blue||gold||dark||twin||cookie)&&!d.dead){
+    const ag=ctx.createRadialGradient(0,0,20,0,0,(gold||dark||twin||cookie)?152:128);
+    if(cookie){
+      ag.addColorStop(0,p2?'rgba(239,68,68,0.32)':'rgba(245,158,11,0.25)');
+      ag.addColorStop(0.55,p2?'rgba(250,204,21,0.18)':'rgba(34,197,94,0.12)');
+      ag.addColorStop(1,'rgba(245,158,11,0)');
+    }else if(twin){
       ag.addColorStop(0,p2?'rgba(239,68,68,0.34)':'rgba(249,115,22,0.24)');
       ag.addColorStop(0.55,p2?'rgba(56,189,248,0.22)':'rgba(56,189,248,0.14)');
       ag.addColorStop(1,'rgba(56,189,248,0)');
@@ -2228,23 +2653,30 @@ function drawDragon(){
       ag.addColorStop(0,p2?'rgba(217,70,239,0.22)':'rgba(168,85,247,0.14)');
       ag.addColorStop(1,'rgba(168,85,247,0)');
     }
-    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,(gold||dark||twin)?152:128,0,7);ctx.fill();
+    ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,(gold||dark||twin||cookie)?152:128,0,7);ctx.fill();
   }
 
   ctx.save();ctx.translate(-10,-30);ctx.rotate(-flapA*.8-.3);
   ctx.fillStyle=backWing;
   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-40,-110);ctx.lineTo(-90,-60);ctx.lineTo(-70,-40);ctx.lineTo(-100,-10);ctx.closePath();ctx.fill();
+  if(cookie){ctx.strokeStyle='#fef3c7';ctx.lineWidth=2.5;ctx.stroke();}
   if(dark){ctx.strokeStyle='rgba(168,85,247,0.35)';ctx.lineWidth=1.5;ctx.stroke();}
   if(twin){ctx.strokeStyle='rgba(56,189,248,0.4)';ctx.lineWidth=2;ctx.stroke();}
   ctx.restore();
   ctx.strokeStyle=body;ctx.lineWidth=18;ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(-60,10);ctx.quadraticCurveTo(-120,30+Math.sin(time*.08)*15,-150,-10+Math.sin(time*.08)*20);ctx.stroke();
+  if(cookie&&d.hurt<=0){
+    // White royal-icing squiggle along Cookie Dragon's tail
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.setLineDash([6,6]);
+    ctx.beginPath();ctx.moveTo(-64,10);ctx.quadraticCurveTo(-120,30+Math.sin(time*.08)*15,-146,-10+Math.sin(time*.08)*20);ctx.stroke();
+    ctx.setLineDash([]);
+  }
   if(dark&&d.hurt<=0){
     // Purple dorsal stripe along tail
     ctx.strokeStyle='#9333ea';ctx.lineWidth=5;
     ctx.beginPath();ctx.moveTo(-62,4);ctx.quadraticCurveTo(-118,22+Math.sin(time*.08)*15,-146,-14+Math.sin(time*.08)*20);ctx.stroke();
   }
-  ctx.fillStyle=twin?'#ea580c':(dark?'#7e22ce':body);ctx.beginPath();const tx=-150,ty=-10+Math.sin(time*.08)*20;
+  ctx.fillStyle=cookie?'#dc2626':(twin?'#ea580c':(dark?'#7e22ce':body));ctx.beginPath();const tx=-150,ty=-10+Math.sin(time*.08)*20;
   ctx.moveTo(tx,ty);ctx.lineTo(tx-25,ty-15);ctx.lineTo(tx-10,ty+10);ctx.fill();
 
   if(twin){
@@ -2283,11 +2715,32 @@ function drawDragon(){
     ctx.shadowBlur=0;
   }else{
     ctx.fillStyle=body;ctx.fillRect(-45,25,20,28);ctx.fillRect(25,25,20,28);
-    ctx.fillStyle=dark?'#e9d5ff':'#eee';for(const lx of[-45,25])for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(lx+i*7,53);ctx.lineTo(lx+i*7+3,60);ctx.lineTo(lx+i*7+6,53);ctx.fill();}
+    if(cookie&&d.hurt<=0){
+      // White icing cuffs around Cookie Dragon's ankles
+      ctx.strokeStyle='#fff';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(-45,45);ctx.lineTo(-25,45);ctx.moveTo(25,45);ctx.lineTo(45,45);ctx.stroke();
+    }
+    ctx.fillStyle=cookie?'#fef3c7':(dark?'#e9d5ff':'#eee');for(const lx of[-45,25])for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(lx+i*7,53);ctx.lineTo(lx+i*7+3,60);ctx.lineTo(lx+i*7+6,53);ctx.fill();}
   }
 
   const bgr=ctx.createRadialGradient(0,-10,10,0,0,90);bgr.addColorStop(0,bodyHi);bgr.addColorStop(1,body);
   ctx.fillStyle=bgr;ctx.beginPath();ctx.ellipse(0,0,80,45,0,0,7);ctx.fill();
+  if(cookie&&d.hurt<=0){
+    // Crisp baked biscuit edge + scattered Chocolate Chips + Royal Icing zig-zag!
+    ctx.strokeStyle='#5c2d0c';ctx.lineWidth=3.2;ctx.stroke();
+    [[-46,-14,5.5],[-18,-22,6],[16,-24,5],[42,-12,5.5],[-32,8,4.8],[4,-4,6],[36,10,5],[-8,-8,4.5],[-54,4,4.5]].forEach(([cx,cy,cr])=>{
+      ctx.fillStyle='#3b1c0a';ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,0.22)';ctx.beginPath();ctx.arc(cx-cr*0.3,cy-cr*0.3,cr*0.32,0,7);ctx.fill();
+    });
+    // White royal icing zig-zag belt across the cookie belly
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();
+    for(let i=0;i<=8;i++){
+      const ix=-46+i*12.5,iy=14+(i%2===0?-5:5);
+      if(i===0)ctx.moveTo(ix,iy);else ctx.lineTo(ix,iy);
+    }
+    ctx.stroke();
+  }
   if(dark&&d.hurt<=0){
     // Subtle dark-violet rim so black skin reads crisply in the dark castle
     ctx.strokeStyle='rgba(168,85,247,0.32)';ctx.lineWidth=2;ctx.stroke();
@@ -2300,8 +2753,15 @@ function drawDragon(){
     ctx.beginPath();ctx.ellipse(-2,-30,78,24,0,0,7);ctx.fill();
     ctx.restore();
   }
-  ctx.fillStyle=belly;ctx.beginPath();ctx.ellipse(10,18,55,20,0,0,Math.PI);ctx.fill();
-  if(twin){
+  if(!cookie){ctx.fillStyle=belly;ctx.beginPath();ctx.ellipse(10,18,55,20,0,0,Math.PI);ctx.fill();}
+  if(cookie){
+    // Festive red & green gumdrop / frosting spikes along Cookie Dragon's back!
+    for(let i=-3;i<=2;i++){
+      ctx.fillStyle=i%2===0?'#dc2626':'#16a34a';
+      ctx.strokeStyle='#fff';ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.moveTo(i*22-8,-40);ctx.quadraticCurveTo(i*22,-62,i*22+8,-40);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  }else if(twin){
     // Alternating molten-fire & frost-cyan dorsal spikes
     for(let i=-3;i<=2;i++){
       ctx.fillStyle=i%2===0?'#f97316':'#38bdf8';
@@ -2389,13 +2849,51 @@ function drawDragon(){
     ctx.save();ctx.translate(95,hy);
     ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,30,20,0,0,7);ctx.fill();
     ctx.beginPath();ctx.moveTo(10,-10);ctx.lineTo(48,-2);ctx.lineTo(48,8);ctx.lineTo(10,14);ctx.fill();
+    if(cookie&&d.hurt<=0){
+      ctx.strokeStyle='#5c2d0c';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.ellipse(0,0,30,20,0,0,7);ctx.stroke();
+      // Chocolate chips on cheek & snout
+      ctx.fillStyle='#3b1c0a';
+      ctx.beginPath();ctx.arc(-12,4,3.4,0,7);ctx.arc(-4,11,2.8,0,7);ctx.arc(24,2,2.4,0,7);ctx.fill();
+      // Rosy red candy cheek
+      ctx.fillStyle='rgba(239,68,68,0.45)';ctx.beginPath();ctx.ellipse(4,6,5.5,3.2,0,0,7);ctx.fill();
+    }
     if(dark&&d.hurt<=0){
       ctx.strokeStyle='rgba(168,85,247,0.45)';ctx.lineWidth=1.8;
       ctx.beginPath();ctx.ellipse(0,0,30,20,0,0,7);ctx.stroke();
     }
     ctx.fillStyle=hornCol;ctx.beginPath();ctx.moveTo(-10,-15);ctx.lineTo(-38,-38);ctx.lineTo(-2,-20);ctx.fill();
     ctx.beginPath();ctx.moveTo(-2,-18);ctx.lineTo(-20,-44);ctx.lineTo(6,-20);ctx.fill();
-    if(gold){
+    if(cookie){
+      // BIG festive Christmas Santa Hat (Χριστουγεννιάτικος Σκούφος) on the Cookie Dragon's head!
+      const sway=Math.sin(time*0.12)*4;
+      ctx.save();ctx.translate(2,-16);
+      // Red Santa hat cone curving gracefully back
+      const hg=ctx.createLinearGradient(-28,-40,20,0);
+      hg.addColorStop(0,'#ef4444');hg.addColorStop(0.6,'#dc2626');hg.addColorStop(1,'#991b1b');
+      ctx.fillStyle=hg;ctx.strokeStyle='#7f1d1d';ctx.lineWidth=1.8;
+      ctx.beginPath();
+      ctx.moveTo(-24,2);
+      ctx.quadraticCurveTo(-18,-38,14,-30);
+      ctx.quadraticCurveTo(-16,-48,-40+sway,-24+sway*0.4);
+      ctx.quadraticCurveTo(-30,-12,-14,-18);
+      ctx.quadraticCurveTo(6,-16,22,2);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      // Subtle highlight stripe on hat
+      ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.lineWidth=2.5;
+      ctx.beginPath();ctx.moveTo(-10,-6);ctx.quadraticCurveTo(-12,-28,-32+sway,-24+sway*0.4);ctx.stroke();
+      // Fluffy white snow-fur trim along the brow
+      ctx.fillStyle='#ffffff';ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1.2;
+      [[-20,2,7],[-11,1,7.5],[-1,0,8],[9,1,7.5],[18,2,7]].forEach(([fx,fy,fr])=>{
+        ctx.beginPath();ctx.arc(fx,fy,fr,0,7);ctx.fill();ctx.stroke();
+      });
+      // Bouncy fluffy white pom-pom at the tip!
+      ctx.shadowColor='#ffffff';ctx.shadowBlur=10;
+      ctx.fillStyle='#ffffff';
+      ctx.beginPath();ctx.arc(-42+sway,-23+sway*0.4,9,0,7);ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.restore();
+    }else if(gold){
       // Floating glowing Royal Crown above Astraios's head
       const cy=-28+Math.sin(time*0.12)*3;
       ctx.save();ctx.translate(4,cy);
@@ -2416,8 +2914,19 @@ function drawDragon(){
       ctx.shadowBlur=0;ctx.restore();
     }
     ctx.fillStyle='#fff';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(16+i*8,8);ctx.lineTo(19+i*8,15);ctx.lineTo(22+i*8,8);ctx.fill();}
-    if(d.state==='stunned'){ctx.strokeStyle=dark?'#c084fc':(gold?'#38bdf8':(blue?'#e879f9':(green?'#fde047':(purple?'#f0abfc':'#ffe066'))));ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(4,-10);ctx.lineTo(14,-2);ctx.moveTo(14,-10);ctx.lineTo(4,-2);ctx.stroke();}
-    else if(dark){
+    if(d.state==='stunned'){ctx.strokeStyle=cookie?'#ef4444':(dark?'#c084fc':(gold?'#38bdf8':(blue?'#e879f9':(green?'#fde047':(purple?'#f0abfc':'#ffe066')))));ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(4,-10);ctx.lineTo(14,-2);ctx.moveTo(14,-10);ctx.lineTo(4,-2);ctx.stroke();}
+    else if(cookie){
+      // Cookie Dragon's warm glowing caramel-gold eyes (fiery red-gold when enraged!)
+      const eg=ctx.createRadialGradient(8,-6,2,8,-6,22);
+      eg.addColorStop(0,p2?'rgba(254,202,202,0.95)':'rgba(254,249,195,0.95)');
+      eg.addColorStop(0.5,p2?'rgba(239,68,68,0.45)':'rgba(245,158,11,0.45)');
+      eg.addColorStop(1,'rgba(245,158,11,0)');
+      ctx.fillStyle=eg;ctx.beginPath();ctx.arc(8,-6,22,0,7);ctx.fill();
+      ctx.shadowColor=p2?'#ef4444':'#facc15';ctx.shadowBlur=22;
+      ctx.fillStyle=p2?'#fecaca':'#fef08a';ctx.beginPath();ctx.ellipse(8,-6,8,5.8,0,0,7);ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle='#3b1c0a';ctx.fillRect(7,-10,2.8,9);
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(10,-8,1.8,0,7);ctx.fill();
+    }else if(dark){
       // Erevos's signature eye: HALF GREEN & HALF RED (μισό πράσινο και μισό κόκκινο)
       const gg=ctx.createRadialGradient(3,-6,2,3,-6,22);
       gg.addColorStop(0,'rgba(74,222,128,0.75)');gg.addColorStop(1,'rgba(34,197,94,0)');
@@ -2476,7 +2985,7 @@ function drawDragon(){
       ctx.fillStyle=purple?'#f5d0fe':'#ffdd33';ctx.beginPath();ctx.ellipse(8,-6,7,5,0,0,7);ctx.fill();
       ctx.shadowBlur=0;ctx.fillStyle='#000';ctx.fillRect(7,-10,3,9);
     }
-    if(d.state==='flameBreath'||d.state==='prismBreath'||d.state==='curseBreath'){
+    if(d.state==='flameBreath'||d.state==='prismBreath'||d.state==='curseBreath'||d.state==='cookieBreath'){
       const flLen=64+Math.sin(time*.8)*15;
       if(d.state==='curseBreath'){
         // Dual-color cursed breath: glowing green upper flame + crimson red lower flame
@@ -2490,7 +2999,12 @@ function drawDragon(){
         ctx.beginPath();ctx.moveTo(44,4);ctx.lineTo(44+flLen,4);ctx.lineTo(44+flLen,26);ctx.lineTo(44,9);ctx.closePath();ctx.fill();
       }else{
         const fg=ctx.createLinearGradient(44,4,44+flLen,4);
-        if(d.state==='prismBreath'){
+        if(d.state==='cookieBreath'){
+          fg.addColorStop(0,'rgba(255,251,235,0.98)');
+          fg.addColorStop(0.4,'rgba(245,158,11,0.88)');
+          fg.addColorStop(0.75,'rgba(220,38,38,0.68)');
+          fg.addColorStop(1,'rgba(146,64,14,0)');
+        }else if(d.state==='prismBreath'){
           fg.addColorStop(0,'rgba(255,251,235,0.98)');
           fg.addColorStop(0.35,'rgba(250,204,21,0.88)');
           fg.addColorStop(0.7,'rgba(56,189,248,0.68)');
@@ -2519,6 +3033,9 @@ function drawDragon(){
       flameBreath:blue?['#38bdf8','#e0f2fe']:['#facc15','#fef08a'],
       prismBreath:['#facc15','#fffbeb'],
       curseBreath:['#22c55e','#ef4444'],
+      cookieBreath:['#f59e0b','#fef3c7'],
+      cookieBarrage:['#d97706','#fde68a'],
+      frostingNova:['#ef4444','#bbf7d0'],
       shadowNova:['#9333ea','#e9d5ff'],
       lightningCast:dark?['#a855f7','#fca5a5']:['#38bdf8','#e0f2fe'],
       solarNova:['#facc15','#fffbeb'],
@@ -2536,7 +3053,15 @@ function drawDragon(){
   ctx.save();ctx.translate(0,-30);ctx.rotate(-flapA);
   const wg=ctx.createLinearGradient(0,0,-60,-120);wg.addColorStop(0,body);wg.addColorStop(1,frontWingTip);
   ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.lineTo(-100,-80);ctx.lineTo(-80,-55);ctx.lineTo(-120,-25);ctx.lineTo(-70,-15);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=twin?'#38bdf8':(dark?'#7e22ce':(gold?'#78350f':(blue?'#091733':(green?'#052e16':(purple?'#2e074f':'#2a0a10')))));ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.moveTo(-5,-5);ctx.lineTo(-100,-80);ctx.moveTo(-5,-5);ctx.lineTo(-120,-25);ctx.stroke();
+  ctx.strokeStyle=cookie?'#ffffff':(twin?'#38bdf8':(dark?'#7e22ce':(gold?'#78350f':(blue?'#091733':(green?'#052e16':(purple?'#2e074f':'#2a0a10'))))));ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.moveTo(-5,-5);ctx.lineTo(-100,-80);ctx.moveTo(-5,-5);ctx.lineTo(-120,-25);ctx.stroke();
+  if(cookie&&d.hurt<=0){
+    // White icing outline + festive red/green/chocolate dots on the gingerbread wing!
+    ctx.strokeStyle='#fef3c7';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-30,-130);ctx.lineTo(-100,-80);ctx.lineTo(-80,-55);ctx.lineTo(-120,-25);ctx.lineTo(-70,-15);ctx.closePath();ctx.stroke();
+    [[-36,-72,'#3b1c0a'],[-62,-62,'#ef4444'],[-52,-32,'#22c55e'],[-82,-34,'#3b1c0a']].forEach(([wx,wy,wc])=>{
+      ctx.fillStyle=wc;ctx.beginPath();ctx.arc(wx,wy,4.2,0,7);ctx.fill();
+    });
+  }
   ctx.restore();
   ctx.restore();
 }
@@ -2697,9 +3222,39 @@ function drawProjectiles(){
   });
 
   fireballs.forEach(f=>{
-    ctx.shadowColor=f.twinFire?'#f97316':(f.twinIce?'#38bdf8':(f.darkFire?(f.prismCol||'#a855f7'):(f.goldFire?(f.prismCol||'#facc15'):(f.blueFire?'#38bdf8':(f.greenFire?'#4ade80':(f.quakeWave?'#f59e0b':(f.purple?'#a855f7':'#ff6a00')))))));ctx.shadowBlur=22;
+    if(f.cookieProj){
+      // Spinning baked Chocolate-Chip Cookie projectile!
+      f.spin=(f.spin||0)+0.16;
+      ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.spin);
+      ctx.shadowColor='#f59e0b';ctx.shadowBlur=12;
+      ctx.fillStyle='#d97706';ctx.strokeStyle='#5c2d0c';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(0,0,f.r,0,7);ctx.fill();ctx.stroke();
+      ctx.shadowBlur=0;
+      ctx.fillStyle='#3b1c0a';
+      [[-f.r*.4,-f.r*.35],[f.r*.35,-f.r*.25],[-f.r*.2,f.r*.42],[f.r*.38,f.r*.35],[0,-f.r*.05]].forEach(([cx,cy])=>{
+        ctx.beginPath();ctx.arc(cx,cy,Math.max(1.8,f.r*0.18),0,7);ctx.fill();
+      });
+      ctx.restore();
+      return;
+    }
+    if(f.candyOrb){
+      // Festive red/green peppermint swirl orb!
+      f.spin=(f.spin||0)+0.12;
+      ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.spin);
+      ctx.shadowColor=f.candyCol||'#ef4444';ctx.shadowBlur=16;
+      ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(0,0,f.r,0,7);ctx.fill();
+      ctx.fillStyle=f.candyCol||'#ef4444';
+      for(let i=0;i<4;i++){
+        ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,f.r,i*Math.PI/2,i*Math.PI/2+Math.PI/4);ctx.closePath();ctx.fill();
+      }
+      ctx.strokeStyle='#fef3c7';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,f.r,0,7);ctx.stroke();
+      ctx.shadowBlur=0;ctx.restore();
+      return;
+    }
+    ctx.shadowColor=f.cocoaFire?'#f59e0b':(f.twinFire?'#f97316':(f.twinIce?'#38bdf8':(f.darkFire?(f.prismCol||'#a855f7'):(f.goldFire?(f.prismCol||'#facc15'):(f.blueFire?'#38bdf8':(f.greenFire?'#4ade80':(f.quakeWave?'#f59e0b':(f.purple?'#a855f7':'#ff6a00'))))))));ctx.shadowBlur=22;
     const g=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);
-    if(f.twinFire){g.addColorStop(0,'#fffbeb');g.addColorStop(.48,'#f97316');g.addColorStop(1,'#b91c1c');}
+    if(f.cocoaFire){g.addColorStop(0,'#fffbeb');g.addColorStop(.48,'#f59e0b');g.addColorStop(1,'#7c2d12');}
+    else if(f.twinFire){g.addColorStop(0,'#fffbeb');g.addColorStop(.48,'#f97316');g.addColorStop(1,'#b91c1c');}
     else if(f.twinIce){g.addColorStop(0,'#ffffff');g.addColorStop(.48,'#38bdf8');g.addColorStop(1,'#0369a1');}
     else if(f.darkFire){g.addColorStop(0,'#f5f3ff');g.addColorStop(.52,f.prismCol||'#a855f7');g.addColorStop(1,'#3b0764');}
     else if(f.goldFire){g.addColorStop(0,'#fffbeb');g.addColorStop(.5,f.prismCol||'#facc15');g.addColorStop(1,'#b45309');}
@@ -2749,6 +3304,7 @@ function drawBlindOverlay(){
 
 function updateEffectsHud(){
   const pills=[];
+  if(cookieWarrior)pills.push(`<span class="eff cookie-boss">🍪 Μπισκοτάνθρωπος ${cookieWarrior.hp}/${cookieWarrior.max}</span>`);
   if(knight.grabbed>0)pills.push(`<span class="eff grab">🦅 Στα Νύχια! Πάτα ⚔️/⤒ (${knight.grabStruggle}/3)</span>`);
   if(knight.superT>0)pills.push(`<span class="eff super">✨ Υπερδύναμη ${(knight.superT/60).toFixed(1)}δ</span>`);
   if(knight.blind>0)pills.push(`<span class="eff blind">👁️ Τύφλωση ${(knight.blind/60).toFixed(1)}δ</span>`);
@@ -2763,7 +3319,7 @@ function updateEffectsHud(){
 function render(){
   ctx.save();
   if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));if(!paused){shake*=.88;if(shake<.5)shake=0;}}
-  drawCastle();drawPowerStars();drawDragon();drawMinions();drawPetDragon();drawAlly();drawLuffy();drawKnight();drawProjectiles();drawParticles();
+  drawCastle();drawPowerStars();drawDragon();drawMinions();drawCookieWarrior();drawPetDragon();drawAlly();drawLuffy();drawKnight();drawProjectiles();drawParticles();
   ctx.restore();
   if(stage===6){
     // Atmospheric darkness around the edges of the haunted Stage 6 arena
@@ -2786,7 +3342,7 @@ function render(){
   }
   if(running&&!paused&&dragon.state==='stunned'&&!dragon.dead){
     ctx.font="700 22px Georgia,serif";ctx.textAlign='center';
-    ctx.fillStyle=dragon.isTwin?'#fb923c':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fef08a':(dragon.isEfialtis?'#93c5fd':(dragon.isLeonidas?'#fde047':(dragon.isDarius?'#f5d0fe':'#ffe066')))));
+    ctx.fillStyle=dragon.isCookie?'#fde68a':(dragon.isTwin?'#fb923c':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fef08a':(dragon.isEfialtis?'#93c5fd':(dragon.isLeonidas?'#fde047':(dragon.isDarius?'#f5d0fe':'#ffe066'))))));
     ctx.fillText('ΕΠΙΘΕΣΗ ΤΩΡΑ! ×2',W/2,108);
   }
   if(running&&!paused&&attackBanner.t>0&&!dragon.dead){
@@ -2800,24 +3356,24 @@ function render(){
   }
   if(running&&!paused&&phase2()&&dragon.hp>dragon.max/2-35&&!dragon.dead){
     ctx.font="900 32px Georgia,serif";ctx.textAlign='center';
-    ctx.fillStyle=dragon.isTwin?'#fb923c':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fde047':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#e879f9':'#ff4a2a')))));
-    ctx.fillText(dragon.isTwin?'🔥❄️ ΚΑΙ ΤΑ ΔΥΟ ΚΕΦΑΛΙΑ ΕΞΑΓΡΙΩΘΗΚΑΝ!':(dragon.isErevos?'🖤 Ο ΕΡΕΒΟΣ ΑΠΕΛΕΥΘΕΡΩΝΕΙ ΤΟ ΑΠΟΛΥΤΟ ΣΚΟΤΑΔΙ!':(dragon.isAstraios?'👑 Ο ΑΣΤΡΑΙΟΣ ΞΥΠΝΗΣΕ ΤΗΝ ΑΠΟΛΥΤΗ ΔΥΝΑΜΗ!':(dragon.isEfialtis?'Ο ΕΦΙΑΛΤΗΣ ΕΞΑΓΡΙΩΘΗΚΕ!':(dragon.isLeonidas?'Ο ΛΕΩΝΙΔΑΣ ΕΞΑΓΡΙΩΘΗΚΕ!':(dragon.isDarius?'Ο ΔΑΡΙΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!':'Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!'))))),W/2,172);
+    ctx.fillStyle=dragon.isCookie?'#fde68a':(dragon.isTwin?'#fb923c':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fde047':(dragon.isEfialtis?'#60a5fa':(dragon.isLeonidas?'#4ade80':(dragon.isDarius?'#e879f9':'#ff4a2a'))))));
+    ctx.fillText(dragon.isCookie?'🍪🎅 Ο ΜΠΙΣΚΟΤΟΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!':(dragon.isTwin?'🔥❄️ ΚΑΙ ΤΑ ΔΥΟ ΚΕΦΑΛΙΑ ΕΞΑΓΡΙΩΘΗΚΑΝ!':(dragon.isErevos?'🖤 Ο ΕΡΕΒΟΣ ΑΠΕΛΕΥΘΕΡΩΝΕΙ ΤΟ ΑΠΟΛΥΤΟ ΣΚΟΤΑΔΙ!':(dragon.isAstraios?'👑 Ο ΑΣΤΡΑΙΟΣ ΞΥΠΝΗΣΕ ΤΗΝ ΑΠΟΛΥΤΗ ΔΥΝΑΜΗ!':(dragon.isEfialtis?'Ο ΕΦΙΑΛΤΗΣ ΕΞΑΓΡΙΩΘΗΚΕ!':(dragon.isLeonidas?'Ο ΛΕΩΝΙΔΑΣ ΕΞΑΓΡΙΩΘΗΚΕ!':(dragon.isDarius?'Ο ΔΑΡΙΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!':'Ο ΔΡΑΚΟΣ ΕΞΑΓΡΙΩΘΗΚΕ!')))))),W/2,172);
     ctx.font="700 20px Georgia,serif";ctx.fillStyle='#ffd27a';
-    ctx.fillText((dragon.isLeonidas||dragon.isEfialtis||dragon.isAstraios||dragon.isErevos||dragon.isTwin)?'🔥 Οι επιθέσεις του έγιναν ακόμα πιο δυνατές!':'🏹 Πήρες τόξο! (L / C ή κουμπί 🏹)',W/2,204);
+    ctx.fillText(dragon.isCookie?'🍪 Βγήκε ο Μπισκοτάνθρωπος-Πολεμιστής με ζαχαρωτό σπαθί!':((dragon.isLeonidas||dragon.isEfialtis||dragon.isAstraios||dragon.isErevos||dragon.isTwin)?'🔥 Οι επιθέσεις του έγιναν ακόμα πιο δυνατές!':'🏹 Πήρες τόξο! (L / C ή κουμπί 🏹)'),W/2,204);
   }
   if(running&&!paused&&dragon.lowMsg>0){
     ctx.font="900 25px Georgia,serif";ctx.textAlign='center';
-    ctx.fillStyle=dragon.isTwin?'#fed7aa':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fef08a':(dragon.isEfialtis?'#93c5fd':(dragon.isLeonidas?'#86efac':(dragon.isDarius?'#d8b4fe':'#ff7a3a')))));
-    ctx.fillText(dragon.isTwin?'🔥❄️ Ο Δικέφαλος ανακτά ζωή & καλεί δικέφαλα δρακάκια!':(dragon.isErevos?'🖤 Ο Έρεβος ανακτά ζωή & καλεί σκοτεινά δρακάκια!':(dragon.isAstraios?'👑 Ο Αστραίος ανακτά ζωή & καλεί χρυσά δρακάκια!':(dragon.isEfialtis?'Ο Εφιάλτης ανακτά ζωή & καλεί μπλε δρακάκια!':(dragon.isLeonidas?'Ο Λεωνίδας ανακτά ζωή & καλεί μωρά δρακάκια!':(dragon.isDarius?'Ο Δάριος καλεί τα μωβ δρακάκια του!':'Ο δράκος καλεί τα δρακάκια του!'))))),W/2,172);
-    ctx.font="700 20px Georgia,serif";ctx.fillStyle=dragon.isTwin?'#38bdf8':(dragon.isErevos?'#4ade80':(dragon.isAstraios?'#38bdf8':(dragon.isEfialtis?'#e9d5ff':(dragon.isLeonidas?'#fde047':'#5aff9a'))));
-    ctx.fillText(dragon.isTwin?'🔥❄️ +140 ζωή στον Δικέφαλο!':(dragon.isErevos?'💜 +150 ζωή στον Έρεβο!':(dragon.isAstraios?'👑 +130 ζωή στον Αστραίο!':(dragon.isEfialtis?'💙 +85 ζωή στον Εφιάλτη!':(dragon.isLeonidas?'💚 +70 ζωή στον Λεωνίδα!':(dragon.isDarius?'💚 +20 ζωή!':'💚 +30 ζωή!'))))),W/2,204);
+    ctx.fillStyle=dragon.isCookie?'#fef3c7':(dragon.isTwin?'#fed7aa':(dragon.isErevos?'#c084fc':(dragon.isAstraios?'#fef08a':(dragon.isEfialtis?'#93c5fd':(dragon.isLeonidas?'#86efac':(dragon.isDarius?'#d8b4fe':'#ff7a3a'))))));
+    ctx.fillText(dragon.isCookie?'🍪🎅 Ο Μπισκοτόδρακος ανακτά ζωή & καλεί μπισκοτάκια!':(dragon.isTwin?'🔥❄️ Ο Δικέφαλος ανακτά ζωή & καλεί δικέφαλα δρακάκια!':(dragon.isErevos?'🖤 Ο Έρεβος ανακτά ζωή & καλεί σκοτεινά δρακάκια!':(dragon.isAstraios?'👑 Ο Αστραίος ανακτά ζωή & καλεί χρυσά δρακάκια!':(dragon.isEfialtis?'Ο Εφιάλτης ανακτά ζωή & καλεί μπλε δρακάκια!':(dragon.isLeonidas?'Ο Λεωνίδας ανακτά ζωή & καλεί μωρά δρακάκια!':(dragon.isDarius?'Ο Δάριος καλεί τα μωβ δρακάκια του!':'Ο δράκος καλεί τα δρακάκια του!')))))),W/2,172);
+    ctx.font="700 20px Georgia,serif";ctx.fillStyle=dragon.isCookie?'#4ade80':(dragon.isTwin?'#38bdf8':(dragon.isErevos?'#4ade80':(dragon.isAstraios?'#38bdf8':(dragon.isEfialtis?'#e9d5ff':(dragon.isLeonidas?'#fde047':'#5aff9a')))));
+    ctx.fillText(dragon.isCookie?'🍪 +130 ζωή στον Μπισκοτόδρακο!':(dragon.isTwin?'🔥❄️ +140 ζωή στον Δικέφαλο!':(dragon.isErevos?'💜 +150 ζωή στον Έρεβο!':(dragon.isAstraios?'👑 +130 ζωή στον Αστραίο!':(dragon.isEfialtis?'💙 +85 ζωή στον Εφιάλτη!':(dragon.isLeonidas?'💚 +70 ζωή στον Λεωνίδα!':(dragon.isDarius?'💚 +20 ζωή!':'💚 +30 ζωή!')))))),W/2,204);
   }
   if(running&&!paused&&allyMsg>0){
     ctx.font="900 24px Georgia,serif";ctx.textAlign='center';
     ctx.fillStyle='#fde047';
     ctx.fillText(stage===7?'🏴‍☠️🐉 EASTER EGG! Ήρθε ο Luffy από το One Piece & ο Σπίθας!':(stage>=5?'🛡️🐉 Έρχονται Σύμμαχος Ιππότης & το φιλικό δρακάκι Σπίθας!':'🛡️ Έρχεται σύμμαχος ιππότης να σε βοηθήσει!'),W/2,240);
     ctx.font="700 19px Georgia,serif";ctx.fillStyle='#5aff9a';
-    ctx.fillText(stage>=7?'💚 +45 ζωή στον Ιππότη! GOMU GOMU NO PISTOL!':(stage>=5?'💚 +40 ζωή στον Ιππότη!':'💚 +35 ζωή στον Ιππότη!'),W/2,268);
+    ctx.fillText(stage===7?'💚 +45 ζωή στον Ιππότη! GOMU GOMU NO PISTOL!':(stage>=5?'💚 +45 ζωή στον Ιππότη!':'💚 +35 ζωή στον Ιππότη!'),W/2,268);
   }
   bowBtn.style.visibility=running&&!paused&&hasBow()&&!dragon.dead?'visible':'hidden';
   kFill.style.width=knight.hp+'%';
@@ -2830,13 +3386,13 @@ function loop(ts){
   let dt=ts-last;
   if(dt>200){last=ts;dt=0;}
   while(dt>=16.6){
-    if(running&&!paused){time++;updateKnight();updatePowerStars();updatePetDragon();updateAlly();updateLuffy();updateDragon();updateMinions();updateQuake();updateProjectiles();}
+    if(running&&!paused){time++;updateKnight();updatePowerStars();updatePetDragon();updateAlly();updateLuffy();updateDragon();updateCookieWarrior();updateMinions();updateQuake();updateProjectiles();}
     else if(!paused){
       time++;
-      if((stage===5||stage===6||stage===7)&&dragon&&dragon.dead){
+      if((stage===5||stage===6||stage===7||stage===8)&&dragon&&dragon.dead){
         particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.07;return --p.life>0;});
         if(time%38===0){
-          const fwCols=stage===7?['#f97316','#ef4444','#38bdf8','#e0f2fe','#fde047','#fff']:(stage===6?['#c084fc','#4ade80','#ef4444','#fde047','#38bdf8','#fff']:['#fde047','#38bdf8','#f472b6','#4ade80','#c084fc','#fb923c']);
+          const fwCols=stage===8?['#ef4444','#22c55e','#fde047','#ffffff','#f59e0b','#38bdf8']:(stage===7?['#f97316','#ef4444','#38bdf8','#e0f2fe','#fde047','#fff']:(stage===6?['#c084fc','#4ade80','#ef4444','#fde047','#38bdf8','#fff']:['#fde047','#38bdf8','#f472b6','#4ade80','#c084fc','#fb923c']));
           const fx=rand(110,W-110),fy=rand(60,230);
           burst(fx,fy,32,fwCols[Math.floor(Math.random()*fwCols.length)],6,55,3.5);
           burst(fx,fy,14,'#fff',3.5,36,2.2);
@@ -2855,6 +3411,7 @@ let quaternaryAction=()=>startGame(4);
 let quinaryAction=()=>startGame(5);
 let senaryAction=()=>startGame(6);
 let septenaryAction=()=>startGame(7);
+let octonaryAction=()=>startGame(8);
 let exitAction=()=>confirmExitGame();
 
 function showOverlay(){
@@ -2896,7 +3453,7 @@ function showMainMenu(targetStage=1){
   running=false;paused=false;
   reset(targetStage);
   ovKeys.style.display='';
-  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn');
+  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn','cookie-btn');
   btn2.classList.remove('hidden');
   btn3.classList.remove('hidden');
   btn3.classList.add('green');
@@ -2908,11 +3465,13 @@ function showMainMenu(targetStage=1){
   btn6.classList.add('dark');
   btn7.classList.remove('hidden');
   btn7.classList.add('twin');
+  btn8.classList.remove('hidden');
+  btn8.classList.add('cookie');
   btnExit.classList.remove('hidden');
   btnExit.textContent='🚪 Έξοδος';
   ovTitle.textContent='Το Κάστρο σε Κίνδυνο';
-  ovText.textContent='Επτά θρυλικοί δράκοι απειλούν το κάστρο — και στην κορυφή περιμένει ο Δικέφαλος Τιτάνας με δύο κεφάλια (φωτιάς & πάγου) και κοφτερά νύχια που σε αρπάζουν!';
-  ovTip.textContent='Όταν ο δράκος ζαλιστεί, δέχεται διπλή ζημιά (×2)! Αν σε αρπάξει ο Δικέφαλος με τα νύχια του, πάτα γρήγορα ⚔️ ή ⤒ για να ξεφύγεις!';
+  ovText.textContent='Οκτώ θρυλικοί δράκοι απειλούν το κάστρο — και στην κορυφή περιμένει η μεγάλη έκπληξη: ο Χριστουγεννιάτικος Μπισκοτόδρακος 🍪🎅 με σκούφο Άη Βασίλη!';
+  ovTip.textContent='Όταν ο δράκος ζαλιστεί, δέχεται διπλή ζημιά (×2)! Στην Πίστα 8 πιάσε τα Χριστουγεννιάτικα Δώρα 🎁 — και πρόσεξε τι βγαίνει όταν ο Μπισκοτόδρακος εξαγριωθεί!';
   btn.textContent='Στη Μάχη!';
   btn2.textContent='Πίστα 2: Δάριος 🐉';
   btn3.textContent='Πίστα 3: Λεωνίδας 🐉';
@@ -2920,6 +3479,7 @@ function showMainMenu(targetStage=1){
   btn5.textContent='👑 Πίστα 5: Αστραίος';
   btn6.textContent='🖤 Πίστα 6: Έρεβος';
   btn7.textContent='🔥❄️ Πίστα 7: Δικέφαλος';
+  btn8.textContent='🍪🎅 Πίστα 8: Μπισκοτόδρακος';
   primaryAction=()=>startGame(1);
   secondaryAction=()=>startGame(2);
   tertiaryAction=()=>startGame(3);
@@ -2927,6 +3487,7 @@ function showMainMenu(targetStage=1){
   quinaryAction=()=>startGame(5);
   senaryAction=()=>startGame(6);
   septenaryAction=()=>startGame(7);
+  octonaryAction=()=>startGame(8);
   exitAction=()=>confirmExitGame();
   showOverlay();
 }
@@ -2950,16 +3511,17 @@ function pauseGame(){
   if(!running||paused||dragon.dead)return;
   paused=true;
   ovKeys.style.display='none';
-  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn');
+  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn','cookie-btn');
   btn2.classList.remove('hidden');
   btn3.classList.remove('hidden','green');
   btn4.classList.add('hidden');
   btn5.classList.add('hidden');
   btn6.classList.add('hidden');
   btn7.classList.add('hidden');
+  btn8.classList.add('hidden');
   btnExit.classList.add('hidden');
   ovTitle.textContent='⏸ Παύση';
-  ovText.textContent=stage===7?'Βρίσκεσαι στην Πίστα 7 ενάντια στον Δικέφαλο Τιτάνα 🔥❄️.':(stage===6?'Βρίσκεσαι στη Σκοτεινή Πίστα 6 ενάντια στον εξορκισμένο μαύρο δράκο Έρεβο 🖤.':(stage===5?'Βρίσκεσαι στην Πίστα 5 ενάντια στον Χρυσό Βασιλιά Αστραίο 👑.':(stage===4?'Βρίσκεσαι στην Πίστα 4 ενάντια στον μπλε δράκο Εφιάλτη.':(stage===3?'Βρίσκεσαι στην Πίστα 3 ενάντια στον πράσινο δράκο Λεωνίδα.':(stage===2?'Βρίσκεσαι στην Πίστα 2 ενάντια στον Δάριο.':'Βρίσκεσαι στην Πίστα 1 ενάντια στον Ignaroth.')))));
+  ovText.textContent=stage===8?'Βρίσκεσαι στη Χριστουγεννιάτικη Πίστα 8 ενάντια στον Μπισκοτόδρακο 🍪🎅.':(stage===7?'Βρίσκεσαι στην Πίστα 7 ενάντια στον Δικέφαλο Τιτάνα 🔥❄️.':(stage===6?'Βρίσκεσαι στη Σκοτεινή Πίστα 6 ενάντια στον εξορκισμένο μαύρο δράκο Έρεβο 🖤.':(stage===5?'Βρίσκεσαι στην Πίστα 5 ενάντια στον Χρυσό Βασιλιά Αστραίο 👑.':(stage===4?'Βρίσκεσαι στην Πίστα 4 ενάντια στον μπλε δράκο Εφιάλτη.':(stage===3?'Βρίσκεσαι στην Πίστα 3 ενάντια στον πράσινο δράκο Λεωνίδα.':(stage===2?'Βρίσκεσαι στην Πίστα 2 ενάντια στον Δάριο.':'Βρίσκεσαι στην Πίστα 1 ενάντια στον Ignaroth.'))))));
   ovTip.textContent='Πάτα «Συνέχεια» για να επιστρέψεις στη μάχη ή «Αρχικό Μενού» για να αλλάξεις πίστα.';
   btn.textContent='▶ Συνέχεια';
   btn2.textContent='🔄 Επανεκκίνηση';
@@ -2985,13 +3547,14 @@ function confirmExitGame(){
   clearTimers();
   clearInput();
   ovKeys.style.display='none';
-  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn');
+  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn','cookie-btn');
   btn2.classList.add('hidden');
   btn3.classList.add('hidden');
   btn4.classList.add('hidden');
   btn5.classList.add('hidden');
   btn6.classList.add('hidden');
   btn7.classList.add('hidden');
+  btn8.classList.add('hidden');
   btnExit.classList.remove('hidden');
   btnExit.textContent='✕ Κλείσιμο Εφαρμογής';
   ovTitle.textContent='👋 Έξοδος από το Παιχνίδι';
@@ -3014,7 +3577,7 @@ function closeAppNow(){
 function end(win){
   if(!running)return;running=false;paused=false;
   ovKeys.style.display='none';
-  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn');
+  btn.classList.remove('darius-btn','leonidas-btn','efialtis-btn','astraios-btn','erevos-btn','twin-btn','cookie-btn');
   btn2.classList.remove('hidden');
   btn3.classList.remove('green');
   btn3.classList.add('hidden');
@@ -3022,6 +3585,7 @@ function end(win){
   btn5.classList.add('hidden');
   btn6.classList.add('hidden');
   btn7.classList.add('hidden');
+  btn8.classList.add('hidden');
   btnExit.classList.add('hidden');
 
   if(win&&stage===1){
@@ -3112,9 +3676,9 @@ function end(win){
   if(win&&stage===6){
     applyStageTheme();
     ovTitle.textContent='🌟 Πίστα 6 Ολοκληρώθηκε!';
-    ovText.textContent='Εξόρκισες τον μαύρο δράκο Έρεβο! Μα από τις δίδυμες κορυφές κατεβαίνει η απόλυτη πρόκληση: ο Δικέφαλος Τιτάνας με δύο κεφάλια (φωτιάς & πάγου) και τεράστια νύχια που σε αρπάζουν στον αέρα!';
+    ovText.textContent='Εξόρκισες τον μαύρο δράκο Έρεβο! Μα από τις δίδυμες κορυφές κατεβαίνει ο Δικέφαλος Τιτάνας με δύο κεφάλια (φωτιάς & πάγου) και τεράστια νύχια που σε αρπάζουν στον αέρα!';
     ovTip.textContent='🦅 Μυστικό: Αν σε αρπάξει με τα νύχια του, πάτα γρήγορα 3 φορές Επίθεση (⚔️) ή Άλμα (⤒) για να ξεφύγεις και να τον ζαλίσεις!';
-    btn.textContent='🔥❄️ Τελική Πίστα 7: Δικέφαλος!';
+    btn.textContent='🔥❄️ Πίστα 7: Δικέφαλος!';
     btn.classList.add('twin-btn');
     btn2.textContent='Ξανά Πίστα 6 🖤';
     btn3.textContent='🏠 Αρχικό Μενού';
@@ -3127,22 +3691,48 @@ function end(win){
   }
 
   if(win&&stage===7){
-    ovTitle.textContent='👑 ΑΠΟΛΥΤΟΣ ΘΡΥΛΟΣ! ΝΙΚΗΣΕΣ ΚΑΙ ΤΟΝ ΔΙΚΕΦΑΛΟ! 🎆';
-    ovText.textContent='Νίκησες και τους επτά δράκους — Ignaroth, Δάριο, Λεωνίδα, Εφιάλτη, Αστραίο, Έρεβο και τον πανίσχυρο Δικέφαλο Τιτάνα! Το βασίλειο σώθηκε οριστικά!';
-    ovTip.textContent='🎉 Ούτε δύο κεφάλια ούτε τα νύχια του δεν μπόρεσαν να σε σταματήσουν!';
-    btn.textContent='👑 Παίξε Ξανά (Πίστα 1)';
-    btn.classList.add('twin-btn');
-    btn2.textContent='Ξαναπολέμησε τον Δικέφαλο 🔥❄️';
+    applyStageTheme();
+    ovTitle.textContent='🌟 Πίστα 7 Ολοκληρώθηκε!';
+    ovText.textContent='Νίκησες τον Δικέφαλο Τιτάνα! Μα ξαφνικά άρχισε να χιονίζει μέσα στο κάστρο — εμφανίστηκε η πιο γλυκιά έκπληξη: ο Χριστουγεννιάτικος Μπισκοτόδρακος με σκούφο Άη Βασίλη! 🍪🎅';
+    ovTip.textContent='🎁 Μυστικό: Πιάσε τα Χριστουγεννιάτικα Δώρα για +16 ζωή & Τριπλό Τόξο — και όταν εξαγριωθεί, ετοιμάσου να πολεμήσεις τον Μπισκοτάνθρωπο!';
+    btn.textContent='🍪🎅 Τελική Πίστα 8: Μπισκοτόδρακος!';
+    btn.classList.add('cookie-btn');
+    btn2.textContent='Ξανά Πίστα 7 🔥❄️';
     btn3.textContent='🏠 Αρχικό Μενού';
     btn3.classList.remove('hidden');
-    primaryAction=()=>startGame(1);
+    primaryAction=()=>startGame(8);
     secondaryAction=()=>startGame(7);
     tertiaryAction=()=>exitToMenu();
     later(()=>showOverlay(),0);
     return;
   }
 
-  if(stage===7){
+  if(win&&stage===8){
+    ovTitle.textContent='🎄👑 ΑΠΟΛΥΤΟΣ ΘΡΥΛΟΣ! ΝΙΚΗΣΕΣ ΚΑΙ ΤΟΝ ΜΠΙΣΚΟΤΟΔΡΑΚΟ! 🍪🎅🎆';
+    ovText.textContent='Νίκησες και τους οκτώ δράκους — μέχρι και τον Χριστουγεννιάτικο Μπισκοτόδρακο και τον Μπισκοτάνθρωπο-Πολεμιστή του! Το βασίλειο γιορτάζει με πυροτεχνήματα και μπισκότα!';
+    ovTip.textContent='🎉 Καλά Χριστούγεννα, θρυλικέ Ιππότη — ούτε ένα ψίχουλο δεν μπόρεσε να σε σταματήσει!';
+    btn.textContent='👑 Παίξε Ξανά (Πίστα 1)';
+    btn.classList.add('cookie-btn');
+    btn2.textContent='Ξαναπολέμησε τον Μπισκοτόδρακο 🍪🎅';
+    btn3.textContent='🏠 Αρχικό Μενού';
+    btn3.classList.remove('hidden');
+    primaryAction=()=>startGame(1);
+    secondaryAction=()=>startGame(8);
+    tertiaryAction=()=>exitToMenu();
+    later(()=>showOverlay(),0);
+    return;
+  }
+
+  if(stage===8){
+    ovTitle.textContent='🍪 Ο Μπισκοτόδρακος σε νίκησε!';
+    ovText.textContent='Τα σοκολατένια μπισκότα και ο Μπισκοτάνθρωπος σε έριξαν στο χιόνι... Σήκω ξανά — πιάσε τα Χριστουγεννιάτικα Δώρα 🎁 για υπερδύναμη και νίκησε τον Μπισκοτάνθρωπο για +20 ζωή!';
+    ovTip.textContent='Όταν ο Μπισκοτόδρακος εξαγριωθεί, νίκησε πρώτα τον Μπισκοτάνθρωπο (δίνει +20 ζωή!) και χτύπα ×2 όταν ζαλιστεί ο δράκος!';
+    btn.textContent='Ξανά στην Πίστα 8 🍪🎅';
+    btn.classList.add('cookie-btn');
+    btn2.textContent='🏠 Αρχικό Μενού';
+    primaryAction=()=>startGame(8);
+    secondaryAction=()=>exitToMenu();
+  }else if(stage===7){
     ovTitle.textContent='💀 Ο Δικέφαλος σε νίκησε';
     ovText.textContent='Τα δύο κεφάλια και τα κοφτερά νύχια του Τιτάνα σε λύγισαν... Σήκω ξανά — αν σε αρπάξει, πάτα γρήγορα ⚔️ ή ⤒ για να ξεφύγεις!';
     ovTip.textContent='Πάτα κύλισμα (🌀) όταν ορμάει με τα νύχια του, ή πάτα 3 φορές ⚔️/⤒ αν σε πιάσει για να του κάνεις αντεπίθεση & ζάλη!';
@@ -3210,6 +3800,7 @@ function end(win){
     btn5.textContent='👑 Πίστα 5: Αστραίος';
     btn6.textContent='🖤 Πίστα 6: Έρεβος';
     btn7.textContent='🔥❄️ Πίστα 7: Δικέφαλος';
+    btn8.textContent='🍪🎅 Πίστα 8: Μπισκοτόδρακος';
     btn3.classList.remove('hidden');
     btn3.classList.add('green');
     btn4.classList.remove('hidden');
@@ -3220,6 +3811,8 @@ function end(win){
     btn6.classList.add('dark');
     btn7.classList.remove('hidden');
     btn7.classList.add('twin');
+    btn8.classList.remove('hidden');
+    btn8.classList.add('cookie');
     primaryAction=()=>startGame(1);
     secondaryAction=()=>startGame(2);
     tertiaryAction=()=>startGame(3);
@@ -3227,6 +3820,7 @@ function end(win){
     quinaryAction=()=>startGame(5);
     senaryAction=()=>startGame(6);
     septenaryAction=()=>startGame(7);
+    octonaryAction=()=>startGame(8);
   }
   later(()=>showOverlay(),600);
 }
@@ -3247,6 +3841,7 @@ btn4.onclick=()=>quaternaryAction();
 btn5.onclick=()=>quinaryAction();
 btn6.onclick=()=>senaryAction();
 btn7.onclick=()=>septenaryAction();
+btn8.onclick=()=>octonaryAction();
 btnExit.onclick=()=>exitAction();
 document.addEventListener('fullscreenchange',updateFsBtn);
 document.addEventListener('webkitfullscreenchange',updateFsBtn);
